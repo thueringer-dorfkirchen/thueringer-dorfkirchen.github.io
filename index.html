@@ -1,0 +1,366 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Thüringer Dorfkirchen</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173c34;background:#fffdf7;font:16px system-ui;height:100vh;height:100dvh;display:flex;flex-direction:column}header,nav,button,footer{display:flex;align-items:center}header{padding:16px 4%;gap:13px;border-bottom:1px solid #ddd}header>svg{width:37px}h1,h2{font: bold clamp(20px,3vw,30px) Georgia;margin:0}small{font-size:12px;color:#526960}nav{margin-left:auto;background:#edeee6;border-radius:28px;padding:4px}button,a{cursor:pointer;color:inherit;font:600 14px system-ui}button{border:none;background:none;justify-content:center;gap:7px;padding:11px 16px;border-radius:25px}button.active,footer a{color:white;background:#194f42}button svg,header>svg{width:19px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}header>svg{height:48px}main{flex:1;position:relative;overflow:hidden}#map,#grid{position:absolute;inset:0;background:#e4edd8}
+#subtitle{font:italic 15px/1.35 Georgia;color:#38594f;margin:2px 0}
+#map{isolation:isolate}
+main.listing #map{visibility:hidden;pointer-events:none}
+main.listing>button{display:none}
+#grid{overflow:auto;background:#fffdf7;padding:8px 4%}
+#grid button{width:100%;max-width:850px;margin:auto;padding:12px 4px;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;text-align:left;border-radius:0;border-bottom:1px solid #dfe5dc}
+#grid button:hover,#grid button:focus-visible{background:#edf3eb}
+#grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#edf3eb}
+#grid b{font:bold 21px Georgia;display:block}
+#grid span{overflow-wrap:anywhere}
+#grid em{font:600 12px system-ui;background:#e8efe7;border-radius:20px;padding:5px 9px}
+@media(max-width:850px){header>svg+div{flex:1;min-width:0}#subtitle{font-size:clamp(12px,3.1vw,14px)}}
+@media(max-width:620px){#grid button{grid-template-columns:60px minmax(0,1fr) auto;gap:10px;padding:10px 0}#grid b{font-size:18px}}
+.pin{position:absolute;bottom:12px;left:0;transform:translateX(-50%);background:white;box-shadow:0 2px 9px #19311f55;display:block;padding:4px;border-radius:15px;text-align:center;line-height:24px;width:100%;color:#163d34}
+.pin img{display:block;max-width:100%!important;width:100%;height:var(--size);object-fit:cover;border-radius:11px}.pin:after{content:'';position:absolute;bottom:-6px;left:calc(50% - 7px);width:14px;height:14px;transform:rotate(45deg);background:white}.dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#195143;border:2px solid white;box-shadow:0 1px 3px #0005}.pin.down{bottom:auto;top:12px}.pin.down:after{top:-6px}@media(max-height:500px){.pin{font-size:11px;line-height:18px}.pin.down{transform:translateX(-98%)}.pin.down:after{left:85%}.pin.east{transform:translateX(-2%)}.pin.east:after{left:4%}.pin.west{transform:translateX(-98%)}.pin.west:after{left:85%}header{padding:4px 12px}}.pin:hover{background:#fffadd;box-shadow:0 4px 16px #1329}
+.leaflet-control-zoom,.fit{border:none!important;box-shadow:0 2px 7px #0002;border-radius:13px!important;overflow:hidden}.leaflet-control-zoom a,.fit{width:42px!important;height:42px!important;line-height:42px!important;background:white;padding:0}.leaflet-control-attribution{font-size:10px!important}.leaflet-control-attribution a{font:inherit}
+dialog{background:#fffdf7;color:inherit;border:none;border-radius:20px;width:min(94%,610px);padding:0;max-height:94dvh}dialog::backdrop{background:#0d201cd9}dialog:first-of-type>img{width:100%;height:55dvh;object-fit:contain;display:block;background:#101b18}.close{position:absolute;right:12px;top:12px;background:white;width:40px;height:40px;font-size:25px}article{padding:18px 22px}h2{font-size:29px;margin:6px 0}footer{margin-top:15px;gap:8px}footer a{padding:12px 16px;text-decoration:none;border-radius:25px;margin-right:auto}footer button{background:#e8ede7;font-size:22px;height:43px;width:43px}
+@media(max-width:620px){header{gap:7px;padding:12px 10px}header>svg{width:27px}nav button{font-size:0;padding:10px;gap:0}.pin{font-size:11px;line-height:20px;border-radius:11px;padding:3px}.pin img{border-radius:8px}header small{font-size:11px}#grid{padding:16px}.leaflet-control-zoom{display:none}}
+
+dialog[aria-labelledby="name"]>img:first-of-type{height:clamp(170px,calc(93dvh - 365px),52dvh)}
+dialog[aria-labelledby="name"] article{padding:13px 18px}
+dialog[aria-labelledby="name"] h2{margin:2px 0 8px;font-size:26px}
+article #churchLabel{padding:12px 14px;background:#eef2e9;border-radius:12px;gap:3px}
+#churchLabel>span{text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:700;color:#49675d}
+article #churchLabel b{font:bold 20px/1.2 Georgia;overflow-wrap:anywhere}
+#churchLabel dl{display:grid;grid-template-columns: minmax(0, 40%) 1fr;gap:4px 10px;margin:5px 0;font-size:14px;overflow-wrap:anywhere}
+#churchLabel dt{color:#516a60}
+#churchLabel dd{margin:0;font-weight:600}
+#churchLabel>div{display:flex;flex-wrap:wrap;gap:4px 16px}
+#churchLabel a{font-size:13px;text-underline-offset:3px;padding:4px 0}
+@media(max-width:370px){dialog[aria-labelledby="name"] article{padding:10px}footer a{padding:10px;font-size:13px}}
+</style><link rel="stylesheet" href="upload.css">
+<style>
+:root{--ink:#193f36;--paper:#fbf7ed;--gold:#ab803e;--edge:#dbd1b9;--side:clamp(335px,30vw,485px);--serif:Georgia,'Times New Roman',serif}
+body{background:var(--paper);color:var(--ink)}
+header{background:#173f35;color:var(--paper);position:relative;z-index:2000;padding:16px 3%;gap:16px;border:0;box-shadow:0 2px 6px #37251140;flex-wrap:nowrap}
+header:after{content:'';position:absolute;inset:auto 0 4px;height:1px;background:#d6b36d75}
+header .engraving{display:block;width:52px;height:62px;color:#ebce91;flex-shrink:0}
+header>svg+div{flex:1}
+header h1{font:normal clamp(25px,2.4vw,39px)/1.1 var(--serif);letter-spacing:-.7px}
+header #subtitle{color:#ead9af;font-size:clamp(13px,1.1vw,17px)}
+nav{background:none;gap:12px;padding:0}
+header nav button{gap:9px;color:#eee9dc;border-radius:0;padding:12px 10px;font:normal 18px var(--serif);border-bottom:2px solid transparent}
+header nav button.active,header nav button:hover{background:none;color:#f8da95;border-color:#deb86f}
+#stats{margin-left:2vw;padding-left:2vw;border-left:1px solid #fff4}
+#stats small{color:#e1daca;font:13px/1.6 system-ui;display:block;max-width:176px}
+main #map{right:var(--side);background:#eee9d6}
+#map .leaflet-tile-pane{filter:grayscale(.52) sepia(.34) saturate(.88) contrast(.9) brightness(1.02)}
+#map .leaflet-tile-container img{outline:1px solid transparent}
+#rose{position:absolute;bottom:48px;left:25px;z-index:2;width:76px;color:#3d4837;pointer-events:none;filter:drop-shadow(0 1px 2px #fff)}
+#map .leaflet-control-scale{margin:0 0 14px 22px}
+#map .leaflet-control-scale-line{background:#fffaf0a6;color:#364535;border-color:#364535}
+#map .leaflet-control-zoom,#map .fit{border-radius:3px!important;margin-right:20px!important}
+#map .leaflet-control-zoom a,#map .fit{background:var(--paper);color:var(--ink)}
+#map .pin{bottom:calc(var(--size) * -.5);width:var(--size);height:var(--size);box-shadow:0 2px 8px #3a291c70;background:var(--paper);padding:3px;border-radius:50%;border:1px solid #927849;transition:scale .18s;transform-origin:left center}
+#map .pin:hover{scale:1.13}
+#map .pin img{height:100%;border-radius:50%;display:block}
+#map .pin:after,#map .dot{display:none}
+#map .pin.pile span,#map .pin strong{position:absolute;top:-7px;right:-9px;min-width:24px;background:var(--ink);border:1.5px solid var(--paper);color:white;line-height:21px;padding:0 5px;border-radius:15px;font:600 12px/21px system-ui}
+#map .pin:not(.pile) span{position:absolute;left:50%;transform:translateX(-50%);top:94%;background:var(--paper);padding:2px 6px;color:var(--ink);max-width:100px;border-radius:2px;font:600 12px var(--serif);box-shadow:0 1px 4px #39270d33}
+#map .pin strong{background:#905634}
+main #findChurchBox{position:absolute;top:20px;left:50%;transform:translateX(calc(-50% - var(--side)/2));width:min(510px,100% - var(--side) - 48px);background:var(--paper);padding:5px 8px 5px 17px;border-radius:5px;box-shadow:0 2px 12px #4e320d30;border:1px solid #b1a380;z-index:3;gap:0}
+#findChurchBox:before{content:'';width:14px;height:14px;border:1.6px solid var(--ink);border-radius:50%}
+#findChurchBox:after{content:'';width:7px;height:1.6px;position:absolute;left:30px;top:calc(50% + 8px);transform:rotate(45deg);background:var(--ink)}
+main #findChurchBox #search,main #churchType{order:0;border:0;border-radius:0;background:transparent;padding:9px 14px;font-size:15px}
+main #churchType{border-left:1px solid var(--edge);max-width:43%;font-size:14px}
+#plate{position:absolute;inset:0 0 0 auto;width:var(--side);background:var(--paper);box-shadow:-4px 0 18px #412d131b;z-index:2;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,4vh,46px) 2.4vw;gap:clamp(14px,3vh,36px);border-left:1px solid #c9bc9c}
+.rubric,#county{display:flex;align-items:center;gap:14px;text-transform:uppercase;letter-spacing:2.6px;font:600 11px/1.5 system-ui;color:#856131;width:100%;justify-content:center}
+.rubric i{height:1px;flex:1;background:#c6ab77;position:relative}
+.rubric i:after{content:'';position:absolute;right:0;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#af8d52}
+.rubric i:last-child{transform:rotate(180deg)}
+#pick{flex:1;min-height:0;width:100%;flex-direction:column;padding:0;gap:clamp(15px,3.4vh,40px);font:17px var(--serif);touch-action:pan-y}
+.frame{width:100%;flex:1;min-height:0;padding:7px;background:#fffef9;border:1px solid #cec3a7;box-shadow:0 4px 11px #57442b21;overflow:hidden}
+.frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 40%}
+.caption{display:block;width:100%}
+#town{display:block;font:normal clamp(27px,2.65vw,44px)/1.08 var(--serif);letter-spacing:-.8px;margin:9px 0 5px;overflow-wrap:anywhere}
+#chapel{font:italic 19px/1.25 var(--serif);color:#545e51}
+#county{letter-spacing:1.8px}
+#explore{display:block;font:500 14px system-ui;margin:2.6vh auto 0;background:var(--ink);color:var(--paper);padding:12px 19px;width:fit-content;border-radius:3px}
+#explore span{margin-left:12px}
+#pick:hover #explore{background:#325b4a}
+.flip{width:100%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--edge);padding-top:2vh}
+.flip button{font:23px var(--serif);border:1px solid #c4b998;border-radius:50%;width:41px;height:41px;padding:0}
+.flip button:enabled:hover{background:#eee6d4}
+.flip button:disabled,footer button:disabled{opacity:.35}
+#position{white-space:pre;font:italic 17px var(--serif);color:#786447}
+main.listing #plate,main.listing #rose,#plate.blank>*{display:none}
+main.listing #findChurchBox{transform:translateX(-50%);width:min(510px,94%)}
+main.listing #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));align-content:start;gap:30px 24px;padding:100px 4% 55px;background:var(--paper)}
+main #grid button:not([hidden]){display:block;position:relative;text-align:center;padding:0 0 14px}
+main #grid img{height:auto;aspect-ratio:4/4.5;border:6px solid white;box-shadow:0 1px 7px #352a1d30;border-radius:0;margin-bottom:12px}
+main #grid em{position:absolute;top:12px;right:12px;background:var(--ink);color:white;border-radius:2px;font-size:11px}
+main #grid b{font:normal 24px var(--serif)}
+main #empty{top:90px}
+dialog[aria-labelledby=name]{background:var(--paper);width:min(94vw,1120px);border-radius:5px}
+dialog[aria-labelledby=name][open]{display:grid;grid-template-columns:58% 42%;height:min(88dvh,800px)}
+dialog[aria-labelledby=name]>img:first-of-type{height:100%;min-height:0;cursor:zoom-in;touch-action:pan-y pinch-zoom;background:#152b25}
+dialog[aria-labelledby=name] article{padding:55px 8% 30px;overflow:auto;align-self:stretch}
+dialog[aria-labelledby=name] h2{font:normal clamp(30px,3vw,48px) var(--serif)}
+article #churchLabel{background:none;padding:14px 0;border-top:1px solid var(--edge)}
+article #churchLabel>span{color:#896734;font-size:11px}
+article #churchLabel b{font:italic 24px/1.2 var(--serif);margin:7px 0}
+#churchLabel dl{gap:12px}
+#churchLabel a{color:#805a25}
+#pager{font:16px var(--serif);white-space:nowrap}
+
+dialog[aria-labelledby=name].full[open]{display:block;height:96dvh;width:98vw;max-height:96dvh}
+dialog.full article{display:none}
+dialog[aria-labelledby=name].full>img:first-of-type{cursor:zoom-out}
+@media(max-width:1100px){
+ header{padding:13px 15px;gap:8px;flex-wrap:nowrap}
+ #stats{display:none}
+ #plate{padding:22px}
+ #rose{width:53px}
+}
+@media(max-width:850px){
+ header .engraving{width:38px;height:50px}
+ header nav button{padding:9px 5px;font-size:0;gap:0}
+ nav{gap:7px}
+ dialog[aria-labelledby=name][open]{display:block;height:auto;max-height:94dvh}
+ dialog[aria-labelledby=name]>img:first-of-type{height:45dvh}
+ dialog[aria-labelledby=name] article{padding:16px 21px}
+}
+@media(max-width:760px),(max-height:565px){
+ :root{--bottom:142px}
+ header{padding:10px 10px 13px;gap:5px}
+ header .engraving{width:31px;height:44px}
+ header h1{font-size:clamp(17px,5.25vw,25px);letter-spacing:-.4px}
+ header #subtitle{font-size:clamp(11px,3.1vw,14px);line-height:1.15}
+ header nav button svg{width:21px;height:21px}
+ main #map{right:0;bottom:var(--bottom)}
+ main #findChurchBox{transform:translateX(-50%);width:94%;top:12px;padding:4px 6px 4px 17px}
+ main #findChurchBox #search{padding:8px 10px;font-size:16px}
+ main #churchType{padding:7px 3px;font-size:13px}
+ #plate{inset:auto 0 0;width:100%;height:var(--bottom);flex-direction:row;border-top:1px solid var(--edge);gap:4px;padding:12px}
+ #pick{height:100%;flex-direction:row;gap:13px;text-align:left;min-width:0}
+ .caption{width:auto;min-width:0;flex:1}
+ .rubric,#position{display:none}
+ .frame{height:100%;width:26vw;max-width:118px;flex:none;padding:4px}
+ #town{font-size:clamp(21px,5.6vw,29px);margin:4px 0}
+ #county{display:block;font-size:9px;letter-spacing:1.2px}
+ #chapel{font-size:15px;display:block}
+ #town,#county,#chapel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #explore{margin:9px 0 0;font-size:12px;padding:0;background:none!important;color:var(--ink)}
+ #explore span{margin-left:3px}
+ .flip{width:auto;flex-direction:column;border:0;padding:0;gap:10px}
+ .flip button{width:36px;height:36px;font-size:19px}
+ #rose{bottom:calc(var(--bottom) + 35px);width:45px;left:15px}
+ #map .fit{margin-right:12px!important}
+ main.listing #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:78px 12px 32px}
+ main #grid b{font-size:19px}
+ main #grid button small{font-size:12px;font-weight:400}
+}
+@media(max-width:380px){header .engraving{display:none}header nav{gap:3px}}
+@media(max-height:565px){:root{--bottom:0px}#plate,#rose{display:none}header #subtitle{display:block;font-size:12px}header{padding:4px 12px 7px}main #findChurchBox{max-width:410px}}
+#stats small{white-space:pre;max-width:none;line-height:1.75;color:#efe7d4}
+#rose{top:26px;left:auto;right:calc(var(--side) + 22px);width:63px}
+#map .pin:not(.pile) strong{display:none}
+#map .pin.pile span{background:#19483c}
+#map .pin.selected{outline:3px solid #b78437;outline-offset:2px}
+#map .leaflet-tile-pane{filter:grayscale(.4) sepia(.32) saturate(.9) contrast(.94) brightness(1.015)}
+#map .leaflet-control-attribution{background:#fcf8ecdc}
+#map .leaflet-control-attribution a{color:var(--ink)}
+#strip{display:flex;gap:7px;overflow:auto;padding:6px 0;margin:20px 0 0;scrollbar-width:thin}
+#strip button{padding:3px;border-radius:1px;border:1px solid transparent;flex-shrink:0}
+#strip img{width:53px;height:63px;object-fit:cover}
+#strip button.selected{border-color:var(--gold)}
+dialog[aria-labelledby=name] footer a{background:var(--ink);border-radius:3px}
+dialog[aria-labelledby=name] footer button{background:transparent;border:1px solid var(--edge)}
+dialog[aria-labelledby=name] .close{color:var(--ink);background:var(--paper);z-index:2}
+dialog[aria-labelledby=name] article{scrollbar-width:thin}
+dialog[aria-labelledby=name] .close:focus:not(:focus-visible){outline:none}
+@media(min-width:851px){dialog[aria-labelledby=name][open]{grid-template-columns:minmax(0,58fr) minmax(0,42fr);grid-template-rows:minmax(0,1fr)}}
+@media(max-width:1050px){#rose{width:48px;top:auto;bottom:135px;right:calc(var(--side) + 16px)}}
+@media(max-width:760px){#rose{top:auto;right:auto;left:13px;bottom:calc(var(--bottom) + 41px);width:42px}
+ #strip{margin:12px 0 0}#strip img{width:43px;height:48px}
+ dialog[aria-labelledby=name] footer a{padding:12px 9px;font-size:13px}
+ dialog[aria-labelledby=name] footer button{height:36px;width:36px}
+ dialog[aria-labelledby=name] article{padding:12px 16px}
+}
+@media(max-width:760px) and (max-height:690px){#rose{display:none}}
+@media(min-width:761px) and (max-width:950px) and (min-height:960px){.frame{max-height:48vh}#pick{justify-content:center}}
+@media(min-width:1051px) and (max-width:1140px){#rose{width:44px;top:24px}}
+#strip:empty{display:none}
+#reader{display:flex;flex-direction:column;min-width:0;min-height:0;background:#142b25}
+#frame{position:relative;min-height:0;flex:1}
+#frame>img{display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;cursor:zoom-in}
+#frame button,#frame #pager{position:absolute;background:#102822bf;color:white;border:1px solid #ffffff50;box-shadow:0 2px 9px #0002;backdrop-filter:blur(8px);border-radius:50px}
+#frame button{touch-action:manipulation;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;justify-content:center;font:26px/1 system-ui}
+#frame button:first-of-type{left:10px}
+#frame button:last-of-type{right:10px}
+#frame button:hover{background:#153d33}
+#frame #pager{bottom:9px;left:50%;transform:translateX(-50%);font:500 13px/1.3 system-ui;font-variant-numeric:tabular-nums;padding:5px 12px;pointer-events:none}
+#frame.solo :is(button,#pager),dialog.full #strip{display:none}
+#reader #strip{position:relative;flex:none;margin:0;padding:7px 10px;justify-content:safe center;gap:5px;background:#10241f}
+#reader #strip button{border-radius:5px;background:none;padding:2px;opacity:.72}
+#reader #strip button.selected{border-color:#f5da99;opacity:1}
+#reader #strip img{width:44px;height:48px;border-radius:3px}
+dialog[aria-labelledby=name] footer a{margin:0;text-align:center;flex:1;padding:13px 3px;font-size:14px}
+dialog[aria-labelledby=name] footer a+a{color:var(--ink);background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:850px){
+ #frame{flex:none;height:48dvh}
+ dialog[aria-labelledby=name][open] article{overflow:visible}
+ dialog[aria-labelledby=name]>.close{position:sticky;float:right;top:10px;margin:10px 10px -50px 0}
+ #reader{width:100%}
+}
+@media(max-height:500px) and (max-width:850px){#frame{height:65dvh}}
+dialog[aria-labelledby=name].full[open]{overflow:hidden}
+dialog.full #reader{height:100%}
+dialog.full #frame{flex:1;height:auto}
+dialog.full #frame>img{cursor:zoom-out}
+
+#map .pin.matchPin{background:#ffefb6;outline:3px solid #aa7028;outline-offset:2px}
+#map .matchPin:not(.pile) span{background:#19483c;color:white;padding:4px 8px;top:104%}
+#map .pin.nearPin{scale:.83}
+#map .pin.nearPin:hover{scale:1}
+#churchLabel .wikiLead{font:normal 17px/1.48 var(--serif);margin:6px 0;color:#253f36;hyphens:auto;overflow-wrap:anywhere}
+#churchLabel .wikiCredit{display:block;color:#65695d;margin:0 0 10px;font:12px/1.5 system-ui}
+#churchLabel .wikiCredit a{font-size:inherit}
+</style><header><svg viewBox="0 0 66 74" aria-hidden="true" class="engraving"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M2 68h62M6 65h54M12 65V31h20v34M9 31h26l-5-5c0-6-8-7-8-16 0 9-8 10-8 16zM22 1v10m-4-7h8M12 34h20M32 40h16l14 14H32m25 0v11M12 46h20M17 65v-9q5-11 10 0v9m-7 0v-8q2-6 4 0v8M38 63v-5q2-5 4 0v5m6 0v-5q2-5 4 0v5M9 65l3-17m-3 7-5-3 4 7m49-2 6-5M4 71h18m4 0h8m7 0h16"/><circle cx="22" cy="40" r="4"/><path d="M22 37v3l2 1m-2-26-5 12h10L22 15v11M34 42l10 10m-6-10 10 10m-6-10 10 10m-6-10 10 10M32 46l6 6M16 36v8m12-8v8m2 5v13m-16-13v13" stroke-width=".95"/></g></svg>
+<div><h1>Thüringer Dorfkirchen</h1><div id="subtitle">(Moderne Unart, in der Regel geschlossen)</div><small>274 Orte · 889 Fotos · Fotoarchiv</small></div>
+<input type="search" aria-label="Ort suchen" id="search" placeholder="Ort suchen …"><nav><button class="active" aria-label="Karte" title="Karte" aria-pressed="true" onclick="toggleGrid(false)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Karte</button><button aria-label="Bildband" title="Bildband" aria-pressed="false" onclick="toggleGrid(true)"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15"/></svg>Bildband</button></nav><div id="stats"></div></header>
+<main><aside id="plate">
+ <div class="rubric"><i></i>Aus dem Bildband<i></i></div>
+ <button id="pick" aria-label="Fotoalbum öffnen"><span class="frame"><img alt="" id="coverPhoto"></span>
+ <span class="caption"><span id="county"></span><b id="town"></b><span id="chapel"></span><span id="explore">Kirche entdecken <span>⟶</span></span></span></button>
+ <div class="flip"><button aria-label="Vorige Kirche">←</button><span id="position"></span><button aria-label="Nächste Kirche">→</button></div>
+</aside>
+<div id="rose" aria-hidden="true"><svg viewBox="-50 -61 100 111"><text y="-47" text-anchor="middle" fill="currentColor" font-family="Georgia" font-size="15">N</text><g stroke="currentColor" fill="none"><circle r="31"/><circle r="34" stroke-dasharray="1 3.45" stroke-width="4"/><path d="M-21 -21L21 21M-21 21L21 -21"/><g id="north"><path d="M-6 0L0 -43 6 0Z" fill="#fcf5df"/><path d="M0 0V-43L6 0Z" fill="currentColor"/></g><use href="#north" transform="rotate(90)"/><use href="#north" transform="rotate(180)"/><use href="#north" transform="rotate(270)"/><circle r="4" fill="#bd9149"/></g></svg></div>
+<div id="map"></div><div id="grid" hidden></div><div id="empty" hidden>Kein Ort gefunden</div></main><dialog aria-labelledby="name"><button class="close" aria-label="Schließen" onclick="dlg.close()">×</button><img><article><small hidden id="count"></small><h2 id="name"></h2><small hidden id="details"></small><footer><a target="_blank" rel="noopener noreferrer">In Apple Karten</a><button aria-label="Vorheriges Foto" onclick="show(current-1)">‹</button><button aria-label="Nächstes Foto" onclick="show(current+1)">›</button></footer></article></dialog><script src="leaflet.js"></script><script src="kreise.js?v=1"></script><script src="app.js?v=history32"></script><style>
+#ribbon{position:absolute;z-index:4;top:0;left:2.1%;display:block;filter:drop-shadow(0 4px 4px #47301f4a)}
+#ribbon button{position:relative;display:flex;flex-direction:column;gap:7px;background:linear-gradient(90deg,#7c2d20,#a33b2a 12%,#923123 84%,#722316);font:italic 16px Georgia;color:#fff4d8;width:84px;border-radius:0;padding:13px 0 29px;clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);transition:padding .24s}
+#ribbon button:before{content:'';position:absolute;inset:0 5px 16%;border-inline:1px dashed #e6b66e88}
+#ribbon button:hover,#ribbon button:focus-visible{padding-top:20px}
+#ribbon .volume{width:37px;box-shadow:2px 2px #e8d5af,3px 4px 6px #270c08a8;transform:rotate(-6deg)}
+#origin{width:min(930px,94vw);max-height:93dvh;padding:0;border:1px solid #e6d9bb;border-radius:5px;overflow:auto;color:var(--ink);background:var(--paper);box-shadow:0 30px 90px #1711096b;overscroll-behavior:contain}
+#origin::backdrop{background:#0b211ede;backdrop-filter:blur(5px)}
+#origin[open]{animation:unfold .38s ease-out}
+@keyframes unfold{from{opacity:.3;transform:translateY(12px) scale(.97)}}
+#origin .spread{display:grid;grid-template-columns:47% 53%;min-height:min(570px,87dvh)}
+#origin .close{background:var(--paper);box-shadow:0 0 0 1px #90713b44;z-index:3}
+#binding{position:relative;display:grid;place-items:center;isolation:isolate;padding:62px 0;background:repeating-linear-gradient(45deg,#f8ebbb07 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,#130e040e 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 20%,#326155,#15392f 78%,#0d2b24);box-shadow:inset -12px 0 20px -8px #081c16ad}
+#binding:before,#binding:after{content:'';position:absolute;inset:16px;border:1px solid #dcbf84a6;pointer-events:none}
+#binding:after{inset:20px;border-color:#dcbf8454}
+.volume{display:block;width:100%;position:relative;line-height:0;border-radius:2% 1% 1% 2%;background:#922d1d}
+.volume img,.volume svg{width:100%;height:auto;display:block;border-radius:inherit}
+.volume img[hidden],.volume svg[hidden]{display:none}
+.volume:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#160b00a1,#fff5 1%,#fff0 2%,#20090047 3.2%,#fff2 4.1%,transparent 7%,transparent 94%,#0001);border-radius:inherit}
+#jacket{display:block;position:relative;z-index:1;width:70%;padding:0;border-radius:1%;transform:perspective(1000px) rotateY(-11deg) rotateZ(-6deg);transition:transform .4s;cursor:zoom-in;box-shadow:1px 1px #d4b989,3px 2px #f4e3ba,4px 3px #bc9e70,6px 4px #f7e9c9,7px 5px #b59265,9px 6px #f1e2c1,11px 8px #80362a,16px 21px 17px #091c16ad,22px 32px 38px #091b16a3}
+#jacket:hover{transform:perspective(1000px) rotateY(-5deg) rotateZ(-3deg) translateY(-4px)}
+#jacket:before{content:'';position:absolute;bottom:-10%;right:13%;height:13%;width:7%;background:linear-gradient(90deg,#853524,#c4462d,#7e281f);clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+#foreword{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:56px 10% 42px;box-shadow:inset 14px 0 24px -16px #74471966;background:linear-gradient(90deg,#b78c5021,transparent 8%)}
+#foreword .rubric{color:#95642b;width:100%;gap:12px}
+#foreword h2{font:400 clamp(35px,4.4vw,55px)/1.02 Georgia;letter-spacing:-1.6px;margin:26px 0 18px}
+#foreword h2 i{color:#943b29}
+#foreword p{font:18px/1.49 Georgia;color:#36453a;margin:0 0 15px}
+#foreword p:first-of-type:first-letter{float:left;font:54px/.85 Georgia;color:#9e3a25;margin:6px 6px 0 0}
+#browseBook{margin:10px 0 0;background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:3px;gap:18px}
+#browseBook span{font-size:20px;line-height:1}
+#origin.enlarged #foreword,#origin.enlarged #binding:before,#origin.enlarged #binding:after,#origin.enlarged #jacket:before{display:none}
+#origin.enlarged{width:fit-content}
+#origin.enlarged .spread{display:block;min-height:0}
+#origin.enlarged #binding{padding:0}
+#origin.enlarged #jacket{width:min(92vw,65dvh);transform:none;box-shadow:none;cursor:zoom-out}
+@media(min-width:761px) and (max-width:1180px){main:not(.listing) #findChurchBox{left:100px;transform:none;width:min(470px,100% - var(--side) - 125px)}#ribbon button{width:70px}#rose{display:none}}
+@media(max-width:760px),(max-height:565px){
+ #ribbon{left:10px}
+ #ribbon button{width:52px;padding:8px 0 16px;font-size:12px;gap:4px}
+ #ribbon button:before{inset-inline:3px}
+ #ribbon .volume{width:27px}
+ main #findChurchBox,main.listing #findChurchBox{transform:none;left:72px;width:calc(100% - 83px)}
+ main #findChurchBox #search{padding-right:3px}
+ main #findChurchBox #churchType{max-width:41%}
+ main.listing #grid{padding-top:94px}
+}
+@media(max-width:660px){
+ #origin .spread{grid-template-columns:1fr}
+ #binding{padding:30px 0}
+ #jacket{width:min(42vw,25dvh)}
+ #binding:before{inset:9px}#binding:after{inset:12px}
+ #foreword{padding:24px 7%;box-shadow:inset 0 7px 16px -12px #64350466}
+ #foreword h2{font-size:36px;margin:15px 0 12px}
+ #foreword h2 br{display:none}
+ #foreword p{font-size:16px;line-height:1.4;margin-bottom:9px}
+ #foreword p:first-of-type:first-letter{font-size:45px}
+ #browseBook{padding:12px 16px}
+}
+@media(prefers-reduced-motion:reduce){#origin[open]{animation:none}#jacket,#ribbon button{transition:none}}
+</style>
+<dialog id="origin" aria-labelledby="originTitle">
+<button class="close" aria-label="Vorwort schließen" onclick="this.parentNode.close()">×</button>
+<div class="spread">
+<div id="binding"><button id="jacket" aria-label="Buchumschlag vergrößern"><span class="volume"><svg viewBox="0 0 360 500" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration zum Buch Dorfkirchen in Thüringen">
+<defs>
+<pattern id="rooflines" patternUnits="userSpaceOnUse" width="9" height="6"><path d="M0 0H9M4 0V6" fill="none" stroke="#481f19" opacity=".55"/></pattern>
+<pattern id="stonewall" patternUnits="userSpaceOnUse" width="27" height="17"><path d="M0 1H27M0 9H27M3 1V9M17 1V9M9 9V17M21 9V17" stroke="#3d3228" opacity=".37" fill="none"/></pattern>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M0 5L5 0" stroke="#19372e" opacity=".6"/></pattern>
+<g id="tree"><path d="M0 0C-12-4-29-28-14-36Q-21-60-8-62Q0-95 11-68Q27-52 17-44Q35-22 0 0" fill="#365744"/><path d="M-1 0L0-69M0-15L14-39M0-36L-10-49M1-36L9-57M0-16L-15-28" stroke="#b09b5f" stroke-width="1.5" fill="none"/></g>
+</defs>
+<path fill="#bfdbd4" d="M0 0H360V500H0Z"/>
+<circle cx="268" cy="69" r="36" fill="#ffefc3"/>
+<path fill="#fff3cd" d="M0 49Q30 24 48 47Q60 36 85 57H0M216 81Q243 65 270 78Q298 49 324 74Q343 68 360 79V85H218"/>
+<path fill="#6c8c75" d="M0 134Q62 155 108 125T219 105Q317 72 360 91V300H0"/>
+<path fill="#9ba170" d="M0 151Q85 167 215 127T360 107V239H0"/>
+<path fill="#d2bd7a" d="M0 191L360 118V272H0"/>
+<path fill="url(#hatch)" d="M0 155L360 93V112L0 190M0 226L360 138V152L0 245"/>
+<g stroke="#3e3426" stroke-width="2">
+<path fill="#9d8c6b" d="M122 247V115L187 104L220 115V258Z"/>
+<path fill="#d8c298" d="M187 104L220 115V227H187Z"/>
+<path fill="url(#stonewall)" d="M122 247V115L187 104L220 115V258Z"/>
+<path fill="#913f2d" d="M116 117L154 55L188 47L225 117L188 106Z"/>
+<path fill="#bf6241" d="M188 47L225 117L188 106Z"/>
+<path fill="url(#rooflines)" d="M116 117L154 55L188 47L225 117L188 106Z"/>
+<path fill="#342e22" d="M151 132v-8q2-6 4 0v8zm8-1v-8q2-6 4 0v8zm39 0v-8q2-6 4 0v8zm8 1v-8q2-6 4 0v8zM164 81l9-10-3 10z"/>
+<path fill="#e1cfa0" d="M189 255V190L284 141L317 186V264Z"/>
+<path fill="#ab9673" d="M189 255V190L286 181V264Z"/>
+<path fill="url(#stonewall)" d="M189 255V190L284 141L317 186V264Z"/>
+<path fill="#90432e" d="M181 191L211 144L285 139L318 183L289 182Z"/>
+<path fill="url(#rooflines)" d="M181 191L211 144L285 139L318 183L289 182Z"/>
+<path fill="#342e22" d="M141 247v-26q10-19 20 0v28zM203 220v-15q4-11 8 0v15zm40 0v-15q4-11 8 0v15zm53 0v-15q4-11 8 0v15z"/>
+</g>
+<path fill="#73844d" d="M0 236L360 251V410H0"/>
+<use href="#tree" transform="translate(31 264) scale(2.4)"/><use href="#tree" transform="translate(78 263) scale(1.6)"/><use href="#tree" transform="translate(348 260) scale(1.7)"/>
+<path fill="#d6b975" d="M172 398Q293 327 284 309Q276 286 309 236L318 238Q287 296 302 321L265 397"/>
+<path fill="#264936" d="M0 276L107 256L293 263L287 279L0 350M360 270L302 302L290 398H360"/>
+<use href="#tree" transform="translate(232 278) scale(1.45)"/><use href="#tree" transform="translate(110 276) scale(.8)"/>
+<path fill="url(#hatch)" d="M0 260H279V390H0"/>
+<g stroke="#e9dcb6" stroke-width="5"><path d="M87 265v-28m-8 9h16m58 14v-20m-7 6h14m-30 25v-20m-7 7h14m44 16v-24m-8 8h16"/></g>
+<path fill="#b63121" stroke="#f8e9be" stroke-width="5" d="M0 391H360V500H0Z"/>
+<g fill="#fff2d1" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="bold" letter-spacing="-2"><text x="180" y="437">Dorfkirchen</text><text x="180" y="480">in Thüringen</text></g>
+</svg>
+</span></button></div>
+<div id="foreword">
+<div class="rubric"><i></i>Vorwort<i></i></div>
+<h2 id="originTitle">Vom Buch <br><i>zur Karte</i></h2>
+<p>Am Anfang stand ein Buch. »Dorfkirchen in Thüringen« brachte mich auf die Idee, die Kirchen in den Dörfern selbst zu fotografieren.</p>
+<p>Meist gehe ich einmal um die Kirche herum. Ist die Tür verschlossen, versuche ich, durch ein Fenster einen Blick ins Innere zu werfen.</p>
+<p>So wächst diese Karte, Dorf für Dorf.</p>
+<button id="browseBook">Im Bildband blättern <span>⟶</span></button>
+</div>
+</div>
+</dialog>
+<script>;(()=>{
+const book=$('origin'),jacket=$('jacket')
+const ribbon=document.createElement('div')
+ribbon.id='ribbon'
+ribbon.innerHTML='<button aria-label="Vorwort – Das Buch zur Karte" title="Das Buch zur Karte"><span class="volume"></span>Vorwort</button>'
+document.querySelector('main').append(ribbon)
+
+const miniature=jacket.querySelector('svg').cloneNode(true)
+miniature.innerHTML=miniature.innerHTML.replaceAll('id="','id="mini-').replaceAll('#tree','#mini-tree').replaceAll('url(#','url(#mini-')
+ribbon.querySelector('.volume').append(miniature)
+ribbon.firstChild.onclick=()=>{book.showModal();book.scrollTop=0}
+$('browseBook').onclick=()=>{book.close();search.value='';typeFilter.value='';fit();toggleGrid(true);grid.scrollTop=0}
+function enlarge(on){
+ book.classList.toggle('enlarged',on)
+ jacket.setAttribute('aria-label',on?'Zum Vorwort':'Buchumschlag vergrößern')
+ book.scrollTop=0
+}
+jacket.onclick=()=>enlarge(!book.classList.contains('enlarged'))
+book.onclose=()=>enlarge(false)
+})()</script></html>

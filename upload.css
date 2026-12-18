@@ -1,0 +1,62 @@
+#add{background:#194f42;color:white;position:absolute;z-index:1100;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 3px 14px #0003;padding:13px 20px}
+#grid{padding-bottom:100px}
+#upload{padding:22px;width:min(94%,480px)}
+#upload h2{font-size:24px;margin:0 0 15px}
+#upload p{font-size:14px;line-height:1.45}
+#upload button:not(.close),#upload label.pick{display:block;width:100%;margin-top:10px;padding:12px;border-radius:22px;background:#e8ede7;font-weight:600;text-align:center;cursor:pointer}
+#upload button.primary,#upload label.pick{background:#194f42;color:white}
+#upload button:disabled{opacity:.5}
+#upload input,#upload select{width:100%;border:1px solid #abbeb6;border-radius:10px;background:white;padding:10px;font:16px system-ui;color:inherit;margin:5px 0 10px}
+#upload [hidden]{display:none!important}
+#upload label{font-size:14px}
+#upload img#sample{height:86px;width:86px;object-fit:cover;border-radius:12px;flex-shrink:0}
+#upload #loc img{height:auto;background:transparent}
+#loc{height:clamp(145px,25dvh,260px);border-radius:12px;margin:6px 0}
+#info{display:flex;align-items:center;gap:12px;margin:10px 0;overflow-wrap:anywhere}
+#msg{color:#93401d}
+#toast{position:absolute;z-index:1101;left:50%;top:10px;transform:translateX(-50%);border-radius:15px;background:white;padding:10px 15px;font-size:14px;box-shadow:0 3px 14px #0002;text-align:center;width:max-content;max-width:90%}
+.pin span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin strong{position:absolute;top:-7px;right:-7px;background:#194f42;color:white;border:2px solid white;padding:0 6px;border-radius:18px}
+#grid b,h2{overflow-wrap:anywhere}
+@media(max-height:500px){#add{left:10px;transform:none;bottom:12px}}
+#rename{font-size:13px;text-decoration:underline;padding:4px 0 10px}
+#report{font-size:13px;overflow-wrap:anywhere;line-height:1.55;max-height:34dvh;overflow:auto}
+#meter{accent-color:#194f42}
+#batch small{display:block;margin-top:18px}
+#batch a{font-size:inherit}
+#upload #folderPick{background:#194f42;color:white}
+#upload #folderList label{display:flex;align-items:center;gap:12px;padding:5px;overflow-wrap:anywhere}
+#upload #folderList input{width:18px;height:18px;flex-shrink:0;margin:0}
+#folderList img{width:54px;height:54px;object-fit:cover;border-radius:6px}
+#folderList summary{cursor:pointer;padding:12px 0;font-weight:600}
+#folderList details{border-top:1px solid #d5dfd9}
+#folderList{max-height:38dvh;overflow:auto}
+#folderMeter{width:100%;accent-color:#194f42}
+#search{display:block;min-width:0;width:min(27vw,350px);padding:11px 16px;border:1px solid #cdd8d2;border-radius:30px;font:16px system-ui;margin-left:auto;background:#f6f7f2;color:#173c34}
+nav{margin-left:0}
+#bin{padding:10px;background:#edeee6}
+#grid button[hidden],#empty[hidden]{display:none}
+#empty{position:absolute;z-index:1010;top:15px;left:50%;transform:translateX(-50%);background:white;border-radius:18px;padding:12px 20px}
+.pin.pile{background:#194f42;color:white;box-shadow:0 0 0 3px #fff,4px -6px 0 2px #b1c7bb,0 5px 12px #163d3455}
+.pin.pile:after{background:#194f42}
+.pin.pile span{position:relative;z-index:1}
+#tools{margin-top:12px;border-top:1px solid #e4e6df;padding-top:10px}
+#tools summary{cursor:pointer;font-weight:600}
+#tools section{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#tools button,#tools select{background:#edf1eb;border:none;border-radius:12px;padding:10px;font-size:14px;color:#194f42;max-width:100%}
+#tools button:disabled{opacity:.55}
+#tools #hide{color:#883c25}
+#church{display:block;margin:6px 0;font-weight:500}
+#church[hidden]{display:none}
+#trash{padding:24px}
+#removed img{width:64px;height:64px;border-radius:9px;object-fit:cover}
+@media(max-width:850px){header{flex-wrap:wrap;gap:6px;padding:9px}#search{width:100%;order:5;padding:7px 12px}nav{margin-left:auto}nav button{font-size:0;gap:0;padding:8px}#bin{padding:7px}header>svg{width:24px}h1{font-size:19px}}
+@media(max-width:370px){header>svg{display:none}h1{font-size:17px}}
+#map .pin img{max-width:100%!important;width:100%}#map .pin{font-size:12px}
+#findChurchBox{display:flex;align-items:center;margin-left:auto;gap:6px;min-width:0}
+#findChurchBox #search{width:min(21vw,290px);margin:0;flex:1}
+#churchType{border-radius:24px;padding:11px 9px;border:1px solid #cdd8d2;background:#f6f7f2;color:#173c34;font:15px system-ui;max-width:175px}
+#churchLabel{margin:4px 0 8px;display:grid;gap:4px}
+#churchLabel b{font-size:17px}
+#grid button small{display:block;line-height:1.55}
+@media(max-width:1100px){header{flex-wrap:wrap;gap:6px;padding:9px}#findChurchBox{width:100%;order:5}#churchType{max-width:44%;font-size:16px;padding:7px 8px}#findChurchBox #search{padding:7px 10px}}
