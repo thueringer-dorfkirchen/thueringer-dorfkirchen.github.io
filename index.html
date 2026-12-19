@@ -280,7 +280,7 @@ header.heartLeft .fanHeart{order:-1;margin:0 10px 0 2px}
  header.heartLeft #subtitle{font-size:11px}
 }
 </style><link rel="stylesheet" href="spuren.css?v=1"><header class="heartLeft"><svg viewBox="0 0 66 74" aria-hidden="true" class="engraving"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M2 68h62M6 65h54M12 65V31h20v34M9 31h26l-5-5c0-6-8-7-8-16 0 9-8 10-8 16zM22 1v10m-4-7h8M12 34h20M32 40h16l14 14H32m25 0v11M12 46h20M17 65v-9q5-11 10 0v9m-7 0v-8q2-6 4 0v8M38 63v-5q2-5 4 0v5m6 0v-5q2-5 4 0v5M9 65l3-17m-3 7-5-3 4 7m49-2 6-5M4 71h18m4 0h8m7 0h16"/><circle cx="22" cy="40" r="4"/><path d="M22 37v3l2 1m-2-26-5 12h10L22 15v11M34 42l10 10m-6-10 10 10m-6-10 10 10m-6-10 10 10M32 46l6 6M16 36v8m12-8v8m2 5v13m-16-13v13" stroke-width=".95"/></g></svg>
-<div><h1>Thüringer Dorfkirchen</h1><div id="subtitle">(Moderne Unart, in der Regel geschlossen)</div><small>273 Orte · 1045 Fotos · Fotoarchiv</small></div>
+<div><h1>Thüringer Dorfkirchen</h1><div id="subtitle">(Moderne Unart, in der Regel geschlossen)</div><small>273 Orte · 1047 Fotos · Fotoarchiv</small></div>
 <input type="search" aria-label="Ort suchen" id="search" placeholder="Ort suchen …"><nav><button class="active" aria-label="Karte" title="Karte" aria-pressed="true" onclick="toggleGrid(false)"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Karte</button><button aria-label="Bildband" title="Bildband" aria-pressed="false" onclick="toggleGrid(true)"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15"/></svg>Bildband</button></nav><div id="stats"></div><img class="fanHeart" src="thueringen-herz.png" width="1280" height="1191" alt="Grünes Herz für Thüringen"></header>
 <main><aside id="plate">
  <div class="rubric"><i></i>Aus dem Bildband<i></i></div>
@@ -289,7 +289,7 @@ header.heartLeft .fanHeart{order:-1;margin:0 10px 0 2px}
  <div class="flip"><button aria-label="Vorige Kirche">←</button><span id="position"></span><button aria-label="Nächste Kirche">→</button></div>
 </aside>
 <div id="rose" aria-hidden="true"><svg viewBox="-50 -61 100 111"><text y="-47" text-anchor="middle" fill="currentColor" font-family="Georgia" font-size="15">N</text><g stroke="currentColor" fill="none"><circle r="31"/><circle r="34" stroke-dasharray="1 3.45" stroke-width="4"/><path d="M-21 -21L21 21M-21 21L21 -21"/><g id="north"><path d="M-6 0L0 -43 6 0Z" fill="#fcf5df"/><path d="M0 0V-43L6 0Z" fill="currentColor"/></g><use href="#north" transform="rotate(90)"/><use href="#north" transform="rotate(180)"/><use href="#north" transform="rotate(270)"/><circle r="4" fill="#bd9149"/></g></svg></div>
-<div id="map"></div><div id="grid" hidden></div><div id="empty" hidden>Kein Ort gefunden</div></main><dialog aria-labelledby="name"><button class="close" aria-label="Schließen" onclick="dlg.close()">×</button><img><article><small hidden id="count"></small><span class="photoCredit">Fotos © Michael Jahn</span><h2 id="name"></h2><small hidden id="details"></small><footer><a target="_blank" rel="noopener noreferrer">In Apple Karten</a><button aria-label="Vorheriges Foto" onclick="show(current-1)">‹</button><button aria-label="Nächstes Foto" onclick="show(current+1)">›</button></footer></article></dialog><script src="leaflet.js"></script><script src="kreise.js?v=1"></script><script src="app.js?v=spuren1"></script><style>
+<div id="map"></div><div id="grid" hidden></div><div id="empty" hidden>Kein Ort gefunden</div></main><dialog aria-labelledby="name"><button class="close" aria-label="Schließen" onclick="dlg.close()">×</button><img><article><small hidden id="count"></small><span class="photoCredit">Fotos © Michael Jahn</span><h2 id="name"></h2><small hidden id="details"></small><footer><a target="_blank" rel="noopener noreferrer">In Apple Karten</a><button aria-label="Vorheriges Foto" onclick="show(current-1)">‹</button><button aria-label="Nächstes Foto" onclick="show(current+1)">›</button></footer></article></dialog><script src="leaflet.js"></script><script src="kreise.js?v=1"></script><script src="app.js?v=vorwort1"></script><style>
 #ribbon{position:absolute;z-index:4;top:0;left:2.1%;display:block;filter:drop-shadow(0 4px 4px #47301f4a)}
 #ribbon button{position:relative;display:flex;flex-direction:column;gap:7px;background:linear-gradient(90deg,#7c2d20,#a33b2a 12%,#923123 84%,#722316);font:italic 16px Georgia;color:#fff4d8;width:84px;border-radius:0;padding:13px 0 29px;clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);transition:padding .24s}
 #ribbon button:before{content:'';position:absolute;inset:0 5px 16%;border-inline:1px dashed #e6b66e88}
@@ -362,53 +362,32 @@ dialog article .photoCredit{display:block;font:12px/1.4 system-ui;color:#58685d;
 }
 @media(prefers-reduced-motion:reduce){#origin[open]{animation:none}#jacket,#ribbon button{transition:none}}
 </style>
+<style>
+#insideBook:not([hidden]){display:flex;width:100%;gap:12px;margin:6px 0 16px}
+#insideBook button{display:grid;gap:7px;flex:1;min-width:0;padding:0;cursor:zoom-in;font-size:13px;font-weight:600}
+#insideBook button:first-child:not(:only-child){flex:.57}
+#insideBook img{display:block;width:100%;height:clamp(98px,14vw,166px);object-fit:contain;background:#ebece7;border-radius:6px}
+#pageZoom[open]{display:block;width:fit-content;height:fit-content;padding:0;overflow:auto;max-width:96vw;max-height:96dvh;background:#102e28}
+#pageZoom::backdrop{background:#071814ed}
+#pageZoom button{display:block;padding:0;cursor:zoom-out}
+#pageZoom img{display:block;width:auto;height:auto;max-width:95vw;max-height:94dvh;object-fit:contain}
+#pageZoom span{position:absolute;top:8px;right:8px;background:#fff;color:#14352c;border-radius:50%;width:42px;line-height:42px;font-size:23px}
+</style>
+<dialog id="pageZoom" aria-label="Buchseite"><form method="dialog"><button aria-label="Zurück zum Vorwort"><img id="pageView" alt=""><span>×</span></button></form></dialog>
 <dialog id="origin" aria-labelledby="originTitle">
 <button class="close" aria-label="Vorwort schließen" onclick="this.parentNode.close()">×</button>
 <div class="spread">
-<div id="binding"><button id="jacket" aria-label="Buchumschlag vergrößern"><span class="volume"><svg viewBox="0 0 360 500" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration zum Buch Dorfkirchen in Thüringen">
-<defs>
-<pattern id="rooflines" patternUnits="userSpaceOnUse" width="9" height="6"><path d="M0 0H9M4 0V6" fill="none" stroke="#481f19" opacity=".55"/></pattern>
-<pattern id="stonewall" patternUnits="userSpaceOnUse" width="27" height="17"><path d="M0 1H27M0 9H27M3 1V9M17 1V9M9 9V17M21 9V17" stroke="#3d3228" opacity=".37" fill="none"/></pattern>
-<pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M0 5L5 0" stroke="#19372e" opacity=".6"/></pattern>
-<g id="tree"><path d="M0 0C-12-4-29-28-14-36Q-21-60-8-62Q0-95 11-68Q27-52 17-44Q35-22 0 0" fill="#365744"/><path d="M-1 0L0-69M0-15L14-39M0-36L-10-49M1-36L9-57M0-16L-15-28" stroke="#b09b5f" stroke-width="1.5" fill="none"/></g>
-</defs>
-<path fill="#bfdbd4" d="M0 0H360V500H0Z"/>
-<circle cx="268" cy="69" r="36" fill="#ffefc3"/>
-<path fill="#fff3cd" d="M0 49Q30 24 48 47Q60 36 85 57H0M216 81Q243 65 270 78Q298 49 324 74Q343 68 360 79V85H218"/>
-<path fill="#6c8c75" d="M0 134Q62 155 108 125T219 105Q317 72 360 91V300H0"/>
-<path fill="#9ba170" d="M0 151Q85 167 215 127T360 107V239H0"/>
-<path fill="#d2bd7a" d="M0 191L360 118V272H0"/>
-<path fill="url(#hatch)" d="M0 155L360 93V112L0 190M0 226L360 138V152L0 245"/>
-<g stroke="#3e3426" stroke-width="2">
-<path fill="#9d8c6b" d="M122 247V115L187 104L220 115V258Z"/>
-<path fill="#d8c298" d="M187 104L220 115V227H187Z"/>
-<path fill="url(#stonewall)" d="M122 247V115L187 104L220 115V258Z"/>
-<path fill="#913f2d" d="M116 117L154 55L188 47L225 117L188 106Z"/>
-<path fill="#bf6241" d="M188 47L225 117L188 106Z"/>
-<path fill="url(#rooflines)" d="M116 117L154 55L188 47L225 117L188 106Z"/>
-<path fill="#342e22" d="M151 132v-8q2-6 4 0v8zm8-1v-8q2-6 4 0v8zm39 0v-8q2-6 4 0v8zm8 1v-8q2-6 4 0v8zM164 81l9-10-3 10z"/>
-<path fill="#e1cfa0" d="M189 255V190L284 141L317 186V264Z"/>
-<path fill="#ab9673" d="M189 255V190L286 181V264Z"/>
-<path fill="url(#stonewall)" d="M189 255V190L284 141L317 186V264Z"/>
-<path fill="#90432e" d="M181 191L211 144L285 139L318 183L289 182Z"/>
-<path fill="url(#rooflines)" d="M181 191L211 144L285 139L318 183L289 182Z"/>
-<path fill="#342e22" d="M141 247v-26q10-19 20 0v28zM203 220v-15q4-11 8 0v15zm40 0v-15q4-11 8 0v15zm53 0v-15q4-11 8 0v15z"/>
-</g>
-<path fill="#73844d" d="M0 236L360 251V410H0"/>
-<use href="#tree" transform="translate(31 264) scale(2.4)"/><use href="#tree" transform="translate(78 263) scale(1.6)"/><use href="#tree" transform="translate(348 260) scale(1.7)"/>
-<path fill="#d6b975" d="M172 398Q293 327 284 309Q276 286 309 236L318 238Q287 296 302 321L265 397"/>
-<path fill="#264936" d="M0 276L107 256L293 263L287 279L0 350M360 270L302 302L290 398H360"/>
-<use href="#tree" transform="translate(232 278) scale(1.45)"/><use href="#tree" transform="translate(110 276) scale(.8)"/>
-<path fill="url(#hatch)" d="M0 260H279V390H0"/>
-<g stroke="#e9dcb6" stroke-width="5"><path d="M87 265v-28m-8 9h16m58 14v-20m-7 6h14m-30 25v-20m-7 7h14m44 16v-24m-8 8h16"/></g>
-<path fill="#b63121" stroke="#f8e9be" stroke-width="5" d="M0 391H360V500H0Z"/>
-<g fill="#fff2d1" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="bold" letter-spacing="-2"><text x="180" y="437">Dorfkirchen</text><text x="180" y="480">in Thüringen</text></g>
-</svg>
+<div id="binding"><button id="jacket" aria-label="Buchumschlag vergrößern"><span class="volume"><img src="original-cover.jpg" alt="Buchumschlag von Dorfkirchen in Thüringen">
 </span></button></div>
 <div id="foreword">
 <div class="rubric"><i></i>Vorwort<i></i></div>
 <h2 id="originTitle">Vom Buch <br><i>zur Karte</i></h2>
-<p>Am Anfang stand ein Buch. »Dorfkirchen in Thüringen« brachte mich auf die Idee, die Kirchen in den Dörfern selbst zu fotografieren.</p>
+<p>Am Anfang stand der Bildband »Dorfkirchen in Thüringen« von Herbert von Hintzenstern. Die Aufnahmen von Klaus G. Beyer brachten mich auf die Idee, selbst mit der Kamera loszuziehen.</p>
+<div id="insideBook">
+<button aria-label="Titelseite vergrößern"><img src="title-page.jpg" alt="Titelseite mit Herbert von Hintzenstern und Klaus G. Beyer">Titelseite</button>
+<button aria-label="Seiten 106 und 107 vergrößern"><img src="pages-106-107.jpg" alt="Emporentreppe in Schmieden und Altarschrein in Großkochberg">Seiten 106–107</button>
+</div>
+<p>Auf den Seiten 106 und 107 sieht man links die Treppe zur Empore in Schmieden, rechts den Altarschrein mit Maria und Michael in Großkochberg.</p>
 <p>Meist gehe ich einmal um die Kirche herum. Ist die Tür verschlossen, versuche ich, durch ein Fenster einen Blick ins Innere zu werfen.</p>
 <p>So wächst diese Karte, Dorf für Dorf.</p>
 <div class="heartSign"><img src="herz-michael-jahn.png" width="1080" height="1080" alt="Michael Jahn zeigt Herz für Thüringen – dasgrueneherz.de"></div>
@@ -424,9 +403,13 @@ ribbon.id='ribbon'
 ribbon.innerHTML='<button aria-label="Vorwort – Das Buch zur Karte" title="Das Buch zur Karte"><span class="volume"></span>Vorwort</button>'
 document.querySelector('main').append(ribbon)
 
-const miniature=jacket.querySelector('svg').cloneNode(true)
-miniature.innerHTML=miniature.innerHTML.replaceAll('id="','id="mini-').replaceAll('#tree','#mini-tree').replaceAll('url(#','url(#mini-')
-ribbon.querySelector('.volume').append(miniature)
+ribbon.querySelector('.volume').append(jacket.querySelector('img').cloneNode())
+for(const button of $('insideBook').children)button.onclick=()=>{
+ const img=button.querySelector('img')
+ $('pageView').src=img.src
+ $('pageView').alt=img.alt
+ $('pageZoom').showModal()
+}
 ribbon.firstChild.onclick=()=>{book.showModal();book.scrollTop=0}
 $('browseBook').onclick=()=>{book.close();search.value='';typeFilter.value='';fit();toggleGrid(true);grid.scrollTop=0}
 function enlarge(on){
