@@ -265,3 +265,18 @@ body #trails .trHead{text-align:left;padding:19px 5% 0}
  main.expanded #plate #county{font-size:10px;letter-spacing:.06em}
  main.folded #plate #chapel{display:none}
 }
+/* Kirchenteilen */
+#churchShare{box-sizing:border-box;max-width:96vw;padding:clamp(12px,4vw,20px)}
+#churchShare [hidden]{display:none!important}
+#churchModes{display:flex;padding:3px;border-radius:26px;background:#edf3f0;margin:0 0 15px}
+#churchModes button{flex:1;padding:6px 3px;border-radius:23px;background:transparent;min-height:39px;font-size:clamp(12px,3.4vw,14px)}
+#churchModes button[aria-pressed=true],#churchShare #photoX{background:#123e36;color:white}
+#churchShare #photoCardImage{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1200/630;margin:0 0 16px;border-radius:12px;object-fit:contain;background:#f5f7ef}
+#churchCard .shareHead,#cardStatus{font-size:13px;color:#245147}
+#cardStrip{display:flex;position:relative;overflow:auto;gap:7px;padding:2px 0 8px;margin-bottom:8px;scrollbar-width:thin}
+#cardStrip button{padding:2px;background:none;border:2px solid transparent;flex:0 0 66px;height:66px;box-sizing:border-box;overflow:hidden}
+#cardStrip button[aria-pressed=true]{border-color:#087960}
+#cardStrip button img{width:100%;height:100%;margin:0;object-fit:cover;border-radius:6px}
+#churchShare #sendPhotoUrl{width:100%;margin-top:8px}
+#cardStatus:not(:empty){margin-top:10px}
+#churchCard input{width:100%;box-sizing:border-box;font:400 16px system-ui;color:#526960;padding:10px 0 0;background:none;border:0}
