@@ -419,7 +419,7 @@ function enlarge(on){
 }
 jacket.onclick=()=>enlarge(!book.classList.contains('enlarged'))
 book.onclose=()=>enlarge(false)
-})()</script><script src="./mobil.js?v=atlas7"></script><script src="spuren.js?v=atlas6"></script><link rel="stylesheet" href="modern.css?v=atlas6"><script src="share.js?v=1"></script><script>;(()=>{
+})()</script><script src="./mobil.js?v=atlas7"></script><script src="spuren.js?v=atlas6"></script><link rel="stylesheet" href="modern.css?v=atlas8"><script src="share.js?v=1"></script><script>;(()=>{
 const $id=id=>document.getElementById(id)
 const reader=$id('reader'),article=dlg.querySelector('article')
 const label=document.createElement('div')
@@ -467,12 +467,51 @@ const nav=document.querySelector('header nav')
 nav.setAttribute('aria-label','Hauptnavigation')
 const handle=document.createElement('button')
 handle.id='sheetGrip'
-handle.setAttribute('aria-label','Kirchenvorschau verkleinern')
-handle.onclick=()=>{
- const small=document.querySelector('main').classList.toggle('folded')
- handle.setAttribute('aria-label',small?'Kirchenvorschau vergrößern':'Kirchenvorschau verkleinern')
- map.invalidateSize({pan:false})
+const main=document.querySelector('main'),plate=$id('plate')
+let drag,skipClick=false
+const maxHeight=()=>Math.min(420,Math.max(190,main.clientHeight*.65))
+function resize(height){
+ const compact=height<128
+ const h=Math.min(maxHeight(),Math.max(176,height))
+ main.classList.toggle('folded',compact)
+ main.classList.toggle('expanded',!compact&&h>=245)
+ main.style.setProperty('--bottom',compact?'77px':h+'px')
+ handle.setAttribute('aria-label',compact?'Vorschau öffnen':h>=245?'Vorschau verkleinern':'Vorschau vergrößern')
+ map.invalidateSize({pan:false,debounceMoveend:true})
 }
+handle.setAttribute('aria-label','Vorschau vergrößern')
+handle.title='Zum Anpassen ziehen oder tippen'
+handle.addEventListener('touchend',e=>e.preventDefault(),{passive:false})
+handle.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ skipClick=false
+ drag={id:e.pointerId,y:e.clientY,h:plate.offsetHeight}
+ handle.setPointerCapture(e.pointerId)
+}
+handle.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ const dy=drag.y-e.clientY
+ if(Math.abs(dy)>4)skipClick=true
+ if(skipClick)resize(drag.h+dy)
+}
+handle.onlostpointercapture=handle.onpointercancel=()=>{drag=null}
+handle.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return
+ drag=null
+ if(!skipClick)cycleHeight()
+}
+handle.onclick=e=>{if(!e.detail)cycleHeight()}
+function cycleHeight(){
+ resize(main.classList.contains('folded')?188:main.classList.contains('expanded')?77:maxHeight())
+}
+handle.onkeydown=e=>{
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return
+ e.preventDefault()
+ resize(e.key==='ArrowUp'?(plate.offsetHeight<150?188:plate.offsetHeight+55):(plate.offsetHeight<=188?77:plate.offsetHeight-55))
+}
+window.addEventListener('resize',()=>{
+ if(main.style.getPropertyValue('--bottom')&&innerWidth<=760&&main.clientHeight)resize(parseFloat(main.style.getPropertyValue('--bottom')))
+})
 $id('plate').prepend(handle)
 })()
 </script></html>
