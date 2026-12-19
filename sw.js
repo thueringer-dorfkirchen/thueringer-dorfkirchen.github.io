@@ -1,5 +1,5 @@
-const shell='dorfkirchen-app-6', albums='dorfkirchen-alben-1'
-const files=['original-cover.jpg','title-page.jpg','pages-106-107.jpg','modern.css?v=atlas6','share.js?v=1','./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=atlas6','spuren.js?v=atlas6','spuren.css?v=1','mobil.js','mobil.css','manifest.webmanifest','thueringen-herz.png?v=atlas6','herz-michael-jahn.png','region.png','icons/kirche-180.png','icons/kirche-192.png','icons/kirche-512.png']
+const shell='dorfkirchen-app-7', albums='dorfkirchen-alben-1'
+const files=['original-cover.jpg','title-page.jpg','pages-106-107.jpg','modern.css?v=atlas6','share.js?v=1','./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=atlas6','spuren.js?v=atlas6','spuren.css?v=1','mobil.js?v=atlas7','mobil.css','manifest.webmanifest?v=atlas7','thueringen-herz.png?v=atlas6','herz-michael-jahn.png','region.png','icons/kirche-180.png?v=atlas7','icons/kirche-192.png?v=atlas7','icons/kirche-512.png?v=atlas7']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(shell)
  await cache.addAll(files.map(f=>new Request(f,{cache:'reload'})))

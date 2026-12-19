@@ -3,7 +3,7 @@ const help=document.createElement('dialog')
 help.id='appInfo'
 help.setAttribute('aria-labelledby','appTitle')
 help.innerHTML=`<form method="dialog"><button class="close" aria-label="Schließen">×</button></form>
-<img width="60" height="60" src="icons/kirche-192.png" alt="">
+<img width="60" height="60" src="icons/kirche-192.png?v=atlas7" alt="">
 <h2 id="appTitle">Dorfkirchen unterwegs</h2>
 <section id="installGuide"><h3>Als App installieren</h3>
 <p><b>iPhone und iPad</b> · In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. Falls angeboten, „Als Web-App öffnen“ aktivieren und „Hinzufügen“ antippen.</p>
