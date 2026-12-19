@@ -162,3 +162,15 @@
  #spuren .spPeople button{flex-direction:column;gap:4px;padding:5px 0;border-radius:13px;border-color:transparent;font-size:clamp(10px,2.95vw,13px)}
  #spuren .spPeople svg{width:38px;height:38px}
 }
+#spuren .spShare{display:inline-flex;align-items:center;gap:6px;border-radius:22px;background:#123e36;color:white;padding:10px 14px;min-height:40px}
+#storySharing{background:#fff;color:#143d34;width:min(490px,94vw);max-width:94vw;max-height:92dvh;margin:auto;padding:18px;border:0;border-radius:22px;box-sizing:border-box;font:500 15px/1.35 system-ui;overflow:auto;text-align:left}
+#storySharing::backdrop{background:#061f1b9c}
+#storySharing .shareBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#storySharing h2{color:inherit;margin:0;font:700 21px/1.2 system-ui;letter-spacing:-.7px}
+#storySharing img:not([hidden]){display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px}
+#storySharing .shareOptions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+#storySharing button,#storySharing a{display:grid;place-items:center;flex:1 0 auto;min-height:44px;background:#e9f2ee;color:#123e36;border:0;border-radius:24px;padding:0 14px;text-decoration:none;cursor:pointer;font:600 14px system-ui}
+#storySharing .shareBar button{flex:none;padding:0;width:38px;min-height:38px;font-size:23px}
+#storySharing a{background:#123e36;color:white}
+#storySharing input{width:100%;padding:10px 4px;box-sizing:border-box;border:0;background:transparent;color:#48645c;font:400 16px system-ui}
+#storySharing .shareResult{color:#066a52}
