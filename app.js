@@ -217,10 +217,12 @@ function fit(){
  window.updatePlate?.(visible)
  filterRows(visible)
  grid.scrollTop=0
- $('empty').hidden=!!visible.length
- if(visible.length){
+ const storyBounds=visible.concat(nearby.slice(0,4)).map(a=>photos[a[0]].p)
+ if(window.storyPoint)storyBounds.push(window.storyPoint)
+ $('empty').hidden=!!storyBounds.length
+ if(storyBounds.length){
   const narrow=map.getSize().x<600
-  map.fitBounds(visible.concat(nearby.slice(0,4)).map(a=>photos[a[0]].p),{paddingTopLeft:[narrow?35:60,Math.min(map.getSize().y*.44,narrow?105:128)],paddingBottomRight:[narrow?38:65,55],maxZoom:visible.length===1?16:18,animate:false})
+  map.fitBounds(storyBounds,{paddingTopLeft:[narrow?35:60,Math.min(map.getSize().y*.44,narrow?105:128)],paddingBottomRight:[narrow?38:65,55],maxZoom:storyBounds.length===1?16:18,animate:false})
  }
  draw()
 }

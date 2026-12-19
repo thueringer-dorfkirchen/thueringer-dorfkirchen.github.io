@@ -45,3 +45,120 @@
 @media(max-width:760px){.trTopics{grid-template-columns:repeat(6,1fr)}#trails .trTopics button{grid-column:span 2;min-height:37px;padding-block:5px}#trails .trTopics button:nth-last-child(-n+2){grid-column:span 3}#trails .trTopics button:nth-child(6){font-size:14px}.trHead{padding-top:10px}#trails h2{margin-bottom:4px}.trPlace span{overflow-wrap:anywhere}#trails .trPlace{font-size:21px}}
 @media(max-height:500px){#trails .trKicker:first-child{display:none}#trails h2{font-size:21px}#trails .trTopics{display:flex;flex-wrap:nowrap;justify-content:start;overflow:auto}#trails .trTopics button{padding:5px 8px;white-space:nowrap;flex-shrink:0}.trFoot{padding:4px}}
 @media(max-width:375px){#trails .trHead>.trKicker{letter-spacing:1px;font-size:9px;padding-right:24px}}
+/* Geschichten */
+#spuren{padding:0;border:0;border-radius:22px;width:min(1140px,96vw);height:94dvh;max-height:94dvh;max-width:96vw;margin:auto;color:#113c35;background:#fdfefa;overflow:hidden;text-align:left;--pad:clamp(20px,4vw,48px)}
+#spuren[open]{display:flex;flex-direction:column}
+#spuren::backdrop{background:#071d19b8;backdrop-filter:blur(6px)}
+#spuren :is(button,input,select){border:none;background:none;cursor:pointer;font:600 14px/1.3 system-ui;letter-spacing:0;color:inherit;margin:0;padding:0;min-width:0;min-height:0;border-radius:0;text-transform:none;box-shadow:none}
+#spuren button:focus-visible,#spuren select:focus-visible{outline:3px solid #15a88c;outline-offset:-3px}
+#spuren .spTop,.spSub,.spIntro,.spTools,.spTabs,.spChips,.spActions{display:flex;align-items:center;gap:12px}
+#spuren .spTop{padding:14px var(--pad);border-bottom:1px solid #dae5df;background:white}
+#spuren h2,#spuren h3{margin:0;text-align:left;color:inherit;letter-spacing:-.043em;font-size:23px;font-weight:690;line-height:1.1}
+#spuren .spTabs{margin-left:auto;background:#edf2ed;border-radius:24px;padding:3px;gap:0}
+#spuren .spTabs button{border-radius:24px;padding:9px 16px}
+#spuren [aria-pressed=true]:is(.spTabs button,.spChips button),#spuren .spAction{background:#123e36;color:white;border-color:#123e36}
+#spuren .spClose{border-radius:50%;width:40px;height:40px;line-height:1;background:#edf2ed;font-size:24px;font-weight:400;flex-shrink:0}
+#spuren .spBack{margin-right:auto;min-height:40px}
+.spScroll{overflow:auto;overscroll-behavior:contain}
+.spPage{padding:30px var(--pad) 50px}
+.spIntro,.spSub{justify-content:space-between}
+#spuren .spIntro h3{font-size:clamp(25px,3vw,36px)}
+#spuren :is(.spDay,.spMap){color:#006e5b;min-height:36px}
+#spuren .spTools{margin:17px 0 23px}
+.spChips{overflow-x:auto;gap:7px;scrollbar-width:thin;padding:3px 22px 6px 0;mask-image:linear-gradient(to right,#000 95%,transparent)}
+#spuren .spChips button,#spuren select,#spuren input{white-space:nowrap;flex-shrink:0;border:1px solid #ccd9d1;border-radius:40px;padding:10px 15px;font-size:13px;background:#fff}
+#spuren select{background:#eef4ed;border-color:transparent;max-width:165px}
+#spuren input{cursor:text;width:225px}
+.spHero{display:grid;grid-template-columns:52% 1fr;border-radius:20px;overflow:hidden;background:#e8f1e8}
+.spArt{background:#163e35;position:relative;overflow:hidden;isolation:isolate}
+.spHero .spArt{min-height:336px}
+#spuren .spArt :is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .35s}
+.spLabel{position:absolute;background:#fffdf5;left:16px;top:15px;border-radius:20px;font-size:12px;font-weight:650;padding:7px 12px;color:#183d35;box-shadow:0 1px 5px #0001}
+.spInfo{padding:clamp(26px,3.3vw,46px);align-self:center}
+.spMeta{font-size:12px;line-height:1.45;letter-spacing:.1em;color:#196955;text-transform:uppercase;font-weight:750}
+#spuren .spInfo h3{font-size:clamp(32px,3.5vw,47px);line-height:1.02;margin:13px 0 16px;text-wrap:balance;hyphens:auto}
+#spuren p{margin:0 0 20px;line-height:1.55;font-size:16px;color:#354e47}
+#spuren .spAction{padding:14px 21px;border-radius:32px}
+.spSub{margin:23px 0 12px}
+.spCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}
+#spuren .spCard{text-align:left;align-self:start;display:block;width:100%;height:auto}
+.spCard .spArt{aspect-ratio:1.61;border-radius:14px;margin-bottom:15px}
+#spuren .spCard strong{display:block;font-size:22px;line-height:1.15;letter-spacing:-.03em;margin-top:6px;hyphens:auto}
+#spuren .spCard:hover img{transform:scale(1.05)}
+#spuren .spCard:hover strong,#spuren .spMap:hover,#spuren .spDay:hover{text-decoration:underline}
+.spArticle{max-width:655px;margin:21px auto 42px}
+#spuren .spArticle p{font-size:18px;line-height:1.65}
+.spArticle small{display:block;color:#546861;margin-bottom:25px;line-height:1.5}
+.spArticle a{color:#056d56;font-size:14px}
+.spActions{margin:28px 0;gap:20px;flex-wrap:wrap}
+#spuren .spMore{margin-bottom:20px}
+.spPin span{display:block;background:#153e33;color:white;padding:8px 0;text-align:center;border-radius:22px;border:2px solid white;box-shadow:0 3px 12px #1235;font-weight:bold}
+.spPin span:after{content:'';position:absolute;top:100%;left:55px;border:6px solid transparent;border-top-color:#153e33}
+@media(max-width:850px){.spCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ #spuren[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;--pad:17px}
+ #spuren .spTop{padding:10px 12px;gap:7px}
+ #spuren h2{font-size:19px}
+ #spuren .spTabs button{font-size:12px;padding:9px 11px}
+ #spuren .spClose{width:36px;height:36px}
+ .spPage{padding-top:20px}
+ .spIntro{align-items:flex-start;flex-direction:column;gap:2px}
+ #spuren .spIntro h3{font-size:clamp(24px,6.6vw,32px);max-width:100%;text-wrap:balance}
+ #spuren .spDay{font-size:13px}
+ #spuren .spTools{margin:7px 0 13px;gap:5px}
+ #spuren select{max-width:119px;padding:10px 6px}
+ #spuren input{width:100%}
+ #spuren .spTools:has(input){flex-wrap:wrap}
+ .spChips{scrollbar-width:none;padding-bottom:3px}
+ .spHero{grid-template-columns:1fr;border-radius:15px}
+ .spHero .spArt{min-height:0;aspect-ratio:1.65}
+ .spInfo{padding:21px}
+ #spuren .spInfo h3{font-size:30px;margin:9px 0 11px}
+ #spuren .spInfo p{font-size:15px;margin-bottom:14px}
+ .spMeta{font-size:11px}
+ .spCards{gap:24px 12px}
+ #spuren .spCard strong{font-size:18px}
+ .spCard .spArt{aspect-ratio:1.15;margin-bottom:10px}
+ .spCard .spLabel{font-size:10px;left:7px;top:8px;padding:5px 8px}
+ .spSub{margin-top:16px}
+ .spActions{gap:12px}
+}
+@media(max-width:365px){#spuren h2{font-size:17px}#spuren .spTabs button{padding-inline:7px}.spCards{grid-template-columns:1fr}}
+#plate:not(.storyOnly)>.spBibra,#plate.storyOnly>:not(.spBibra):not(#sheetGrip){display:none!important}
+#plate.storyOnly>.spBibra{width:100%;display:flex!important;flex-direction:column;align-items:center;gap:22px;border:0;background:transparent;color:#133e35;cursor:pointer}
+.spBibra .spArt{width:100%;aspect-ratio:1.55;border-radius:16px}
+.spBibra svg{width:100%;height:100%}
+.spBibra>span{display:grid;gap:8px;font-size:15px}
+.spBibra small{color:#176653;font-weight:650}
+.spBibra strong{font-size:clamp(20px,2.2vw,30px);letter-spacing:-.04em;line-height:1.06}
+@media(max-width:900px){
+ #plate.storyOnly>.spBibra{flex-direction:row;text-align:left;gap:14px}
+ .spBibra .spArt{width:29%;flex:none;aspect-ratio:1}
+ main.folded .spBibra .spArt,main.folded .spBibra small{display:none}
+}
+#spuren .spRef{display:block;width:fit-content;margin-top:12px}
+#spuren .spArticle a{overflow-wrap:anywhere}
+#spuren .spTools:has(input) .spChips{flex:1;min-width:0}
+#spuren .spTools:has(input) select{max-width:48%}
+@media(max-width:740px){
+ #spuren .spTools:has(input){display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #spuren .spTools:has(input) input{grid-column:1/-1;width:100%;box-sizing:border-box}
+ #spuren .spTools:has(input) select{max-width:142px}
+}
+#spuren .spAllMap{width:100%;margin:0 0 16px;min-height:44px;white-space:normal}
+#spuren .spFeature{display:block;width:100%;margin-bottom:18px;text-align:left;background:#e6f2ec;color:#104b40;border-left:4px solid #08795d;padding:13px 15px;border-radius:4px 12px 12px 4px;line-height:1.45}
+#spuren .spFeature:hover{background:#d1eade}
+#spuren .spDeck{font:400 16px/1.45 system-ui;color:#415650;max-width:720px;margin:9px 0 16px}
+#spuren .spQuestion{font:400 16px/1.55 system-ui;border-left:3px solid #b07d30;padding:14px 18px;margin:22px 0;background:#faf5e8}
+#spuren .spQuestion strong{display:block;color:#714d18;font-size:14px;margin-bottom:6px}
+@media(max-width:425px){#spuren .spTabs button{padding-inline:7px}#spuren .spTop{gap:4px;padding-inline:8px}#spuren .spTop h2{font-size:clamp(15px,4.7vw,19px)}}
+#spuren .spPeople{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+#spuren .spPeople button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d5e0da;border-radius:32px;padding:5px 10px 5px 6px;background:#fff;color:#143d36}
+#spuren .spPeople svg{flex:none;border-radius:50%;overflow:hidden}
+#spuren .spPeople button:hover{border-color:#40816e}
+#spuren .spPeople button[aria-pressed=true]{color:#fff;background:#123e36;border-color:#123e36}
+@media(max-width:740px){
+ #spuren .spPeople{gap:2px;margin:10px -5px 6px}
+ #spuren .spPeople button{flex-direction:column;gap:4px;padding:5px 0;border-radius:13px;border-color:transparent;font-size:clamp(10px,2.95vw,13px)}
+ #spuren .spPeople svg{width:38px;height:38px}
+}
