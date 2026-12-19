@@ -1,0 +1,47 @@
+#trails{width:min(980px,95vw);max-width:100%;height:min(850px,93dvh);max-height:100dvh;padding:0;margin:auto;background:#faf7ed;color:#173c34;border:1px solid #c6b48c;border-radius:8px;overflow:hidden;font:16px/1.45 system-ui}
+#trails[open]{display:flex;flex-direction:column}
+#trails::backdrop{background:#071d19cf}
+.trHead{text-align:center;background:#173e35;color:#fff9e8;padding:22px 14px 0;border-bottom:3px double #d0ac68;position:relative}
+.trKicker,#churchLabel .trKicker{font:650 10px/1.45 system-ui;letter-spacing:1.55px;text-transform:uppercase;color:#806333}
+.trHead .trKicker{color:#e8c889}
+#trails h2{color:inherit;margin:4px 0 10px;font:normal 40px/1.1 Georgia,serif}
+#trails button,.trLinks button,#trBadge button{cursor:pointer;background:none;color:inherit;border:0;border-radius:0;padding:0;font:inherit}
+#trails .trX{position:absolute;right:9px;top:8px;width:44px;height:44px;font:26px Georgia;display:grid;place-items:center}
+.trTopics,.trLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0 12px}
+#trails .trTopics button{padding:10px 9px;border-bottom:3px solid transparent;font:18px Georgia}
+#trails .trTopics button:is([aria-pressed=true],:hover){color:#ffe0a2;border-color:#deb86f}
+.trPages{flex:auto;overflow:auto;overscroll-behavior:contain;padding:22px 4% 32px}
+.trIntro{text-align:center;margin-bottom:18px}
+.trLead,#churchLabel .trLead{font:italic 26px/1.18 Georgia;color:#204436;margin-top:5px}
+.trWrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6%}
+.trRow{border-top:1px solid #bba97e;padding-top:16px}
+#trails .trPlace{display:flex;text-align:left;align-items:center;width:100%;gap:15px;font:24px/1.14 Georgia}
+#trails .trPlace:hover{color:#8f3426}
+#trails .trPlace img{width:82px;height:82px;object-fit:cover;border:4px solid white;outline:1px solid #c6b48c;box-shadow:0 4px 8px #4c361222}
+.trPlace small{display:block;color:#716345;font:italic 16px/1.2 Georgia;margin-top:5px}
+.trArrow{margin-left:auto;color:#996b28}
+.trStory,#churchLabel .trStory{margin-top:16px;text-align:left;display:block;padding:0;color:#263a30}
+.trStory h3,#churchLabel .trStory h3{margin:5px 0;font:normal 22px/1.15 Georgia;color:#163b31}
+.trStory p,#churchLabel .trStory p{margin:6px 0;font:17px/1.45 Georgia;color:inherit}
+.trStory a,#churchLabel .trStory a{display:inline;font:500 12px/1.4 system-ui;color:#765525;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.trSeal,#churchLabel .trSeal,.pin .trSeal,.pin .trNumber{display:grid;place-items:center;float:right;margin-left:6px;color:#fff4d5;background:#9c3326;border-radius:50%;border:3px double #efd3a1;width:36px;height:36px;font:italic bold 23px Georgia;box-shadow:0 1px 3px #44271140}
+.pin .trSeal,.pin .trNumber{position:absolute;top:-8px;left:-15px;width:26px;height:26px;font-size:16px}
+.pin .trNumber{background:#69502c;font:600 12px system-ui}
+.trFoot{text-align:center;border-top:1px solid #cebf9f;padding:12px;background:#f4efe1}
+#trails .trFoot button,#trBadge{background:#173e35;color:white;border-radius:4px;font:600 14px system-ui}
+#trails .trFoot button{padding:14px 24px}
+#trBadge:not([hidden]){position:absolute;top:calc(100% + 8px);left:0;display:flex;align-items:center;justify-content:space-between;width:100%;box-shadow:0 4px 10px #173e3530}
+#trBadge button{padding:0 12px;min-height:44px}
+#trBadge button:last-child{font-size:22px;min-width:44px}
+#churchLabel .trDetail{border-block:1px solid #cdbd99;padding:16px 0;margin-top:18px}
+#churchLabel .trLinks{justify-content:start;gap:12px}
+#churchLabel .trLinks button{min-height:42px;font:600 14px system-ui;color:#174338}
+@media(max-width:1100px){header.heartLeft nav button{gap:0;font-size:0;padding-inline:5px}}
+@media(max-width:760px){.trWrap{grid-template-columns:1fr}#trails{height:96dvh;width:96vw}.trHead{padding:16px 4px 0}#trails h2{font-size:30px}.trTopics{display:grid;grid-template-columns:repeat(3,1fr);gap:0}#trails .trTopics button{font-size:16px;padding:9px 1px}.trLead{font-size:22px}.trPages{padding:17px 5%}header.heartLeft nav{gap:1px}header.heartLeft .fanHeart{margin-right:3px}header.heartLeft #subtitle{font-size:10px}header.heartLeft h1{font-size:17px}}
+@media(max-width:385px){header.heartLeft #subtitle{display:none}header.heartLeft h1{white-space:normal;line-height:1.1}}
+@media(max-width:420px){#trBadge:not([hidden]){left:-62px;width:calc(100% + 62px);top:calc(100% + 29px)}}
+#trails .trFoot button{margin:auto;justify-content:center}#trails .trTopics button{justify-content:center}
+@media(min-width:761px){#trails .trTopics button{font-size:clamp(15px,1.8vw,18px);padding-inline:4px}.trTopics{gap:0 10px}}
+@media(max-width:760px){.trTopics{grid-template-columns:repeat(6,1fr)}#trails .trTopics button{grid-column:span 2;min-height:37px;padding-block:5px}#trails .trTopics button:nth-last-child(-n+2){grid-column:span 3}#trails .trTopics button:nth-child(6){font-size:14px}.trHead{padding-top:10px}#trails h2{margin-bottom:4px}.trPlace span{overflow-wrap:anywhere}#trails .trPlace{font-size:21px}}
+@media(max-height:500px){#trails .trKicker:first-child{display:none}#trails h2{font-size:21px}#trails .trTopics{display:flex;flex-wrap:nowrap;justify-content:start;overflow:auto}#trails .trTopics button{padding:5px 8px;white-space:nowrap;flex-shrink:0}.trFoot{padding:4px}}
+@media(max-width:375px){#trails .trHead>.trKicker{letter-spacing:1px;font-size:9px;padding-right:24px}}

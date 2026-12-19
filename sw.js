@@ -1,5 +1,5 @@
-const shell='dorfkirchen-app-2', albums='dorfkirchen-alben-1'
-const files=['./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=archiv1045','mobil.js','mobil.css','manifest.webmanifest','thueringen-herz.png','herz-michael-jahn.png','region.png','icons/kirche-180.png','icons/kirche-192.png','icons/kirche-512.png']
+const shell='dorfkirchen-app-3', albums='dorfkirchen-alben-1'
+const files=['./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=spuren1','spuren.js?v=1','spuren.css?v=1','mobil.js','mobil.css','manifest.webmanifest','thueringen-herz.png','herz-michael-jahn.png','region.png','icons/kirche-180.png','icons/kirche-192.png','icons/kirche-512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(shell)
  await cache.addAll(files.map(f=>new Request(f,{cache:'reload'})))

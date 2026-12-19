@@ -108,8 +108,10 @@ function titleDetails(d){
   note.textContent=m.hint
   field.append(note)
  }
+ window.renderTrail?.(field,d)
 }
 function filterSite(d,term){
+ if(window.trailMatch&&!window.trailMatch(d.group))return false
  const m=siteInfo(d)
  const words=normal([d.name,m.title,m.alt,m.code,m.kind].join(' '))
  return (window.kirchenFilter?.(d) ?? (!typeFilter.value||typeFilter.value===m.kind))&&term.split(/\s+/).every(t=>words.includes(t))
@@ -251,6 +253,7 @@ function draw(){
   }
   if(many)btn.classList.add('pile')
   else if(a.length>1)btn.insertAdjacentHTML('beforeend','<strong>'+a.length+'</strong>')
+  window.trailMark?.(btn,items)
   btn.onclick=()=>{
    if(many){
     if(map.getZoom()>=18){
