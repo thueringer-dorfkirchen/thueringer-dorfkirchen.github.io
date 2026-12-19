@@ -112,7 +112,7 @@ function titleDetails(d){
 function filterSite(d,term){
  const m=siteInfo(d)
  const words=normal([d.name,m.title,m.alt,m.code,m.kind].join(' '))
- return (!typeFilter.value||typeFilter.value===m.kind)&&term.split(/\s+/).every(t=>words.includes(t))
+ return (window.kirchenFilter?.(d) ?? (!typeFilter.value||typeFilter.value===m.kind))&&term.split(/\s+/).every(t=>words.includes(t))
 }
 
 function toggleGrid(on){

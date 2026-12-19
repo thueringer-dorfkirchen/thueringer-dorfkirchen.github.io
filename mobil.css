@@ -1,0 +1,18 @@
+body #appHelp,body #saveAlbum,body #installNow{background:#183f35;color:#fff9e9;border-radius:4px;padding:11px 15px;min-height:44px;font:600 14px system-ui}
+body #appHelp{background:none;color:#79512d;padding-left:0;text-decoration:underline;text-underline-offset:4px}
+body #saveAlbum{margin:4px 0 12px}
+body #saveAlbum[aria-pressed=true]{color:#183f35;background:#e5ebe1}
+body #saveNote:not(:empty){display:block;color:#943b29;margin-bottom:12px}
+body #appInfo{width:min(92vw,460px);max-height:88dvh;overflow:auto;background:#fbf8ee;color:#183f35;padding:28px;border-radius:8px;font:15px/1.45 system-ui}
+#appInfo img{border-radius:14px}
+#appInfo h2{font:30px Georgia;margin:12px 0}
+#appInfo h3{font:600 17px Georgia;margin:18px 0 6px}
+#appInfo p{margin:8px 0}
+#appInfo #appState{border-top:1px solid #d6c6a9;padding-top:12px;font-size:13px}
+#appInfo button[hidden]{display:none}
+@media(display-mode:standalone){
+ html{background:#183f35}
+ html body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#183f35}
+}
+header nav button:disabled{opacity:.45}
+main.listing #empty:not([hidden]){width:min(88%,370px);white-space:normal;text-align:center;line-height:1.55;padding:18px}

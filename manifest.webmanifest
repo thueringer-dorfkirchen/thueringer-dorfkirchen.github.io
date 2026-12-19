@@ -1,0 +1,11 @@
+{
+ "id":"./","name":"Thüringer Dorfkirchen","short_name":"Dorfkirchen",
+ "description":"Michael Jahns Fotoarchiv mit Karte, Kirchensteckbriefen und persönlichem Bildband für unterwegs.",
+ "lang":"de","start_url":"./","scope":"./","display":"standalone",
+ "theme_color":"#183f35","background_color":"#faf7ed",
+ "icons":[
+  {"src":"icons/kirche-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"icons/kirche-512.png","sizes":"512x512","type":"image/png"},
+  {"src":"icons/kirche-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}
