@@ -311,7 +311,7 @@ function display(){
  }
  highlightPlate()
  $('town').textContent=d.name
- $('chapel').textContent=info.title||info.kind
+ $('chapel').textContent=(info.title||info.kind)+' · '+a.length+(a.length===1?' Foto':' Fotos')
  $('county').textContent=info.profile?.district||info.code||'Thüringen'
  $('position').textContent=String(n+1).padStart(2,'0')+'   /   '+pages.length
  for(const b of document.querySelectorAll('.flip button'))b.disabled=pages.length===1

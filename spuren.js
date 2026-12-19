@@ -47,7 +47,10 @@ function drawBook(t){
  for(const s of list){
  const row=make(wrap,'div','trRow'), a=groups.get(s.key)
  const btn=make(row,'button','trPlace')
- const im=make(btn,'img',''); im.src='img/'+photos[a[0]].id+'-small.webp';im.alt='';im.loading='lazy'
+ const pics=make(btn,'span','storyPics')
+ for(const i of a.slice(0,2)){
+ const im=make(pics,'img',''); im.src='img/'+photos[i].id+(row===wrap.firstChild?'':'-small')+'.webp'; im.alt=''; im.loading='lazy'
+ }
  const info=make(btn,'span','',(t==='Kuriositäten'?'':(keys(t).indexOf(s.key)+1)+' · ')+s.place);make(info,'small','',s.church)
  make(btn,'span','trArrow','→')
  btn.onclick=()=>{book.close();openAlbum(a)}
