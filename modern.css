@@ -1,0 +1,85 @@
+:root{--ink:#123b36;--paper:#fff;--gold:#077568;--edge:#dce4e2;--serif:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body,body *:not(.leaflet-control-zoom-in,.leaflet-control-zoom-out){font-family:var(--serif)!important;font-style:normal!important}
+body header.heartLeft{background:#113934;color:#fff;box-shadow:0 2px 6px #102f2e25}
+header.heartLeft:after,#rose,.rubric i{display:none!important}
+header.heartLeft h1{font-weight:650;letter-spacing:-.03em}
+header.heartLeft #subtitle,#stats small,#editor summary{color:#d5e6e2}
+header.heartLeft nav button{font-weight:550;color:#d9ebe7}
+header.heartLeft nav button:is(.active,:hover){color:#9ff4ce;border-color:#80ecc2}
+@media(min-width:1101px){header.heartLeft nav button{font-size:15px}}
+@media(max-width:760px){header.heartLeft h1{font-size:clamp(14px,4vw,18px)}header.heartLeft #subtitle{white-space:normal;line-height:1.25}header.heartLeft>div{min-width:0}header.heartLeft #editor summary{width:34px}}
+main #map .leaflet-tile-pane{filter:saturate(.74)}
+main #map{background:#e8f0ed}
+main #findChurchBox,#photoTour{border:1px solid #d5dfdc;border-radius:12px;box-shadow:0 3px 15px #12393220}
+#photoTour button{border-radius:8px}
+#map .pin:not(.pile) span{font-size:11px;font-weight:600;line-height:1.3;border-radius:6px;max-width:118px}
+#map .pin strong{background:#126a60}
+#ribbon button,#ribbon button:hover,#ribbon button:focus-visible{clip-path:none;box-shadow:0 2px 8px #132f3424;border-radius:0 0 10px 10px;background:#a7362e;padding:10px 3px;font-size:12px;color:white;font-weight:600}
+#ribbon button::before{display:none}
+#ribbon .volume{transform:none;box-shadow:none;border-radius:2px}
+#ribbon{filter:none}
+#plate .frame,main #grid button{padding:0;border:0;border-radius:12px;box-shadow:none}
+#plate .rubric,#plate #county,#churchLabel>span:first-child,body .trKicker,#churchLabel .trKicker{letter-spacing:.09em;color:#19695c;font-weight:700}
+#plate #town,main #grid b,dialog[aria-labelledby=name] #name,dialog h2,#trails h2,#churchLabel>b,.trLead,#churchLabel .trLead{font-weight:650;letter-spacing:-.03em}
+#plate #chapel{font-size:16px;color:#49635e}
+#plate #explore{border-radius:9px}
+#plate .flip button{border:0;background:#eff5f3;color:var(--ink);font-size:20px}
+@media(max-width:760px){#plate #town{font-size:20px;margin-block:4px}#plate #chapel{font-size:14px}#plate #county{font-size:10px}#plate #explore{font-size:13px}}
+body dialog[aria-labelledby=name]{border-radius:14px}
+dialog article #churchLabel>b{font-size:21px}
+dialog article #churchLabel .wikiLead,#churchLabel .trStory p,#trails .trStory p{font-size:16px;line-height:1.55;text-align:left;color:#29413d}
+#churchLabel a,#churchLabel .trStory a,#trails .trStory a{color:#096457}
+#trails{background:white;border:0;border-radius:16px}
+#trails .trHead{background:#113934;color:white;border:0}
+#trails .trHead .trKicker{color:#a7e7d3}
+#trails .trHead h2{font-size:28px}
+#trails .trTopics button{font-weight:550;font-size:14px}
+#trails .trTopics button:is([aria-pressed=true],:hover){color:#98f1d0;border-color:#98f1d0}
+#trails .trPlace{font-size:19px;font-weight:650}
+#trails .trPlace img{border-radius:10px;box-shadow:none;outline:0;border:0}
+#trails .trPlace small{font-size:14px;color:#4f6763}
+#trails .trRow,#churchLabel .trDetail{border-color:var(--edge)}
+#trails .trStory h3,#churchLabel .trStory h3{font-size:19px;font-weight:640}
+#trails .trLead,#churchLabel .trLead{font-size:21px;font-weight:650}
+#trails .trFoot{background:#f4f8f6;border-color:var(--edge)}
+#trails .trFoot button{border-radius:10px}
+#trails .trArrow{color:var(--ink)}
+.trStory .trSeal,#churchLabel .trSeal,#map .pin .trSeal,#map .pin .trNumber{border:2px solid white;box-shadow:none;background:#ad3b30}
+#map .pin .trNumber{background:#0b6157}
+#actionBar #shareChurch{margin-left:auto;margin-right:8px}
+#shareChurch,#actionBar #editPoint{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#103d37;border:0;border-radius:12px;padding:0 14px;min-height:44px;font-weight:600;font-size:14px}
+#reader #motifBar{display:flex;align-items:center;gap:10px;padding:10px 14px 0;background:white;flex-wrap:wrap;font-size:14px;font-weight:600}
+#motifBar small,.importKind small{color:#146957;font-weight:500;overflow-wrap:anywhere}
+#motifBar select,#attachDialog select,.importKind select{color:#153b35;padding:9px;border-radius:9px;border:1px solid #c9d7d4;background:#f4f8f7;font-size:16px;min-height:44px}
+#reader #photoActions{margin:0;padding:10px 14px 14px;background:white}
+#reader #photoActions button{border-radius:10px;padding-inline:8px}
+dialog.full #reader #motifBar{display:none}
+#pointFiles .importKind,#report .importKind{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+#pointFiles .importKind label{flex:1;min-width:120px;border:0}
+#pointFiles .importKind select{margin:0!important;flex:0 1 152px;width:152px!important}
+#report .importKind img{width:58px;height:58px;border-radius:8px;object-fit:cover}
+#attachDialog,#churchShare{background:white;border-radius:16px;max-height:92dvh;overflow:auto}
+#churchShare{width:min(94vw,490px);padding:20px;border:0;color:#142e2b}
+#churchShare .shareHead,#churchShare .shareAlt,#downloads{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#churchShare .shareHead{margin-bottom:10px}
+#churchShare h2{margin:0;font-size:23px}
+#churchShare button,#churchShare a{min-height:44px;background:#eaf3f0;color:#16473f;border-radius:10px;font-size:14px;font-weight:600;padding:10px 12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#churchShare button[hidden]{display:none}
+#churchShare .shareHead button{width:44px;font-size:22px}
+#churchShare :is(label,b){font-size:14px;font-weight:600}
+#shareText{width:100%;margin:6px 0 16px;resize:vertical;font-size:16px;line-height:1.4;padding:10px;color:#173c34;border-radius:9px;border:1px solid #bdceca}
+#sharePhotos{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-height:31dvh;overflow:auto}
+#churchShare #sharePhotos button{position:relative;padding:0;aspect-ratio:1;overflow:hidden;border:2px solid transparent}
+#churchShare #sharePhotos img{display:block;width:100%;height:100%;margin:0;object-fit:cover}
+#churchShare #sharePhotos [aria-pressed=true]{border-color:#008568}
+#sharePhotos [aria-pressed=true] span{position:absolute;right:4px;top:4px;background:#006853;color:white;border-radius:50%;border:1px solid white;width:23px;height:23px;display:grid;place-items:center}
+#sharePhotos :disabled{opacity:.5}
+#churchShare p,#shareState,#shareCount{font-size:13px;color:#4b655f;line-height:1.42}
+#shareState{display:block;margin:10px 0}
+#churchShare #nativeShare{width:100%;background:#116457;color:#fff;margin-bottom:10px}
+#churchShare .shareAlt>*{flex:1;padding-inline:5px}
+#downloads{justify-content:start;gap:6px}
+#downloads a{font-size:13px}
+
+#reader #shareChurch{margin:8px 12px;flex-shrink:0;align-self:center}
+dialog.full #reader #shareChurch{display:none}
