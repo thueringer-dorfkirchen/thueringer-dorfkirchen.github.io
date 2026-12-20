@@ -681,22 +681,53 @@ function kirchtuerme(){
    c.fillText(txt,x,y,width)
   }
   rect(0,0,1200,630,light)
-  rect(0,0,580,630,dark)
-  write('THÜRINGER DORFKIRCHEN',44,62,23,'#a4edcf')
-  write('Im Land der tausend Kirchtürme',44,109,29,'white')
-  rect(44,144,480,2,'#468074')
-  write(choice.selectedOptions[0].text.replace(' · ESS',''),44,211,33,'#c0f1d8')
-  write(r.name,44,292,52,'white',490)
+  rect(0,0,604,630,dark)
+  write('THÜRINGER DORFKIRCHEN',32,46,21,'#a4edcf')
+  write('Im Land der tausend Kirchtürme',32,91,32,'white',544)
+  rect(32,115,540,2,'#468074')
+  write(r.name,32,175,48,'white',540)
+  const tiles=Array.from(get('.ktFaith').querySelectorAll('.ktTrio > div'))
   const value=get('.ktRead').textContent.split(' · ').pop()
-  write(value==='–'?'Keine Daten':value,40,405,96,'white',490)
-  const detail=metric>=6?(sample?.[7]?'Wert für '+sample[7]:countries[r.country]):get('.ktBroad').checked?'Weitere Gottesdienststätten mitgezählt':countries[r.country]
-  write(detail,44,458,26,'#c0f1d8',490,500)
-  const source=metric>=6?(sample?'ESS · '+sample[8]+' · '+sample[6].length+' Runden':'Keine regionale ESS-Schätzung'):'© OpenStreetMap-Mitwirkende · ODbL'
-  write(source,44,538,21,'white',495,550)
-  write('thueringer-dorfkirchen.github.io',44,585,22,'#a4edcf',500,500)
-  const box=svg.viewBox.baseVal,scale=Math.min(570/box.width,452/box.height)
+  write(choice.selectedOptions[0].text.replace(' · ESS',''),32,227,23,'#c0f1d8',393,600)
+  c.textAlign='right'
+  write(value,572,228,34,'white',140)
+  c.textAlign='left'
+  if(tiles.length){
+   const lines={
+    'Religiös zugehörig':['Religiös','zugehörig'],
+    'Mitglied einer der beiden Kirchen':['Mitglied einer','der beiden','Kirchen'],
+    'Mitglied der Folkekirke':['Mitglied der','Folkekirke'],
+    'Römisch-katholisch':['Römisch-','katholisch'],
+    'Gottesdienst mind. monatlich':['Gottesdienst','mindestens','monatlich']
+   }
+   tiles.forEach((tile,i)=>{
+    const x=31+184*i,color=tile.style.color
+    c.save()
+    c.beginPath();c.roundRect(x,258,174,208,14);c.clip()
+    rect(x,258,174,208,'white');rect(x,258,174,8,color)
+    c.textAlign='center'
+    write(tile.querySelector('b').textContent,x+87,320,40,color,158)
+    const label=tile.querySelector('span').textContent
+    ;(lines[label]||[label]).forEach((line,k)=>write(line,x+87,351+k*23,20,dark,160,650))
+    const source=tile.querySelector('small').textContent.replace(/ (20[0-9]{2})$/,'\n$1').split('\n')
+    source.forEach((line,k)=>write(line,x+87,448-(source.length-1-k)*20,17,'#435e55',156,550))
+    c.restore()
+   })
+   const area=sample[7]?'ESS für '+sample[7]:countries[r.country]
+   write(area+' · '+sample[6].length+' ESS-Runden',32,503,21,'white',540,600)
+   const local=faith[r.code]
+   const detail=r.country==='DE'?'Zensus · '+percent(local[2])+' evangelisch, '+percent(local[1])+' katholisch':
+    ['CH053','CH054'].includes(r.code)?'Kirchenstatistik für beide Appenzell zusammen':'Gottesdienstbesuch aller Religionen ohne Sonderanlässe'
+   write(detail,32,536,19,'#c0f1d8',540,500)
+  }else{
+   write(value==='–'?'Keine Daten':value,32,340,65,'white',540)
+   write('Für diese Region fehlen ESS-Daten.',32,411,24,light,540)
+  }
+  write(metric>=6?'ESS · European Social Survey':'© OpenStreetMap-Mitwirkende · ODbL'+(get('.ktBroad').checked?' · inkl. weiterer Gottesdienststätten':''),32,570,18,light,540,500)
+  write('thueringer-dorfkirchen.github.io',32,604,20,'#a4edcf',540,550)
+  const box=svg.viewBox.baseVal,scale=Math.min(552/box.width,452/box.height)
   c.save()
-  c.translate(890,245);c.scale(scale,scale);c.translate(-box.x-box.width/2,-box.y-box.height/2)
+  c.translate(902,245);c.scale(scale,scale);c.translate(-box.x-box.width/2,-box.y-box.height/2)
   c.lineJoin='round'
   for(const g of svg.querySelectorAll('g')){
    if(g.style.display==='none')continue
@@ -708,11 +739,11 @@ function kirchtuerme(){
   c.restore()
   const ticks=Array.from(get('.ktScale').children)
   ticks.forEach((t,i)=>{
-   rect(613+i*113,490,105,14,palette[i])
-   write(t.textContent,615+i*113,534,20,dark,102)
+   rect(625+i*113,490,105,14,palette[i])
+   write(t.textContent,627+i*113,534,20,dark,102)
   })
-  write('Orange · Auswahl     Grau · keine Daten',614,571,19,dark,545,550)
-  write('Grenzen © Eurostat GISCO'+(metric>=6?'   ·   Erhebungsjahre variieren':''),614,602,17,dark,550,450)
+  write('Orange · Auswahl     Grau · keine Daten',626,571,19,dark,545,550)
+  write('Grenzen © Eurostat GISCO'+(metric>=6?'   ·   Erhebungsjahre variieren':''),626,602,17,dark,550,450)
   return canvas
  }
  featureButton(()=>shareFeature('kirchtuerme',get('h2').textContent+' · '+regions[selected].name,{region:regions[selected].code,land:country.value,wert:metric,optionen:+get('.ktBroad').checked},mapGraphic()))
