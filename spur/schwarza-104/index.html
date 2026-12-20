@@ -20,4 +20,12 @@
 <meta name="description" content="Was die Gemeinde bei der Weihe hörte, hinterlegte sie für spätere Generationen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=103">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Rede unter dem Altar · Schwarza</h1><img src="card.jpg" alt="Eine Rede unter dem Altar · Schwarza – St. Laurentius, Foto © Michael Jahn"><p>Was die Gemeinde bei der Weihe hörte, hinterlegte sie für spätere Generationen.</p><p>Bei der Kirchweihe 1594 hielt Pfarrer Nicolaus Stier eine Rede. Ihr Text kam zusammen mit den Namen der Spender und Bauherren in einen ausgehöhlten Stein unter dem Altar.</p><p>Neben dem Pfarrer kommen so auch diejenigen ins Spiel, die das Geld für die Kirche gaben und den Bau in die Hand nahmen.</p><a href="https://de.wikipedia.org/wiki/St._Laurentius_(Schwarza)">Wikipedia · St. Laurentius (Schwarza)</a></main>
-<script>location.replace("/?spuren&geschichte=103")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=103",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

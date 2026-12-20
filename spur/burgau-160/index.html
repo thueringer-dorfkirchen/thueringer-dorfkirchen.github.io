@@ -20,4 +20,12 @@
 <meta name="description" content="In Burgau führen zwei Spuren der Familie Cospoth quer durch den Kirchenraum.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=159">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Wappen oben, eine Gruft unten · Burgau</h1><img src="card.jpg" alt="Ein Wappen oben, eine Gruft unten · Burgau – Dreifaltigkeitskirche, Foto © Michael Jahn"><p>In Burgau führen zwei Spuren der Familie Cospoth quer durch den Kirchenraum.</p><p>An der Nordwand lässt sich das Wappen der Familie Cospoth entdecken. Der Stifter der Kirche fand 1701 seine letzte Ruhestätte in der Gruft unter dem Altar.</p><p>Wer von der Nordwand zum Altar blickt, hat beide Erinnerungsorte vor sich. Der zweite liegt unter dem Fußboden.</p><a href="https://de.wikipedia.org/wiki/Dreifaltigkeitskirche_(Burgau)">Wikipedia · Dreifaltigkeitskirche (Burgau)</a></main>
-<script>location.replace("/?spuren&geschichte=159")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=159",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

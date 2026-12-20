@@ -20,4 +20,12 @@
 <meta name="description" content="Der jüdische Lehrer Aron Höxter und der evangelische Pfarrer Ernst Wilhelm Baumann waren Freunde. Sie lasen zusammen Bibeltexte auf Hebräisch und spielten Schach.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=121">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Lehrer, der Pfarrer und das Schachbrett · Bibra bei Meiningen</h1><img src="card.jpg" alt="Der Lehrer, der Pfarrer und das Schachbrett · Bibra bei Meiningen – Schachfiguren"><p>Der jüdische Lehrer Aron Höxter und der evangelische Pfarrer Ernst Wilhelm Baumann waren Freunde. Sie lasen zusammen Bibeltexte auf Hebräisch und spielten Schach.</p><p>In Bibra im Grabfeld wurden 1876 die jüdische und die christliche Schule zusammengelegt. Nun konnten jüdische Lehrer alle Kinder des Dorfes unterrichten. 1913 kam Aron Höxter nach Bibra. Er war auch Vorbeter in der Synagoge und engagierte sich in der Feuerwehr und im Sportverein.</p><p>Mit der nationalsozialistischen Machtübernahme 1933 begann die systematische Ausgrenzung jüdischer Familien. 1934 verließ Höxter mit seiner Familie Bibra. Auch Baumann musste in diesem Jahr gehen. Die Quelle vermutet einen Zusammenhang mit der Freundschaft der beiden.</p><a href="https://juedisches-leben-thueringen.de/pogrome-1938/bibra/">MENORA · Jüdisches Leben in Thüringen</a></main>
-<script>location.replace("/?spuren&geschichte=121")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=121",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

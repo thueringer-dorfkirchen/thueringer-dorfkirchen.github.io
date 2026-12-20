@@ -20,4 +20,12 @@
 <meta name="description" content="Eine Spur der Reformation findet sich in Uhlstädt an einer Hauswand. Der Weg führt von der Kirche zur alten Schule.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=288">Thüringer Dorfkirchen · Spurensuche →</a><h1>Fünf Buchstaben neben der alten Schule · Uhlstädt</h1><img src="card.jpg" alt="Fünf Buchstaben neben der alten Schule · Uhlstädt – Dorfkirche Uhlstädt, Foto © Michael Jahn"><p>Eine Spur der Reformation findet sich in Uhlstädt an einer Hauswand. Der Weg führt von der Kirche zur alten Schule.</p><p>An einem Haus daneben sitzt ein Wappenstein der Familie von Kochberg. Er trägt die Jahreszahl 1532 und die Buchstaben V.D.M.I.E.</p><p>Die Ortsgeschichte löst die Buchstaben als Anfang einer lateinischen Losung auf. Auf Deutsch heißt sie „Das Wort Gottes bleibt in Ewigkeit“.</p><a href="https://www.uhlstaedt-kirchhasel.de/ortsteile/uhlstaedt.html">Gemeinde Uhlstädt-Kirchhasel</a></main>
-<script>location.replace("/?spuren&geschichte=288")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=288",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

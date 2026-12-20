@@ -20,4 +20,12 @@
 <meta name="description" content="Das Jahr 1848 veränderte in Oppershausen den letzten Weg durchs Dorf.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=145">Thüringer Dorfkirchen · Spurensuche →</a><h1>Als der Friedhof umzog · Oppershausen</h1><img src="card.jpg" alt="Als der Friedhof umzog · Oppershausen – St. Marien, Foto © Michael Jahn"><p>Das Jahr 1848 veränderte in Oppershausen den letzten Weg durchs Dorf.</p><p>Bis 1848 begrub man die Verstorbenen rund um die Kirche. Dann wurde der neue Friedhof eingeweiht. Zehn Jahre später ließ man die Patronatsloge restaurieren.</p><p>Im Inneren blieb die alte Sitzordnung noch sichtbar. Die eigene Loge kennzeichnete den Platz der Kirchenpatrone.</p><a href="https://www.oppershausen.de/verzeichnis/visitenkarte.php?mandat=236612">Gemeinde Oppershausen</a></main>
-<script>location.replace("/?spuren&geschichte=145")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=145",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

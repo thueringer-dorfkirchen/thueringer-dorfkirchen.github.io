@@ -20,4 +20,12 @@
 <meta name="description" content="In Oberwellenborn beginnt die Baugeschichte am damaligen Rand der Siedlung.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=81">Thüringer Dorfkirchen · Spurensuche →</a><h1>Drei Jahrhunderte bis zum Langhaus · Oberwellenborn</h1><img src="card.jpg" alt="Drei Jahrhunderte bis zum Langhaus · Oberwellenborn – Dorfkirche Oberwellenborn, Foto © Michael Jahn"><p>In Oberwellenborn beginnt die Baugeschichte am damaligen Rand der Siedlung.</p><p>Am südlichen Dorfrand stand bereits im 12. Jahrhundert eine romanische Kapelle. Das Langhaus kam erst im 15. Jahrhundert hinzu.</p><p>Das Langhaus ist der Teil, in dem sich die Gemeinde versammelt. Seine spätere Entstehung erklärt, warum sich das Alter der Kirche kaum in einer einzigen Jahreszahl ausdrücken lässt.</p><a href="https://unterwellenborn.de/gemeinde/oberwellenborn.html">Gemeinde Unterwellenborn</a></main>
-<script>location.replace("/?spuren&geschichte=81")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=81",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

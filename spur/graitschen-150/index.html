@@ -20,4 +20,12 @@
 <meta name="description" content="Für eine der ältesten Spuren von Graitschen muss man heute nach Franken reisen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=149">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Weg einer Glocke nach Nürnberg · Graitschen</h1><img src="card.jpg" alt="Der Weg einer Glocke nach Nürnberg · Graitschen – Dorfkirche Graitschen, Foto © Michael Jahn"><p>Für eine der ältesten Spuren von Graitschen muss man heute nach Franken reisen.</p><p>Eine kleine Glocke aus Graitschen wird auf die Zeit um 1100 datiert. Seit 1888 befindet sie sich im Germanischen Nationalmuseum in Nürnberg.</p><p>Schon als die Glocke dort ins Museum kam, lagen fast acht Jahrhunderte zwischen ihrem Guss und der Reise.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Graitschen">Wikipedia · Dorfkirche Graitschen</a></main>
-<script>location.replace("/?spuren&geschichte=149")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=149",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

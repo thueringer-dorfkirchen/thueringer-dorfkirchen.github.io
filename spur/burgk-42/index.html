@@ -20,4 +20,12 @@
 <meta name="description" content="In Burgk hat der Orgelbauer seinen Platz in einer Schlosskapelle gefunden.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=41">Thüringer Dorfkirchen · Spurensuche →</a><h1>Silbermann hinter der Schauseite · Burgk</h1><img src="card.jpg" alt="Silbermann hinter der Schauseite · Burgk – Schlosskapelle Burgk, Foto © Michael Jahn"><p>In Burgk hat der Orgelbauer seinen Platz in einer Schlosskapelle gefunden.</p><p>In der Schlosskapelle verbirgt sich eine Orgel von Gottfried Silbermann. Ihr reich verzierter Prospekt rahmt die Pfeifen des 1743 geweihten Instruments.</p><p>Der Prospekt ist das Gesicht einer Orgel. Nur ein Teil der Pfeifen zeigt sich dem Betrachter, der Rest des Instruments steckt dahinter.</p><a href="https://de.wikipedia.org/wiki/Schlosskapelle_Burgk">Wikipedia · Schlosskapelle Burgk</a></main>
-<script>location.replace("/?spuren&geschichte=41")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=41",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

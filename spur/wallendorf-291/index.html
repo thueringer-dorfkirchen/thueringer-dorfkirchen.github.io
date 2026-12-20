@@ -20,4 +20,12 @@
 <meta name="description" content="Die Spur von Wallendorf führt ins benachbarte Katzhütte und an den Hof des Herzogs von Sachsen-Coburg.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=290">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Erlaubnis für weißes Gold · Wallendorf</h1><img src="card.jpg" alt="Eine Erlaubnis für weißes Gold · Wallendorf – Kirche in Lichte-Wallendorf, Foto © Michael Jahn"><p>Die Spur von Wallendorf führt ins benachbarte Katzhütte und an den Hof des Herzogs von Sachsen-Coburg.</p><p>Wolfgang Hammann aus Katzhütte erhielt die Erlaubnis, im Herzogtum Porzellan herzustellen. Mit seinem Sohn gründete er am 30. März 1764 die Wallendorfer Porzellanfabrik.</p><p>Die Manufaktur erzählt ihre Gründungsgeschichte selbst. Der Eintrag führt in die Geschichte des Ortes und lässt die Frage offen, welche Spuren das Handwerk in der Kirche hinterlassen hat.</p><a href="https://www.wallendorfer-porzellan.de/">Wallendorfer Porzellan</a></main>
-<script>location.replace("/?spuren&geschichte=290")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=290",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

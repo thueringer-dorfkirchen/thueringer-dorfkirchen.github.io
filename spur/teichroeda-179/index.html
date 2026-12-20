@@ -20,4 +20,12 @@
 <meta name="description" content="Wer Teichrödas Baujahr sucht, kommt mit einer einzigen Zahl kaum aus.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=178">Thüringer Dorfkirchen · Spurensuche →</a><h1>Fünf Jahreszahlen für eine Kirche · Teichröda</h1><img src="card.jpg" alt="Fünf Jahreszahlen für eine Kirche · Teichröda – Dorfkirche Teichröda, Foto © Michael Jahn"><p>Wer Teichrödas Baujahr sucht, kommt mit einer einzigen Zahl kaum aus.</p><p>Am Südportal lassen sich vier Umbaujahre ablesen. 1636, 1672, 1818 und 1849 veränderte man die Kirche. Der Turmbau begann laut Inschrift schon 1505.</p><p>Vom ersten Turmbau bis zur letzten Zahl am Südportal vergingen 344 Jahre. Die Inschriften lesen sich wie ein kurzes Bautagebuch.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Teichr%C3%B6da">Wikipedia · Dorfkirche Teichröda</a></main>
-<script>location.replace("/?spuren&geschichte=178")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=178",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

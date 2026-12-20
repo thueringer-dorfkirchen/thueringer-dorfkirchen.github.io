@@ -20,4 +20,12 @@
 <meta name="description" content="Eines Tages fehlte der kleinen Glocke von Kleinbucha der Klöppel. Die Leute suchten ihn überall, nur nicht hoch genug.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=249">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Klöppel, der einen Teich hinterließ · Kleinbucha</h1><img src="card.jpg" alt="Der Klöppel, der einen Teich hinterließ · Kleinbucha – Dorfkirche Kleinbucha, Foto © Michael Jahn"><p>Eines Tages fehlte der kleinen Glocke von Kleinbucha der Klöppel. Die Leute suchten ihn überall, nur nicht hoch genug.</p><p>Der Sage nach musste er beim Läuten aus der Turmluke geflogen und tief ins Erdreich gefahren sein. Die Kleinbuchaer gruben vor der Kirche, bis sich die Grube mit Wasser füllte. So sei der Dorfteich entstanden.</p><p>Den Klöppel fanden sie später im Turm. Er war in den Spinnweben hängen geblieben. Die Kirchengemeinde erzählt diese Geschichte ausdrücklich als Legende.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/orlamuende/dienstaedt/kirche-kleinbucha/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=249")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=249",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

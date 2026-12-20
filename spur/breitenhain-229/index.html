@@ -20,4 +20,12 @@
 <meta name="description" content="Über Breitenhain dreht sich ein Stück europäischer Geschichte im Wind. Auf der Wetterfahne stehen die Buchstaben AR.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=228">Thüringer Dorfkirchen · Spurensuche →</a><h1>Polen auf dem Kirchendach · Breitenhain</h1><img src="card.jpg" alt="Polen auf dem Kirchendach · Breitenhain – Dorfkirche Breitenhain, Foto © Michael Jahn"><p>Über Breitenhain dreht sich ein Stück europäischer Geschichte im Wind. Auf der Wetterfahne stehen die Buchstaben AR.</p><p>Sie bedeuten Augustus Rex. Als 1746 die neue Saalkirche entstand, regierte August III. als sächsischer Kurfürst und als König von Polen. Beide Wappen fanden Platz auf der Fahne.</p><p>Die heutige Wetterfahne ist eine Nachbildung von 1993. Sie hält die Erinnerung an diese doppelte Herrschaft über dem Dorf wach.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/trockenborn/trockenborn/breitenhain/kirche-breitenhein/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=228")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=228",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

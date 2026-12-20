@@ -20,4 +20,12 @@
 <meta name="description" content="In Lausnitz sind die Figuren an der Kanzel älter als der Raum, in dem sie heute zu sehen sind.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=83">Thüringer Dorfkirchen · Spurensuche →</a><h1>Drei ältere Gäste an der Kanzel · Lausnitz</h1><img src="card.jpg" alt="Drei ältere Gäste an der Kanzel · Lausnitz – Laurentiuskirche, Foto © Michael Jahn"><p>In Lausnitz sind die Figuren an der Kanzel älter als der Raum, in dem sie heute zu sehen sind.</p><p>Die Kirche am Anger entstand 1724. An ihrer barocken Kanzel haben drei deutlich ältere Figuren aus der Spätgotik Platz gefunden.</p><p>Die Landeskirche nennt auch ihre Namen. Neben Maria mit dem Kind stehen die Heiligen Laurentius und Antonius. Am 6. November 1725 wurde die neue Kirche geweiht.</p><a href="https://unterwellenborn.de/gemeinde/lausnitz.html">Gemeinde Unterwellenborn</a></main>
-<script>location.replace("/?spuren&geschichte=83")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=83",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

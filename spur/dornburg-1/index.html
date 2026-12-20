@@ -20,4 +20,12 @@
 <meta name="description" content="Mehr als zwei Monate wohnte Goethe in Dornburg. Aus seinem Aufenthalt gingen die Dornburger Gedichte hervor.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=0">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Sommer über der Saale · Dornburg</h1><img src="card.jpg" alt="Ein Sommer über der Saale · Dornburg – St. Jakobus Major, Foto © Michael Jahn"><p>Mehr als zwei Monate wohnte Goethe in Dornburg. Aus seinem Aufenthalt gingen die Dornburger Gedichte hervor.</p><p>Vom 7. Juli bis zum 11. September 1828 war das Renaissanceschloss sein Zuhause. Schauplatz dieser Geschichte ist das Schloss hoch über der Saale. Die Kirche auf dem Bild ist dein Ausgangspunkt im Ort.</p><p>Wer von der Kirche zu den Schlössern geht, kann den Blick vom Hang ins Tal mit den Landschaftsbildern in Goethes Gedichten vergleichen.</p><a href="https://de.wikipedia.org/wiki/Dornburger_Schl%C3%B6sser">Wikipedia · Dornburger Schlösser</a></main>
-<script>location.replace("/?spuren&geschichte=0")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=0",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

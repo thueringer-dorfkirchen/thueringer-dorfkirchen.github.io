@@ -20,4 +20,12 @@
 <meta name="description" content="Der älteste Hinweis auf den Namenspatron der Kaulsdorfer Kirche könnte sich auf dem rechten Flügel eines Altars verbergen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=247">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wer gab der Kirche den Namen? · Kaulsdorf</h1><img src="card.jpg" alt="Wer gab der Kirche den Namen? · Kaulsdorf – St. Ägidius, Foto © Michael Jahn"><p>Der älteste Hinweis auf den Namenspatron der Kaulsdorfer Kirche könnte sich auf dem rechten Flügel eines Altars verbergen.</p><p>Neben Katharina ist dort Ägidius zu sehen. Die Gemeinde vermutet in ihm den Schutzheiligen, nach dem die Kirche benannt wurde. Auf dem anderen Flügel stehen Barbara und Wolfgang.</p><p>Die geschnitzte Grablegung in der Mitte und die bemalten Flügel gehörten schon zur Vorgängerkirche. Den Altar von 1500 übernahm man in den Bau von 1875.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/kaulsdorf-obernitz/kaulsdorf-hohenwarte/aegidienkirche-kaulsdorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=247")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=247",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="In Milbitz stößt man auf zwei Heilige und eine Lücke von mehr als zweieinhalb Jahrhunderten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=84">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei Namen für eine Kirche? · Milbitz</h1><img src="card.jpg" alt="Zwei Namen für eine Kirche? · Milbitz – St. Nikolaus, Foto © Michael Jahn"><p>In Milbitz stößt man auf zwei Heilige und eine Lücke von mehr als zweieinhalb Jahrhunderten.</p><p>Für die Kirche von 1340 nennt die Stadt Maria Magdalena als Schutzheilige. 1603 taucht eine Nikolaikirche auf. Ob beide Namen dasselbe Gebäude meinen, lässt die Ortsgeschichte offen.</p><p>Ein Wechsel des Schutzheiligen wäre eine Erklärung, ein anderer Bau eine zweite. Die beiden Erwähnungen allein entscheiden diese Frage nicht.</p><a href="https://www.koenigsee.de/infos-zur-stadt/kirchen/milbitzer-kirche/">Stadt Königsee</a></main>
-<script>location.replace("/?spuren&geschichte=84")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=84",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

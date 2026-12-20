@@ -20,4 +20,12 @@
 <meta name="description" content="In der Annenkirche von Bucha übersehen Besucher leicht ein Werk aus der Zeit vor der Reformation.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=51">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Kreuz über dem Licht · Bucha</h1><img src="card.jpg" alt="Ein Kreuz über dem Licht · Bucha – Annenkirche, Foto © Michael Jahn"><p>In der Annenkirche von Bucha übersehen Besucher leicht ein Werk aus der Zeit vor der Reformation.</p><p>Wer nach dem alten Kruzifix sucht, sollte den Blick über das Fenster heben. Der Kirchenkreis datiert das Stück auf die Zeit um 1500.</p><p>Das Fenster ist eine gute Suchhilfe. In einer Innenaufnahme zieht die helle Öffnung zuerst den Blick an, das Kreuz liegt darüber im dunkleren Teil des Raumes.</p><a href="https://www.kirchenkreis-rudolstadt-saalfeld.de/kontakt/einrichtungen-gemeinden/kamsdorf-koenitz/koenitz/annenkirche-bucha/">Kirchenkreis</a></main>
-<script>location.replace("/?spuren&geschichte=51")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=51",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

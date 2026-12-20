@@ -20,4 +20,12 @@
 <meta name="description" content="Mitten im Kirchenschiff enden die alten Wandbilder. Wer dort nach oben schaut, entdeckt eine zweite Spur.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=240">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wo die Bilder aufhören, endete die Kirche · Großpürschütz</h1><img src="card.jpg" alt="Wo die Bilder aufhören, endete die Kirche · Großpürschütz – Dorfkirche Großpürschütz, Foto © Michael Jahn"><p>Mitten im Kirchenschiff enden die alten Wandbilder. Wer dort nach oben schaut, entdeckt eine zweite Spur.</p><p>Die Fresken auf der nördlichen Innenwand reichen nur bis zur Mitte des heutigen Saals. Genau so weit reichen auch die erhaltenen alten Stützbalken.</p><p>Beide Spuren zusammen lassen erahnen, wie klein die Kirche einmal war. Die Gemeinde vermutet ihre Anfänge im 13. Jahrhundert.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/kahla-5617/grosspuerschuetz/kirche-grosspuerschuetz/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=240")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=240",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

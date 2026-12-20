@@ -20,4 +20,12 @@
 <meta name="description" content="Warum steht dasselbe Wort gleich dreimal auf der Glocke von Rabis?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=203">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein dreifacher Ruf aus dem Turm · Rabis</h1><img src="card.jpg" alt="Ein dreifacher Ruf aus dem Turm · Rabis – Dorfkirche Rabis, Foto © Michael Jahn"><p>Warum steht dasselbe Wort gleich dreimal auf der Glocke von Rabis?</p><p>Die größere Glocke musste die Gemeinde im Zweiten Weltkrieg abgeben. Seit 1958 trägt ihre Nachfolgerin den eindringlichen Ruf „Land, Land, Land, höre des Herrn Wort“.</p><p>Die beiden früheren Glocken stammten aus dem Jahr 1820. Mehr als ein Jahrhundert hatten sie zusammen geläutet, bevor der Krieg das Paar trennte.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/hermsdorf/schoengleina/rabis/kirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=203")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=203",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

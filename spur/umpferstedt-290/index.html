@@ -20,4 +20,12 @@
 <meta name="description" content="Wer im Sammlungsverzeichnis des Philadelphia Museum of Art den Namen Umpferstedt eingibt, landet mitten im Weimarer Land.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=289">Thüringer Dorfkirchen · Spurensuche →</a><h1>Von Umpferstedt nach Philadelphia · Umpferstedt</h1><img src="card.jpg" alt="Von Umpferstedt nach Philadelphia · Umpferstedt – Kirche Umpferstedt, Foto © Michael Jahn"><p>Wer im Sammlungsverzeichnis des Philadelphia Museum of Art den Namen Umpferstedt eingibt, landet mitten im Weimarer Land.</p><p>Das Museum führt ein Werk von Lyonel Feininger unter dem Titel „Umpferstedt II“. Es datiert auf 1914, fünf Jahre vor der Gründung des Bauhauses in Weimar.</p><p>Die römische Zwei gehört zum Werktitel. Wer im Museumskatalog danach sucht, findet den Thüringer Ortsnamen neben dem eines deutsch-amerikanischen Künstlers.</p><a href="https://philamuseum.org/collection/object/51670">Philadelphia Museum of Art</a></main>
-<script>location.replace("/?spuren&geschichte=289")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=289",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

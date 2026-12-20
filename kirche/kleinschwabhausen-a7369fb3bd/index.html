@@ -20,4 +20,12 @@
 <meta name="description" content="Kleinschwabhausen · Weimarer Land – St. Maria und St. Margarete im Fotoarchiv Thüringer Dorfkirchen. Foto von Michael Jahn.">
 <style>body{margin:3vh auto;padding:16px;max-width:780px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><h1>St. Maria und St. Margarete · Kleinschwabhausen</h1><img src="card.jpg" alt="St. Maria und St. Margarete · Kleinschwabhausen – Foto © Michael Jahn"><a href="/?foto=kleinschwabhausen-a7369fb3bd">Foto und Kirchensteckbrief öffnen →</a></main>
-<script>location.replace("/?foto=kleinschwabhausen-a7369fb3bd")</script></body></html>
+<script>const dest=new URL("/?foto=kleinschwabhausen-a7369fb3bd",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

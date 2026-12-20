@@ -20,4 +20,12 @@
 <meta name="description" content="Über der Kanzel von Posterstein beginnt eine Geschichte, in der Kunst einem Menschen das Leben gerettet haben soll.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=44">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Schnitzer und das Todesurteil · Posterstein</h1><img src="card.jpg" alt="Der Schnitzer und das Todesurteil · Posterstein – Burgkirche Posterstein, Foto © Michael Jahn"><p>Über der Kanzel von Posterstein beginnt eine Geschichte, in der Kunst einem Menschen das Leben gerettet haben soll.</p><p>Der Legende nach fertigte der zum Tode verurteilte Müller Johannis Hopf seine Schnitzereien im Burgkerker an. Dafür soll man seine Strafe in lebenslange Haft umgewandelt haben.</p><p>Unter der Empore hängt eine kleine Tafel. „Johannis Hopf, 1689“ steht darauf. Sie gibt dem Schnitzer einen Namen und ein Jahr. Von einem Todesurteil ist dort keine Rede.</p><a href="https://de.wikipedia.org/wiki/Burgkirche_Posterstein">Wikipedia · Burgkirche Posterstein</a></main>
-<script>location.replace("/?spuren&geschichte=44")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=44",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

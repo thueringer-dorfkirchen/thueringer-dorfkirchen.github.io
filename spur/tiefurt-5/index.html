@@ -20,4 +20,12 @@
 <meta name="description" content="In einer Kirche schaut man meist nach vorn zum Altar. In Tiefurt lohnt es, sich umzudrehen und zur Orgel aufzublicken.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=4">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei berühmte Zuhörer in Tiefurt · Tiefurt</h1><img src="card.jpg" alt="Zwei berühmte Zuhörer in Tiefurt · Tiefurt – St. Christophorus, Foto © Michael Jahn"><p>In einer Kirche schaut man meist nach vorn zum Altar. In Tiefurt lohnt es, sich umzudrehen und zur Orgel aufzublicken.</p><p>Goethe und Franz Liszt besuchten St. Christophorus immer wieder. Ein Grund dafür war der Klang der Orgel.</p><p>Die Besuche gehören in unterschiedliche Lebensgeschichten. Die Verbindung zwischen dem Dichter und dem Pianisten ist der Raum, in dem sie zuhörten.</p><a href="https://de.wikipedia.org/wiki/St._Christophorus_(Tiefurt)">Wikipedia · St. Christophorus (Tiefurt)</a></main>
-<script>location.replace("/?spuren&geschichte=4")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=4",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Im Wald bei Großeutersdorf liegt ein Erinnerungsort für Menschen, die zur Arbeit für die deutsche Rüstungsindustrie gezwungen wurden.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=194">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Tafel am Lager 2 · Großeutersdorf</h1><img src="card.jpg" alt="Die Tafel am Lager 2 · Großeutersdorf – Dorfkirche St. Georg, Foto © Michael Jahn"><p>Im Wald bei Großeutersdorf liegt ein Erinnerungsort für Menschen, die zur Arbeit für die deutsche Rüstungsindustrie gezwungen wurden.</p><p>Am früheren Lager 2 der unterirdischen Flugzeugfabrik REIMAHG erinnert eine Tafel an 27 polnische Zwangsarbeiter. Sie wurden im Großeutersdorfer Forst in Richtung Dienstädt begraben.</p><p>Die Tafel verweist vom ehemaligen Lager auf die Gräber im Forst. Der Weg nach Dienstädt verbindet diese beiden Orte des Gedenkens.</p><a href="https://de.wikipedia.org/wiki/Gro%C3%9Feutersdorf">Wikipedia · Großeutersdorf</a></main>
-<script>location.replace("/?spuren&geschichte=194")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=194",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

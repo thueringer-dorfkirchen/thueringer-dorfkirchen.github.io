@@ -20,4 +20,12 @@
 <meta name="description" content="An der Kirche in Isserstedt ist eine leere Wand besonders aufschlussreich.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=69">Thüringer Dorfkirchen · Spurensuche →</a><h1>Fenster, durch die kein Licht mehr fällt · Isserstedt</h1><img src="card.jpg" alt="Fenster, durch die kein Licht mehr fällt · Isserstedt – Dorfkirche Isserstedt, Foto © Michael Jahn"><p>An der Kirche in Isserstedt ist eine leere Wand besonders aufschlussreich.</p><p>An der Nordfassade verrät das unverputzte Mauerwerk frühere Fensteröffnungen. Neben dem Fenster des Chors lassen sich noch zwei obere Abschlüsse erkennen.</p><p>Folge im Foto den Fugen über den Steinen. Wo sie einen Bogen bilden, zeichnet sich die frühere Öffnung noch im Mauerwerk ab.</p><a href="https://www.kirchbauverein-jena.de/kirchen/st.-magdalena-kirche-in-isserstedt">Kirchbauverein Jena</a></main>
-<script>location.replace("/?spuren&geschichte=69")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=69",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

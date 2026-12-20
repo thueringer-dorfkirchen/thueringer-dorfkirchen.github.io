@@ -20,4 +20,12 @@
 <meta name="description" content="Der Weg einer Glocke lässt sich bis nach Hamburg verfolgen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=94">Thüringer Dorfkirchen · Spurensuche →</a><h1>11-20-77C kommt nach Hause · Kleinschwabhausen</h1><img src="card.jpg" alt="11-20-77C kommt nach Hause · Kleinschwabhausen – St. Maria und St. Margarete, Foto © Michael Jahn"><p>Der Weg einer Glocke lässt sich bis nach Hamburg verfolgen.</p><p>Im Zweiten Weltkrieg musste die Gemeinde eine Glocke abgeben. Unter der Nummer 11-20-77C gelangte sie nach Hamburg. Am 5. Mai 1950 kam sie zurück.</p><p>Auch im nahen Reisdorf kam eine Glocke zurück. Dort hatten die Leute ihr Geläut schon fast drei Jahre früher wieder.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Kleinschwabhausen">Wikipedia · Dorfkirche Kleinschwabhausen</a></main>
-<script>location.replace("/?spuren&geschichte=94")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=94",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="In dem alten Namen Crozne könnten gleich zwei Tätigkeiten stecken.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=200">Thüringer Dorfkirchen · Spurensuche →</a><h1>Webstuhl oder Fischernetz? · Niederkrossen</h1><img src="card.jpg" alt="Webstuhl oder Fischernetz? · Niederkrossen – Petruskirche, Foto © Michael Jahn"><p>In dem alten Namen Crozne könnten gleich zwei Tätigkeiten stecken.</p><p>1071 erscheint Niederkrossen unter dem Namen Crozne. Eine mögliche Erklärung führt den Namen auf „krosn“ zurück, ein slawisches Wort für Webstuhl oder Fischernetz.</p><p>Beide Deutungen haben mit Fäden zu tun. Welche davon die Menschen am Ort im Sinn hatten, lässt sich aus dem Namen allein kaum entscheiden.</p><a href="https://de.wikipedia.org/wiki/Niederkrossen">Wikipedia · Niederkrossen</a></main>
-<script>location.replace("/?spuren&geschichte=200")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=200",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

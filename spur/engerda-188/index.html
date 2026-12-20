@@ -20,4 +20,12 @@
 <meta name="description" content="In Engerda hing der Weg zum Gericht davon ab, in welchem Teil des Dorfes man lebte.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=187">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei Plätze für das Recht · Engerda</h1><img src="card.jpg" alt="Zwei Plätze für das Recht · Engerda – St. Michael, Foto © Michael Jahn"><p>In Engerda hing der Weg zum Gericht davon ab, in welchem Teil des Dorfes man lebte.</p><p>An der Kirchenmauer liegt der alte Thingstein. Hier hielt das untere Dorf Gericht. Für das obere Dorf gab es einen zweiten Gerichtsplatz auf dem Anger bei der Linde.</p><p>Zwischen Stein und Linde lässt sich diese alte Teilung ablaufen. Die Kirchenmauer markiert dabei nur einen der beiden Treffpunkte.</p><a href="https://www.uhlstaedt-kirchhasel.de/ortsteile/engerda.html">Gemeinde Uhlstädt-Kirchhasel</a></main>
-<script>location.replace("/?spuren&geschichte=187")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=187",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

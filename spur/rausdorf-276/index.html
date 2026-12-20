@@ -20,4 +20,12 @@
 <meta name="description" content="Als die Rausdorfer Anfang der neunziger Jahre anpackten, war ihre Kirche schon gesperrt und entwidmet.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=275">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Kirche aus Kaffee, Kuchen und Bratwurst · Rausdorf</h1><img src="card.jpg" alt="Eine Kirche aus Kaffee, Kuchen und Bratwurst · Rausdorf – Dorfkirche Rausdorf, Foto © Michael Jahn"><p>Als die Rausdorfer Anfang der neunziger Jahre anpackten, war ihre Kirche schon gesperrt und entwidmet.</p><p>Zuerst brachten sie den Turm und die Uhr wieder in Ordnung. Später folgte die Westfassade. Die Gemeinde beschreibt, wie sie den Weiterbau von einem Jahr zum nächsten finanzierte.</p><p>Zum Basar am Volkstrauertag gab es Grabschmuck, Adventsgestecke, Kaffee, Kuchen und Bratwurst. Die Einnahmen flossen im Folgejahr in den Bau. Beim nächsten Basar konnte das Dorf sehen, was daraus geworden war.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/trockenborn/huegelland-troebnitz/grossbockedra/rausdorf/kirche-rausdorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=275")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=275",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

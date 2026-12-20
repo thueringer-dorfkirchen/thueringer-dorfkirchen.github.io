@@ -20,4 +20,12 @@
 <meta name="description" content="In Könitz verschwand eine kleine, verwinkelte Kapelle beim Bau der Pantaleonkirche nur zum Teil.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=253">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Kapelle in der großen Kirche · Könitz</h1><img src="card.jpg" alt="Die Kapelle in der großen Kirche · Könitz – Pantaleonkirche, Foto © Michael Jahn"><p>In Könitz verschwand eine kleine, verwinkelte Kapelle beim Bau der Pantaleonkirche nur zum Teil.</p><p>Als die Arbeiten 1690 begannen, bezogen die Bauleute vorhandene Teile der Kapelle ein. Die Kirchengemeinde beschreibt an dem älteren Bau noch romanische und frühgotische Gewölbeansätze.</p><p>Am 21. Oktober 1695 wurde die neue Kirche geweiht. Ihre Baugeschichte hatte da schon einige Jahrhunderte hinter sich.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/kamsdorf-koenitz/koenitz/pantaleonkirche-koenitz/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=253")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=253",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

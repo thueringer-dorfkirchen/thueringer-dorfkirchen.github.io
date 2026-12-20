@@ -20,4 +20,12 @@
 <meta name="description" content="Auf einer alten Ansicht von Lichstedt würde man neben der Kirche einen zweiten prägenden Bau erwarten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=258">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der fehlende Nachbar der Kirche · Lichstedt</h1><img src="card.jpg" alt="Der fehlende Nachbar der Kirche · Lichstedt – Dorfkirche Lichstedt, Foto © Michael Jahn"><p>Auf einer alten Ansicht von Lichstedt würde man neben der Kirche einen zweiten prägenden Bau erwarten.</p><p>Die Stadt Rudolstadt nennt das Gutsgebäude und die 1867 neu errichtete Kirche als die beiden Bauten, die das Ortsbild bestimmten. Das Gebäude des Gutes ist verschwunden.</p><p>Über das Land lässt sich die Geschichte weiterverfolgen. Der Rittergutsbesitz wurde 1945 enteignet. Ab 1953 bewirtschaftete man die Flächen genossenschaftlich.</p><a href="https://www.rudolstadt.de/stadt/ortsteile/ortsteile/lichstedt">Stadt Rudolstadt</a></main>
-<script>location.replace("/?spuren&geschichte=258")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=258",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

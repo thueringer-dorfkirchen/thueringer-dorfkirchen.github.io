@@ -20,4 +20,12 @@
 <meta name="description" content="Wer wissen will, wer die Erneuerung der Orgel bezahlte, muss bis zum Spieltisch hinauf.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=141">Thüringer Dorfkirchen · Spurensuche →</a><h1>Frau Leyh am Orgeltisch · Herschdorf</h1><img src="card.jpg" alt="Frau Leyh am Orgeltisch · Herschdorf – Dorfkirche Herschdorf, Foto © Michael Jahn"><p>Wer wissen will, wer die Erneuerung der Orgel bezahlte, muss bis zum Spieltisch hinauf.</p><p>Eine Inschrift am Orgeltisch hält fest, wem das Instrument 1804 seine Erneuerung verdankte. Eine Frau Leyh hatte dafür eine größere Summe gestiftet.</p><p>Genau 200 Jahre nach Frau Leyhs Stiftung schloss sich eine weitere Lücke. Die im Krieg ausgebauten Pfeifen an der Schauseite der Orgel konnten 2004 ersetzt werden.</p><a href="https://www.kirchenkreis-schleiz.de/kirchenkreis/gemeinden-und-kirchen/possneck/krolpa-opitz/herschdorf/st-nikolaus/">Kirchenkreis Schleiz</a></main>
-<script>location.replace("/?spuren&geschichte=141")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=141",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

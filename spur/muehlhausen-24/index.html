@@ -20,4 +20,12 @@
 <meta name="description" content="Mehr als ein Vierteljahrhundert nach seiner Zeit als Mühlhäuser Organist kam Bach wieder in die Stadt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=23">Thüringer Dorfkirchen · Spurensuche →</a><h1>Bach schaut den Orgelbauern zu · Mühlhausen</h1><img src="card.jpg" alt="Bach schaut den Orgelbauern zu · Mühlhausen – Marienkirche, Foto © Michael Jahn"><p>Mehr als ein Vierteljahrhundert nach seiner Zeit als Mühlhäuser Organist kam Bach wieder in die Stadt.</p><p>Bach kam zur Besichtigung des Orgelneubaus in die Marienkirche. Als er das Instrument in Augenschein nahm, waren die Arbeiten noch im Gang.</p><p>Für die Spurensuche ist der Wechsel der Kirche entscheidend. Bachs frühere Stelle war an Divi Blasii, die Baustelle lag in St. Marien.</p><a href="https://de.wikipedia.org/wiki/Marienkirche_(M%C3%BChlhausen)">Wikipedia · Marienkirche (Mühlhausen)</a></main>
-<script>location.replace("/?spuren&geschichte=23")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=23",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

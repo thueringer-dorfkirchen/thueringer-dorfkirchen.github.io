@@ -20,4 +20,12 @@
 <meta name="description" content="Zwei Türen liegen an der Nordseite des Chors in Gröben dicht beieinander. Sie führen in ganz verschiedene Höhen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=242">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die schmale Pforte neben der Sakristei · Gröben</h1><img src="card.jpg" alt="Die schmale Pforte neben der Sakristei · Gröben – Dorfkirche Gröben, Foto © Michael Jahn"><p>Zwei Türen liegen an der Nordseite des Chors in Gröben dicht beieinander. Sie führen in ganz verschiedene Höhen.</p><p>Durch die eine erreicht man die Sakristei unten im Turm. Die schmale Pforte daneben ist der Zugang zum ersten Turmgeschoss.</p><p>Über beiden breitet sich das Sterngewölbe des gotischen Chors aus. Es gehört mit dem seitlichen Turm zu den Teilen, die die Gemeinde auf die Zeit um 1482 datiert.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/hermsdorf/schoengleina/groeben/kirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=242")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=242",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

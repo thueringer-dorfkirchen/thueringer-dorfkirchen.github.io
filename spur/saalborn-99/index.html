@@ -20,4 +20,12 @@
 <meta name="description" content="In Saalborn lässt sich eine bauliche Veränderung mit den Ohren erkunden.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=98">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wie klingt eine Empore weniger? · Saalborn</h1><img src="card.jpg" alt="Wie klingt eine Empore weniger? · Saalborn – Dorfkirche Saalborn, Foto © Michael Jahn"><p>In Saalborn lässt sich eine bauliche Veränderung mit den Ohren erkunden.</p><p>Bei einer Renovierung verschwand eine der beiden barocken Emporen. Laut Kirchenbeschreibung verbesserte sich dadurch die Akustik im Saal deutlich.</p><p>Ein guter Platz für einen Hörversuch ist unter der verbliebenen Empore. Wie verändert sich eine Stimme auf dem Weg von dort in die Mitte des Raumes?</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Saalborn">Wikipedia · Dorfkirche Saalborn</a></main>
-<script>location.replace("/?spuren&geschichte=98")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=98",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

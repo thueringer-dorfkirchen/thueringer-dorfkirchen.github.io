@@ -20,4 +20,12 @@
 <meta name="description" content="An der Ostwand wartet eine kleine Zählaufgabe.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=129">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Bogen mehr als zehn · Leutra</h1><img src="card.jpg" alt="Ein Bogen mehr als zehn · Leutra – St. Nikolaus, Foto © Michael Jahn"><p>An der Ostwand wartet eine kleine Zählaufgabe.</p><p>An der Ostseite von St. Nikolaus liegt die „Rosette von Leutra“. Wer die kleinen Bögen rund um das Fenster zählt, kommt auf elf. Daher heißt die Form Elfpass.</p><p>Am einfachsten beginnt man ganz oben und folgt dem Rand einmal rundherum. Beim elften Bogen schließt sich der Kreis.</p><a href="https://www.kirchbauverein-jena.de/kirchen/leutra,-st.-nikolaus">Kirchbauverein Jena</a></main>
-<script>location.replace("/?spuren&geschichte=129")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=129",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

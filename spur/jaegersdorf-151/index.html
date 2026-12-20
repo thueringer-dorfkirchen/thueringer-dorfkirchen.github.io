@@ -20,4 +20,12 @@
 <meta name="description" content="Am 16. September wurden in Jägersdorf die Glocken abgenommen. Am nächsten Tag brannte die Kirche.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=150">Thüringer Dorfkirchen · Spurensuche →</a><h1>Einen Tag vor dem Feuer · Jägersdorf</h1><img src="card.jpg" alt="Einen Tag vor dem Feuer · Jägersdorf – Dorfkirche Jägersdorf, Foto © Michael Jahn"><p>Am 16. September wurden in Jägersdorf die Glocken abgenommen. Am nächsten Tag brannte die Kirche.</p><p>Ein Unfall löste am 17. September 2002 den Brand aus. Dass die Glocken zu diesem Zeitpunkt schon aus dem Turm geholt worden waren, rettete sie. Ein Tag machte den Unterschied.</p><p>Wer heute vor der Kirche steht, kann sich für einen Moment vorstellen, wie das Dorf geklungen hätte, wären auch die Glocken verloren gegangen.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_J%C3%A4gersdorf">Wikipedia · Dorfkirche Jägersdorf</a></main>
-<script>location.replace("/?spuren&geschichte=150")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=150",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

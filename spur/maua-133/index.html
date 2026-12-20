@@ -20,4 +20,12 @@
 <meta name="description" content="Als in Maua die Bauleute abzogen, dauerte der Krieg noch zwei Jahre.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=132">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wiederaufbau mitten im Krieg · Maua</h1><img src="card.jpg" alt="Wiederaufbau mitten im Krieg · Maua – St. Laurentius, Foto © Michael Jahn"><p>Als in Maua die Bauleute abzogen, dauerte der Krieg noch zwei Jahre.</p><p>1640 brannte bei einem Dorfbrand das Kirchenschiff ab. Noch vor Ende des Dreißigjährigen Kriegs wurde es zwischen 1644 und 1646 wieder aufgebaut.</p><p>Die Jahreszahlen rücken die Reihenfolge zurecht. Das Dorf hatte sein Kirchenschiff schon wieder, als 1648 der Westfälische Friede geschlossen wurde.</p><a href="https://www.kirchenkreis-jena.de/kirchenkreis/gemeinden-und-kirchen/goeschwitz-rothenstein/maua/st-laurentius/">Kirchenkreis Jena</a></main>
-<script>location.replace("/?spuren&geschichte=132")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=132",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

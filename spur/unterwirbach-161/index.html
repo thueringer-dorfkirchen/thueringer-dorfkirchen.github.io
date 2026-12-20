@@ -20,4 +20,12 @@
 <meta name="description" content="Ein Samstag im August zeigt, wie viel Arbeit in einem offenen Denkmal steckt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=160">Thüringer Dorfkirchen · Spurensuche →</a><h1>Bevor die Gäste kommen · Unterwirbach</h1><img src="card.jpg" alt="Bevor die Gäste kommen · Unterwirbach – St. Gangolf, Foto © Michael Jahn"><p>Ein Samstag im August zeigt, wie viel Arbeit in einem offenen Denkmal steckt.</p><p>Am 23. August 2025 packten Mitglieder des Vereins Wirbacher Landleben und weitere Dorfbewohner gemeinsam an. Für die bevorstehenden Feste und den Tag des offenen Denkmals putzten sie Kirche und Anger heraus.</p><p>Im Vereinsbericht gehören Anger und Kirche zu einem gemeinsamen Einsatz. Der Tag des offenen Denkmals begann für die Helfer schon Wochen vor dem ersten Besucher.</p><a href="https://www.unterwirbach.de/heimatverein/">Wirbacher Landleben e. V.</a></main>
-<script>location.replace("/?spuren&geschichte=160")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=160",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

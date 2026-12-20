@@ -20,4 +20,12 @@
 <meta name="description" content="Wer im Chor der Johanneskirche nach Blumen sucht, muss den Kopf in den Nacken legen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=40">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Wiese über den Köpfen · Saalfeld</h1><img src="card.jpg" alt="Eine Wiese über den Köpfen · Saalfeld – Johanneskirche, Foto © Michael Jahn"><p>Wer im Chor der Johanneskirche nach Blumen sucht, muss den Kopf in den Nacken legen.</p><p>Die Johanneskirche gilt als größte Hallenkirche Thüringens. Im Chorgewölbe verbirgt sich die „Himmelswiese“, eine Malerei aus dem 16. Jahrhundert.</p><p>Bei einer Hallenkirche reichen die Seitenschiffe ungefähr so hoch wie das Mittelschiff. Erst in dem weiten Raum lässt sich ermessen, wie hoch über den Menschen die Maler arbeiteten.</p><a href="https://de.wikipedia.org/wiki/Johanneskirche_(Saalfeld)">Wikipedia · Johanneskirche (Saalfeld)</a></main>
-<script>location.replace("/?spuren&geschichte=40")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=40",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

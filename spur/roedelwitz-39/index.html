@@ -20,4 +20,12 @@
 <meta name="description" content="Wie bringt man einen Turm auf einer sehr kleinen Kirche unter? Rödelwitz zeigt eine platzsparende Lösung.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=38">Thüringer Dorfkirchen · Spurensuche →</a><h1>Das Türmchen auf dem Dach · Rödelwitz</h1><img src="card.jpg" alt="Das Türmchen auf dem Dach · Rödelwitz – Dorfkirche Rödelwitz, Foto © Michael Jahn"><p>Wie bringt man einen Turm auf einer sehr kleinen Kirche unter? Rödelwitz zeigt eine platzsparende Lösung.</p><p>Die romanische Saalkirche gilt als kleinste Kirche mit Dachreiter im Hexengrund. Das kleine Türmchen sitzt direkt auf dem Kirchendach.</p><p>Ein Dachreiter braucht keinen eigenen Platz neben dem Kirchenschiff. Genau diese Bauform und der Vergleich innerhalb des Hexengrunds grenzen den kleinen Rekord ein.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_R%C3%B6delwitz">Wikipedia · Dorfkirche Rödelwitz</a></main>
-<script>location.replace("/?spuren&geschichte=38")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=38",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

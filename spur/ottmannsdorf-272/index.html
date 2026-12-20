@@ -20,4 +20,12 @@
 <meta name="description" content="In Ottmannsdorf hält ein Engel einen Kranz. Wer genauer hinsieht, entdeckt, wozu er dient.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=271">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Engel und die zweite Taufe · Ottmannsdorf</h1><img src="card.jpg" alt="Der Engel und die zweite Taufe · Ottmannsdorf – Dorfkirche Ottmannsdorf, Foto © Michael Jahn"><p>In Ottmannsdorf hält ein Engel einen Kranz. Wer genauer hinsieht, entdeckt, wozu er dient.</p><p>In den Kranz lässt sich die Schale für das Taufwasser einsetzen. Die Gemeinde vermutet, dass der Engel während der großen Erneuerung von 1769 und 1770 entstand.</p><p>Eine zweite Taufe steht abseits im alten Beichtstuhl. Vielleicht kam sie bei der Renovierung von 1891 hinzu. Die Gemeinde lässt diese Datierung offen.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/neustadt-orla-pillingsdorf/ottmannsdorf/dorfkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=271")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=271",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

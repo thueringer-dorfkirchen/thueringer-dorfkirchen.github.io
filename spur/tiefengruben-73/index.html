@@ -20,4 +20,12 @@
 <meta name="description" content="In Tiefengruben erklärt eine Karte die Anlage des Dorfes fast so gut wie ein Rundgang.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=72">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Dorf wie ein Rad · Tiefengruben</h1><img src="card.jpg" alt="Ein Dorf wie ein Rad · Tiefengruben – St. Nikolaus, Foto © Michael Jahn"><p>In Tiefengruben erklärt eine Karte die Anlage des Dorfes fast so gut wie ein Rundgang.</p><p>Kirche und Teich liegen im Zentrum des Rundlings. Die Höfe strahlen von dort nach außen, ein Kranz aus Scheunen schließt sie ab. Dahinter beginnen Gärten und Streuobstwiesen.</p><p>Verfolge auf der Karte eine Grundstücksgrenze von der Kirche bis zu den Obstbäumen. So wird aus dem Begriff „Rundling“ ein Weg vom öffentlichen Platz bis zum eigenen Garten.</p><a href="https://www.bad-berka.de/leben/ortsteile/tiefengruben/">Stadt Bad Berka</a></main>
-<script>location.replace("/?spuren&geschichte=72")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=72",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

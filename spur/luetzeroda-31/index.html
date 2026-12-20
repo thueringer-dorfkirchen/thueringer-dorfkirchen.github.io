@@ -20,4 +20,12 @@
 <meta name="description" content="Auf alten Schlachtplänen kann ein unscheinbarer Flurname den Verlauf einer Front erklären.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=30">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Stellung namens Schnecke · Lützeroda</h1><img src="card.jpg" alt="Eine Stellung namens Schnecke · Lützeroda – St. Nikolaus, Foto © Michael Jahn"><p>Auf alten Schlachtplänen kann ein unscheinbarer Flurname den Verlauf einer Front erklären.</p><p>Südwestlich von Lützeroda lag auf dem Höhenzug „Schnecke“ eine Verteidigungsstellung. Das Dorf lag im Angriffsbereich des französischen Korps unter Lannes.</p><p>Für die Verteidiger zählte der Höhenunterschied. Wer vom Dorf nach Südwesten schaut, sucht im Gelände nach dem Rücken, der ihnen Deckung bieten sollte.</p><a href="https://de.wikipedia.org/wiki/Schlacht_bei_Jena_und_Auerstedt">Wikipedia · Schlacht bei Jena und Auerstedt</a></main>
-<script>location.replace("/?spuren&geschichte=30")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=30",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

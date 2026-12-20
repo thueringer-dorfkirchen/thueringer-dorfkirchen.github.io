@@ -20,4 +20,12 @@
 <meta name="description" content="Eine Firma aus Eineborn brachte den Putz an. Einen großen Teil der Arbeit rund um die Kirche übernahm das Dorf selbst.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=209">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wer bezahlte den neuen Putz? · Tröbnitz</h1><img src="card.jpg" alt="Wer bezahlte den neuen Putz? · Tröbnitz – Dorfkirche Tröbnitz, Foto © Michael Jahn"><p>Eine Firma aus Eineborn brachte den Putz an. Einen großen Teil der Arbeit rund um die Kirche übernahm das Dorf selbst.</p><p>1970 und 1971 renovierte die Gemeinde den Innenraum ihrer Kirche. Für die Außenwände kam die Firma Herold. Die Tröbnitzer halfen in zahlreichen Arbeitsstunden mit und trugen den größten Teil der Kosten.</p><p>Eine Fassade lässt sich in Quadratmetern angeben. Wie viele Abende und Wochenenden die Menschen hier verbrachten, verrät der Bericht über die Arbeiten am Pfarrberg nicht.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Tr%C3%B6bnitz">Wikipedia · Dorfkirche Tröbnitz</a></main>
-<script>location.replace("/?spuren&geschichte=209")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=209",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

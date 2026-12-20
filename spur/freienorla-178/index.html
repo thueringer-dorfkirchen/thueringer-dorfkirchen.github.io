@@ -20,4 +20,12 @@
 <meta name="description" content="Was in Freienorla auf einem Würfel ruht, sieht auf den ersten Blick wie ein großes Gefäß für Blumen aus.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=177">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Vase für die Taufe · Freienorla</h1><img src="card.jpg" alt="Eine Vase für die Taufe · Freienorla – St. Laurentius, Foto © Michael Jahn"><p>Was in Freienorla auf einem Würfel ruht, sieht auf den ersten Blick wie ein großes Gefäß für Blumen aus.</p><p>Das Taufbecken von 1821 hat die Form einer Vase auf einem würfelförmigen Sockel. Die klassizistische Kanzel vor dem Triumphbogen stammt aus demselben Jahr.</p><p>Am Becken und an der Kanzel lässt sich vergleichen, wie dieselbe Zeit zwei ganz verschiedene Aufgaben im Kirchenraum gestaltete.</p><a href="https://de.wikipedia.org/wiki/St._Laurentius_(Freienorla)">Wikipedia · St. Laurentius (Freienorla)</a></main>
-<script>location.replace("/?spuren&geschichte=177")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=177",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

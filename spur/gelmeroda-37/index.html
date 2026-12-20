@@ -20,4 +20,12 @@
 <meta name="description" content="Für Lyonel Feininger war die Silhouette von Gelmeroda ein Motiv, zu dem er immer wieder zurückkehrte.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=36">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Turm in immer neuen Bildern · Gelmeroda</h1><img src="card.jpg" alt="Ein Turm in immer neuen Bildern · Gelmeroda – Kirche Gelmeroda (Feiningerkirche), Foto © Michael Jahn"><p>Für Lyonel Feininger war die Silhouette von Gelmeroda ein Motiv, zu dem er immer wieder zurückkehrte.</p><p>Der spitze Turm von Gelmeroda kehrt in den Werken Lyonel Feiningers über Jahrzehnte wieder. So kam das Gebäude zu seinem Beinamen Feiningerkirche.</p><p>Probier beim Betrachten der Fotos aus, wie wenig man vom Gebäude braucht, um es wiederzuerkennen. Schon die Linie zwischen Dach und Turmspitze ist unverwechselbar.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Gelmeroda">Wikipedia · Dorfkirche Gelmeroda</a></main>
-<script>location.replace("/?spuren&geschichte=36")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=36",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

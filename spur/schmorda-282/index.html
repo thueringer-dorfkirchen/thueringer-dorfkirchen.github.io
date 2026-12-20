@@ -20,4 +20,12 @@
 <meta name="description" content="Das Dorf hatte längst eine Kirche, als es das Recht bekam, hier Paare zu trauen und Kinder zu taufen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=281">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Kirche, in der man erst spät heiraten durfte · Schmorda</h1><img src="card.jpg" alt="Eine Kirche, in der man erst spät heiraten durfte · Schmorda – Dorfkirche Schmorda, Foto © Michael Jahn"><p>Das Dorf hatte längst eine Kirche, als es das Recht bekam, hier Paare zu trauen und Kinder zu taufen.</p><p>Schmorda gehörte bis 1529 zur alten Pfarrei Krölpa. Erst für 1848 vermerkt die Kirchengeschichte ausdrücklich das Tauf- und Traurecht.</p><p>Im schlichten Saal steht neben dem Kanzelaltar eine Taufe in der Form einer kräftigen, geschwungenen Säule. Das Recht, sie vor Ort zu nutzen, hat seine eigene Geschichte.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/possneck/krolpa-opitz/schmorda/dorfkirche-schmorda/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=281")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=281",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

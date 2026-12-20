@@ -20,4 +20,12 @@
 <meta name="description" content="Die Lage von St. Martin und Simon wirft eine Frage nach den Menschen auf, die hier vorbeikamen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=137">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Kapelle für unterwegs? · Kleinkochberg</h1><img src="card.jpg" alt="Eine Kapelle für unterwegs? · Kleinkochberg – St. Martin und Simon, Foto © Michael Jahn"><p>Die Lage von St. Martin und Simon wirft eine Frage nach den Menschen auf, die hier vorbeikamen.</p><p>Der Kirchenkreis deutet St. Martin und Simon als ehemalige Wegekapelle aus dem frühen 12. Jahrhundert. Zur Ausstattung gehört ein kleiner spätgotischer Schnitzaltar.</p><p>Der kleine Altar kam erst Jahrhunderte nach der vermuteten Gründung hinzu. Über die ersten Reisenden gibt er deshalb kaum Auskunft.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/kirchhasel/neusitz-mit-kuhfrass/kleinkochberg/st-martin-und-simon/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=137")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=137",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

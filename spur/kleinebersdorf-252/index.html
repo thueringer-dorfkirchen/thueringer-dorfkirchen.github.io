@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Kleinebersdorf die Musikanten auf der Empore sucht, kann sie auch lange nach dem Gottesdienst finden.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=251">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Musiker sitzen im Norden · Kleinebersdorf</h1><img src="card.jpg" alt="Die Musiker sitzen im Norden · Kleinebersdorf – Dorfkirche Kleinebersdorf, Foto © Michael Jahn"><p>Wer in Kleinebersdorf die Musikanten auf der Empore sucht, kann sie auch lange nach dem Gottesdienst finden.</p><p>Die Musiker sind auf die Brüstung der Nordempore gemalt. Genau gegenüber, auf der Südseite, füllen Blumen und Früchte die Felder.</p><p>Für die zeitliche Einordnung gibt es einen Hinweis im Chor. Laut Inschrift stammt ein großer Teil der Ausstattung aus der Zeit des Turmumbaus, den die Gemeinde um 1688 ansetzt.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/ottendorf/kleinebersdorf/kirche-kleinebersdorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=251")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=251",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Wie sieht die Glocke aus, die man hoch oben hört?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=95">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Zuckerhut auf zwei Pfosten · Obersynderstedt</h1><img src="card.jpg" alt="Ein Zuckerhut auf zwei Pfosten · Obersynderstedt – Dorfkirche Obersynderstedt, Foto © Michael Jahn"><p>Wie sieht die Glocke aus, die man hoch oben hört?</p><p>Im Turm läutet eine Bronzeglocke von 1453 in gotischer Zuckerhutform. Eine kleinere Nachbildung ruht auf zwei kräftigen Pfosten.</p><p>An der kleinen Kopie lässt sich die Silhouette aus der Nähe betrachten. Der Name beschreibt die steile Form, in der Zucker früher verkauft wurde.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Obersynderstedt">Wikipedia · Dorfkirche Obersynderstedt</a></main>
-<script>location.replace("/?spuren&geschichte=95")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=95",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

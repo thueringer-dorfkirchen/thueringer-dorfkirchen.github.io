@@ -20,4 +20,12 @@
 <meta name="description" content="Über der Pforte von Schöndorf stehen zwei Zeitangaben. Keine von beiden verrät, wann hier zum ersten Mal eine Kirche stand.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=285">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei Jahreszahlen über einer Tür · Schöndorf</h1><img src="card.jpg" alt="Zwei Jahreszahlen über einer Tür · Schöndorf – Johanniskirche, Foto © Michael Jahn"><p>Über der Pforte von Schöndorf stehen zwei Zeitangaben. Keine von beiden verrät, wann hier zum ersten Mal eine Kirche stand.</p><p>1716 und 1717 wurde das Gotteshaus grundlegend umgebaut. Aus dieser Zeit stammt der Kanzelaltar mit seinen geschnitzten Ranken. Die zweite Zahl, 1928, erinnert an eine größere Renovierung.</p><p>Eine spätere Veränderung liest man an der Tür nicht ab. Bei der Renovierung 1966 verschwanden die besonderen Sitzlogen der Kirchenpatrone.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/knau-triptis/sch-ndorf/st-johannes-schoendorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=285")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=285",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Lyonel Feininger machte den Turm von Gelmeroda weltbekannt. In den siebziger Jahren stand die Zukunft des Originals auf dem Spiel.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=210">Thüringer Dorfkirchen · Spurensuche →</a><h1>Berühmt und fast verloren · Gelmeroda</h1><img src="card.jpg" alt="Berühmt und fast verloren · Gelmeroda – Kirche Gelmeroda (Feiningerkirche), Foto © Michael Jahn"><p>Lyonel Feininger machte den Turm von Gelmeroda weltbekannt. In den siebziger Jahren stand die Zukunft des Originals auf dem Spiel.</p><p>Die Landeskirche führt die Rettung der Kirche auf wenige Gemeindemitglieder zurück. Sie nahmen sich des verfallenden Baus an. Bis zur Wiedereinweihung im Dezember 1991 vergingen Jahre.</p><p>Drei Jahre später bekam die Kirche eine neue Aufgabe. Als erste Autobahnkirche der neuen Bundesländer öffnete sie ihre Türen für Menschen auf der Durchreise.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/weimar-apolda/buchfart-legefeld/gelmeroda/kirche-gelmeroda-autobahnkirche-feiningerkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=210")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=210",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

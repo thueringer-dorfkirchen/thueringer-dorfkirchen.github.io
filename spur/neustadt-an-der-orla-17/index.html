@@ -20,4 +20,12 @@
 <meta name="description" content="Was gehört in einen Kirchenraum? Über diese Frage stritten Martin Luther und Andreas Bodenstein, genannt Karlstadt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=16">Thüringer Dorfkirchen · Spurensuche →</a><h1>Dürfen die Bilder bleiben? · Neustadt an der Orla</h1><img src="card.jpg" alt="Dürfen die Bilder bleiben? · Neustadt an der Orla – Stadtkirche St. Johannis, Foto © Michael Jahn"><p>Was gehört in einen Kirchenraum? Über diese Frage stritten Martin Luther und Andreas Bodenstein, genannt Karlstadt.</p><p>1524 reiste Luther nach Neustadt an der Orla. Dort ging es darum, ob Bilder als Schmuck in der Kirche bleiben durften. Die Auseinandersetzung der Reformatoren betraf damit etwas, das jeder beim Betreten einer Kirche sehen konnte.</p><p>Schau dir die Aufnahmen von St. Johannis an. Was würde sich im Raum verändern, wenn man alle Bilder entfernte?</p><a href="https://de.wikipedia.org/wiki/Stadtkirche_St._Johannis_(Neustadt_an_der_Orla)">Wikipedia · Stadtkirche St. Johannis (Neustadt an der Orla)</a></main>
-<script>location.replace("/?spuren&geschichte=16")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=16",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

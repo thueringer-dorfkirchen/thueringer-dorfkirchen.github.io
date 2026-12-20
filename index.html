@@ -7,6 +7,11 @@
   const from=new URL(document.referrer)
   if(from.origin!==location.origin&&/^https?:$/.test(from.protocol))ref=from.origin+'/'
  }catch{}
+ const query=new URLSearchParams(location.search)
+ const via=query.get('via')
+ let campaign=['x','link','apps'].includes(via)?'teilen-'+via:''
+ if(!ref&&query.get('von')==='x')ref='https://x.com/'
+ if(!ref&&query.get('von')==='google')ref='https://www.google.com/'
  // Only curated virtual pages. Never send location.search, hashes or map positions.
  window.publicVisit=(path,title)=>{
   clearTimeout(timer)
@@ -16,6 +21,8 @@
    last=path
    const params=new URLSearchParams({p:path,t:title,s:screen.width,rnd:Math.random().toString(36).slice(2,10)})
    if(ref)params.set('r',ref)
+   if(campaign)params.set('q','?utm_campaign='+campaign)
+   campaign=''
    ref=''
    fetch('https://thueringer-dorfkirchen.goatcounter.com/count?'+params,{
     mode:'no-cors',credentials:'omit',referrerPolicy:'origin',keepalive:true
@@ -432,7 +439,7 @@ dialog article .photoCredit{display:block;font:12px/1.4 system-ui;color:#58685d;
     <details style="font:14px/1.5 system-ui"><summary>Datenschutz und Besucherstatistik</summary>
     Wir nutzen <a href="https://www.goatcounter.com/privacy" rel="noopener noreferrer" target="_blank">GoatCounter</a>
     ohne Statistik-Cookies. Für die Zählung verarbeitet GoatCounter IP-Adresse, Browserdaten, Bildschirmbreite,
-    aufgerufene Ansicht und gegebenenfalls die verweisende Domain. Suchtexte und GPS-Koordinaten werden nicht übermittelt.
+    aufgerufene Ansicht, gegebenenfalls die verweisende Domain und die Art des geteilten Links. Suchtexte und GPS-Koordinaten werden nicht übermittelt.
     <br><label><input id="skipStats" type="checkbox" style="width:auto;height:auto"> Auf diesem Gerät nicht mitzählen</label>
     </details>
 <div class="heartSign"><img src="herz-michael-jahn.png" width="1080" height="1080" alt="Michael Jahn zeigt Herz für Thüringen – dasgrueneherz.de"></div>
@@ -464,7 +471,7 @@ function enlarge(on){
 }
 jacket.onclick=()=>enlarge(!book.classList.contains('enlarged'))
 book.onclose=()=>enlarge(false)
-})()</script><script src="./mobil.js?v=atlas7"></script><script src="spuren.js?v=d06a5f061436"></script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=ec401fecd03b"></script><script>;(()=>{
+})()</script><script src="./mobil.js?v=atlas7"></script><script src="spuren.js?v=2af8acc942c8"></script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=4cd3e3be2055"></script><script>;(()=>{
 const $id=id=>document.getElementById(id)
 const reader=$id('reader'),article=dlg.querySelector('article')
 const label=document.createElement('div')

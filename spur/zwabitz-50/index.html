@@ -20,4 +20,12 @@
 <meta name="description" content="In Zwabitz gehört ein besonders altes Schriftstück zum Geläut.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=49">Thüringer Dorfkirchen · Spurensuche →</a><h1>Schrift in Bronze · Zwabitz</h1><img src="card.jpg" alt="Schrift in Bronze · Zwabitz – St. Petrus, Foto © Michael Jahn"><p>In Zwabitz gehört ein besonders altes Schriftstück zum Geläut.</p><p>Auf der Glocke haben sich eingeritzte Inschriften erhalten. Schon Ende des 13. Jahrhunderts wurde sie aus Bronze gegossen.</p><p>St. Petrus war damals bereits geweiht. Die Landeskirche nennt dafür das Jahr 1221. Das heute erhaltene Dachwerk über dem Langhaus stammt erst von 1393.</p><a href="https://de.wikipedia.org/wiki/St._Petrus_(Zwabitz)">Wikipedia · St. Petrus (Zwabitz)</a></main>
-<script>location.replace("/?spuren&geschichte=49")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=49",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

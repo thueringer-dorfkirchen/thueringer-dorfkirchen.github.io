@@ -20,4 +20,12 @@
 <meta name="description" content="Wie kommt ein Stück höfische Architektur nach Dreitzsch?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=153">Thüringer Dorfkirchen · Spurensuche →</a><h1>Weimarer Barock vor Jugendstil · Dreitzsch</h1><img src="card.jpg" alt="Weimarer Barock vor Jugendstil · Dreitzsch – Johanniskirche, Foto © Michael Jahn"><p>Wie kommt ein Stück höfische Architektur nach Dreitzsch?</p><p>Für den Kanzelaltar stand der Altar der Weimarer Schlosskapelle Pate. Die barocke Ausstattung von 1703 trifft hier auf eine Wandgestaltung im Jugendstil von 1912.</p><p>Vom Altar zur Wand wandert der Blick über mehr als zwei Jahrhunderte. Die jüngere Gestaltung ließ dem älteren Vorbild seinen Platz.</p><a href="https://de.wikipedia.org/wiki/St._Johannes_(Dreitzsch)">Wikipedia · St. Johannes (Dreitzsch)</a></main>
-<script>location.replace("/?spuren&geschichte=153")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=153",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

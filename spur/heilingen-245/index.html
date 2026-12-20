@@ -20,4 +20,12 @@
 <meta name="description" content="Wer 1518 in Heilingen zur Kirche ging, konnte einen früheren Wittenberger Mathematikprofessor auf der Kanzel erleben.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=244">Thüringer Dorfkirchen · Spurensuche →</a><h1>Vom Mathematiklehrstuhl ins Pfarramt · Heilingen</h1><img src="card.jpg" alt="Vom Mathematiklehrstuhl ins Pfarramt · Heilingen – Dorfkirche Heilingen, Foto © Michael Jahn"><p>Wer 1518 in Heilingen zur Kirche ging, konnte einen früheren Wittenberger Mathematikprofessor auf der Kanzel erleben.</p><p>Bonifacius Erasmi de Rode hatte an der Wittenberger Hochschule Mathematik gelehrt. In Heilingen übernahm er die Aufgaben eines Plebans, also eines Geistlichen mit Verantwortung für die Gemeinde.</p><p>Bis 1524 wirkte er hier. Über seinen Lebensweg führt aus dem Hexengrund eine direkte Spur in die Universitätsstadt der frühen Reformationszeit.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/heilingen/heilingen/ev-dorfkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=244")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=244",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

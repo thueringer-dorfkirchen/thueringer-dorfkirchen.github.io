@@ -20,4 +20,12 @@
 <meta name="description" content="In Auerstedt steht ein Instrument aus einem Dorf, das dem Braunkohletagebau weichen musste.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=207">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Orgel zog um, das Dorf verschwand · Auerstedt</h1><img src="card.jpg" alt="Die Orgel zog um, das Dorf verschwand · Auerstedt – St. Vitus, Foto © Michael Jahn"><p>In Auerstedt steht ein Instrument aus einem Dorf, das dem Braunkohletagebau weichen musste.</p><p>Matthias Vogler baute die Orgel 1817 und 1818 für die Kirche in Döbris. Als der Tagebau Pirkau den Ort erreichte, verloren auch die Pfeifen ihr Zuhause. 1967 kaufte Auerstedt das Instrument.</p><p>Vierzig Jahre nach dem Kauf feierte die Gemeinde eine weitere Orgelweihe. Dirk Schönefeld aus Stadtilm hatte das Werk über mehrere Jahre saniert und wieder aufgebaut.</p><a href="https://de.wikipedia.org/wiki/Friedenskirche_St._Vitus_(Auerstedt)">Wikipedia · Friedenskirche St. Vitus (Auerstedt)</a></main>
-<script>location.replace("/?spuren&geschichte=207")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=207",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

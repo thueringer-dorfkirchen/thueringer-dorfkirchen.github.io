@@ -20,4 +20,12 @@
 <meta name="description" content="Auf der Höhe bei Krippendorf lässt sich heute weit über die Felder schauen. Am Morgen der Schlacht war das anders.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=110">Thüringer Dorfkirchen · Spurensuche →</a><h1>Nebel an der Windmühle · Krippendorf</h1><img src="card.jpg" alt="Nebel an der Windmühle · Krippendorf – Kirche Krippendorf, Foto © Michael Jahn"><p>Auf der Höhe bei Krippendorf lässt sich heute weit über die Felder schauen. Am Morgen der Schlacht war das anders.</p><p>Am 14. Oktober 1806 wurde das Regiment Zweiffel auf der Höhe zwischen Krippendorf und der Windmühle von Vierzehnheiligen angegriffen. Nebel lag über dem Schlachtfeld.</p><p>Die Mühle gibt dem Bericht einen Orientierungspunkt. Von hier lässt sich der nächste Schauplatz bei Altengönna auf der Karte suchen.</p><a href="https://de.wikipedia.org/wiki/Schlacht_bei_Jena_und_Auerstedt">Wikipedia · Schlacht bei Jena und Auerstedt</a></main>
-<script>location.replace("/?spuren&geschichte=110")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=110",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

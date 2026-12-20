@@ -20,4 +20,12 @@
 <meta name="description" content="Für den letzten Ton der alten Hetschburger Orgel lässt sich sogar der Monat angeben.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=62">Thüringer Dorfkirchen · Spurensuche →</a><h1>Als die Orgel im November schwieg · Hetschburg</h1><img src="card.jpg" alt="Als die Orgel im November schwieg · Hetschburg – St. Martin, Foto © Michael Jahn"><p>Für den letzten Ton der alten Hetschburger Orgel lässt sich sogar der Monat angeben.</p><p>Das Instrument von N. Hartung begleitete den Gottesdienst seit 1779. Im November 1973 verstummte die Orgel nach fast zwei Jahrhunderten.</p><p>Die Kirchenchronik von H. Lindner gehört zu den Quellen der Gemeinde. Schon Unterlagen von 1750 und 1751 erwähnen eine Orgel in St. Martin. Hartungs Werk setzte diese Tradition fort.</p><a href="https://www.kirchenkreis-weimar.de/kirchenkreis/gemeinden-und-kirchen/bad-berka/bad-berka/hetschburg/st-martin-hetschburg/">Kirchenkreis Weimar</a></main>
-<script>location.replace("/?spuren&geschichte=62")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=62",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

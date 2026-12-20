@@ -20,4 +20,12 @@
 <meta name="description" content="Die Spur zum Alltag früherer Generationen führt aus Langenorla hinaus.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=164">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Abstecher nach Langendembach · Langenorla</h1><img src="card.jpg" alt="Ein Abstecher nach Langendembach · Langenorla – St. Blasius (Langenorla), Foto © Michael Jahn"><p>Die Spur zum Alltag früherer Generationen führt aus Langenorla hinaus.</p><p>Wer sich für den früheren Alltag auf dem Land interessiert, findet im Gemeindegebiet ein Heimatmuseum. Es liegt im Ortsteil Langendembach.</p><p>Für einen Besuch braucht man beide Ortsnamen. Langenorla bezeichnet die Gemeinde, Langendembach den Ortsteil mit der Sammlung.</p><a href="https://www.vg-oppurg.de/seite/611754/sehenswertes.html">Verwaltungsgemeinschaft Oppurg</a></main>
-<script>location.replace("/?spuren&geschichte=164")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=164",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

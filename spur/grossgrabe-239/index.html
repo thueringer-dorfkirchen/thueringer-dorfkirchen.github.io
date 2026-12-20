@@ -20,4 +20,12 @@
 <meta name="description" content="Zwei Schulen, zwei Gemeindeschänken und sogar zwei Kindergärten. Wer die frühere Aufteilung von Grabe kennt, wundert sich darüber kaum.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=238">Thüringer Dorfkirchen · Spurensuche →</a><h1>Warum es in Grabe fast alles zweimal gab · Großgrabe</h1><img src="card.jpg" alt="Warum es in Grabe fast alles zweimal gab · Großgrabe – St. Georg, Foto © Michael Jahn"><p>Zwei Schulen, zwei Gemeindeschänken und sogar zwei Kindergärten. Wer die frühere Aufteilung von Grabe kennt, wundert sich darüber kaum.</p><p>Kleingrabe und Großgrabe hatten jeweils einen Friedhof und eine Kirche. Die beiden Kirchen lassen sich bis heute im Ortsbild unterscheiden.</p><p>Zu Großgrabe gehört St. Georg, die Kirche auf den Fotos. Für Kleingrabe führt die Stadt Mühlhausen die Ruine von St. Albanus auf.</p><a href="https://www.muehlhausen.de/rathaus-erkunden/ortsteile/grabe/">Stadt Mühlhausen</a></main>
-<script>location.replace("/?spuren&geschichte=238")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=238",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

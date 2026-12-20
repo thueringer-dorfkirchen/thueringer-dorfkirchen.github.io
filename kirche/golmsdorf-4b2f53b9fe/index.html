@@ -20,4 +20,12 @@
 <meta name="description" content="Golmsdorf · Saale-Holzland-Kreis – St. Barbara im Fotoarchiv Thüringer Dorfkirchen. Foto von Michael Jahn.">
 <style>body{margin:3vh auto;padding:16px;max-width:780px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><h1>St. Barbara · Golmsdorf</h1><img src="card.jpg" alt="St. Barbara · Golmsdorf – Foto © Michael Jahn"><a href="/?foto=golmsdorf-4b2f53b9fe">Foto und Kirchensteckbrief öffnen →</a></main>
-<script>location.replace("/?foto=golmsdorf-4b2f53b9fe")</script></body></html>
+<script>const dest=new URL("/?foto=golmsdorf-4b2f53b9fe",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Der Turm von Krölpa neigte sich. Um ihn zu entlasten, holte die Gemeinde die Glocken herunter.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=211">Thüringer Dorfkirchen · Spurensuche →</a><h1>Warum stehen die Glocken im Garten? · Krölpa</h1><img src="card.jpg" alt="Warum stehen die Glocken im Garten? · Krölpa – St. Peter und Paul, Foto © Michael Jahn"><p>Der Turm von Krölpa neigte sich. Um ihn zu entlasten, holte die Gemeinde die Glocken herunter.</p><p>1980 stand sogar der Abriss des schiefen Turms zur Debatte. Die drei Stahlglocken bekamen stattdessen einen eigenen Platz am Boden. Im Pfarrgarten entstand ein Gerüst, das ihr Gewicht tragen konnte.</p><p>Die Sorge um den Turm blieb. 1995 musste er wegen Einsturzgefahr gesperrt werden. Die Landeskirche beschreibt den ebenerdigen Glockenstuhl im Garten noch heute.</p><a href="https://de.wikipedia.org/wiki/St._Peter_und_Paul_(Kr%C3%B6lpa)">Wikipedia · St. Peter und Paul (Krölpa)</a></main>
-<script>location.replace("/?spuren&geschichte=211")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=211",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

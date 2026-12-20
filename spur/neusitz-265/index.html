@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Neusitz das Alter der Kirche am Altar ablesen möchte, liegt um mehr als zwei Jahrhunderte daneben.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=264">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Altar ist 217 Jahre älter · Neusitz</h1><img src="card.jpg" alt="Der Altar ist 217 Jahre älter · Neusitz – Dorfkirche Neusitz, Foto © Michael Jahn"><p>Wer in Neusitz das Alter der Kirche am Altar ablesen möchte, liegt um mehr als zwei Jahrhunderte daneben.</p><p>Die Gemeinde datiert den spätgotischen Schnitzaltar aus der Saalfelder Schule auf 1515. Die alte Kirche musste später wegen Baufälligkeit abgetragen werden.</p><p>1732 wurde auf ihrem Grundriss neu gebaut. Seitdem trifft der spätgotische Altar auf den Bauernbarock des neuen Kirchenraums.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/kirchhasel/neusitz-mit-kuhfrass/ev-dorfkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=264")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=264",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

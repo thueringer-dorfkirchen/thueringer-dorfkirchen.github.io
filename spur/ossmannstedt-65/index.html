@@ -20,4 +20,12 @@
 <meta name="description" content="Der Schriftsteller verbrachte sechs Jahre auf dem Gut. Seine Spur führt vom Schreibtisch hinaus ins Freie.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=64">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wielands letzter Weg in den Park · Oßmannstedt</h1><img src="card.jpg" alt="Wielands letzter Weg in den Park · Oßmannstedt – St. Peter, Foto © Michael Jahn"><p>Der Schriftsteller verbrachte sechs Jahre auf dem Gut. Seine Spur führt vom Schreibtisch hinaus ins Freie.</p><p>Christoph Martin Wieland lebte und schrieb von 1797 bis 1803 auf dem Gut in Oßmannstedt. Heute kann man im Gutshaus Teile der ursprünglichen Einrichtung sehen. Im Park liegt sein Grab.</p><p>Die Klassik Stiftung bewahrt in Oßmannstedt einen Ort, an dem Wohnen, Schreiben und Erinnerung auf einem Spaziergang zusammenkommen.</p><a href="https://www.klassik-stiftung.de/wielandgut-ossmannstedt/">Klassik Stiftung Weimar</a></main>
-<script>location.replace("/?spuren&geschichte=64")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=64",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="In Laucha lässt sich die Antwort hinter dem Altar finden.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=142">Thüringer Dorfkirchen · Spurensuche →</a><h1>Was baut man aus einer Ruine? · Laucha</h1><img src="card.jpg" alt="Was baut man aus einer Ruine? · Laucha – St. Kilian, Foto © Michael Jahn"><p>In Laucha lässt sich die Antwort hinter dem Altar finden.</p><p>Stürme zwischen 1971 und 1973 hinterließen eine Ruine. 1992 beschloss die Gemeinde den Wiederaufbau als Gemeindezentrum. Hinter dem verkürzten Altarraum entstand ein eigener Gemeinderaum.</p><p>Die Gemeinde rückte den Abschluss des Kirchenraums nach vorn. So gewann sie unter dem alten Dach Platz für Treffen im Dorf.</p><a href="https://www.kirchenkreis-gotha.de/gemeinden/waltershausen/hoerselgau-mechterstaedt/laucha/sankt-kilian-7859">Kirchenkreis Gotha</a></main>
-<script>location.replace("/?spuren&geschichte=142")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=142",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

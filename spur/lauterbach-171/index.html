@@ -20,4 +20,12 @@
 <meta name="description" content="Auf dem Altar von Lauterbach lohnt sich der Blick unter den Saum des Gewands.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=170">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Mond unter Marias Füßen · Lauterbach</h1><img src="card.jpg" alt="Der Mond unter Marias Füßen · Lauterbach – St. Nikolaus, Foto © Michael Jahn"><p>Auf dem Altar von Lauterbach lohnt sich der Blick unter den Saum des Gewands.</p><p>Auf dem gotischen Altar steht Maria mit dem Kind auf einer Mondsichel. Die vier Heiligen an ihrer Seite sind Katharina, Ursula, Barbara und Dorothea.</p><p>Die Sichel markiert die Mitte der Figurengruppe. Von dort aus lassen sich die vier Begleiterinnen zu beiden Seiten entdecken.</p><a href="https://www.kirchenkreis-eisenach-gerstungen.de/gemeinden/mihla/lauterbach/st-nikolaus-kirche-lauterbach/">Kirchenkreis Eisenach-Gerstungen</a></main>
-<script>location.replace("/?spuren&geschichte=170")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=170",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

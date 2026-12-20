@@ -20,4 +20,12 @@
 <meta name="description" content="Für das Ehepaar von Carlowitz gibt es in Burkersdorf ein kleines Wappendenkmal. Es trägt zwei verschiedene Zeiten in sich.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=229">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Denkmal bekommt einen neuen Rahmen · Burkersdorf</h1><img src="card.jpg" alt="Ein Denkmal bekommt einen neuen Rahmen · Burkersdorf – St. Elisabeth, Foto © Michael Jahn"><p>Für das Ehepaar von Carlowitz gibt es in Burkersdorf ein kleines Wappendenkmal. Es trägt zwei verschiedene Zeiten in sich.</p><p>Das Epitaph wurde 1736 gestiftet. Fast ein halbes Jahrhundert später, 1782, erhielt es den Holzrahmen im Stil des frühen Klassizismus.</p><p>An der Nordseite des Chors lässt sich die Art des Erinnerns vergleichen. Gleich daneben ist Oswald Roder, der 1580 starb, als fast vollplastische Figur in Stein dargestellt.</p><a href="https://de.dehio.org/bauwerk/burkersdorf-ev-filialkirche">Dehio-Handbuch · Thüringen</a></main>
-<script>location.replace("/?spuren&geschichte=229")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=229",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

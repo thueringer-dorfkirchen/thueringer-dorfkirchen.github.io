@@ -20,4 +20,12 @@
 <meta name="description" content="Posterstein · Altenburger Land – Burgkirche Posterstein im Fotoarchiv Thüringer Dorfkirchen. Foto von Michael Jahn.">
 <style>body{margin:3vh auto;padding:16px;max-width:780px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><h1>Burgkirche Posterstein · Posterstein</h1><img src="card.jpg" alt="Burgkirche Posterstein · Posterstein – Foto © Michael Jahn"><a href="/?foto=posterstein-27eaa5df87">Foto und Kirchensteckbrief öffnen →</a></main>
-<script>location.replace("/?foto=posterstein-27eaa5df87")</script></body></html>
+<script>const dest=new URL("/?foto=posterstein-27eaa5df87",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

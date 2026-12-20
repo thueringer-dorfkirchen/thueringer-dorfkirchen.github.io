@@ -20,4 +20,12 @@
 <meta name="description" content="Wann beginnt die Geschichte eines Instruments, wenn der Meister ältere Teile wiederverwendet?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=202">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die alte Orgel in der neuen · Reinstädt</h1><img src="card.jpg" alt="Die alte Orgel in der neuen · Reinstädt – St. Michael, Foto © Michael Jahn"><p>Wann beginnt die Geschichte eines Instruments, wenn der Meister ältere Teile wiederverwendet?</p><p>Beim Orgelbau 1742 und 1743 griff Johann Heinrich Scherff auf Material aus dem Vorgängerinstrument zurück. So blieb ein Teil der alten Orgel im neuen Werk erhalten.</p><p>Zuletzt wurde die Scherff-Orgel von 2007 bis 2009 instand gesetzt. Wer ihr heute zuhört, hört damit auch das Ergebnis der Arbeit an einem Instrument, das schon beim Bau ältere Teile enthielt.</p><a href="https://de.wikipedia.org/wiki/St._Michael_(Reinst%C3%A4dt)">Wikipedia · St. Michael (Reinstädt)</a></main>
-<script>location.replace("/?spuren&geschichte=202")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=202",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

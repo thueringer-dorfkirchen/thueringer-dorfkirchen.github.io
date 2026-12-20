@@ -20,4 +20,12 @@
 <meta name="description" content="Becken oder Engel? In Großbockedra gehörten schon vor drei Jahrhunderten beide zur Taufe.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=182">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Paar aus der alten Kirche · Großbockedra</h1><img src="card.jpg" alt="Ein Paar aus der alten Kirche · Großbockedra – Dorfkirche Großbockedra, Foto © Michael Jahn"><p>Becken oder Engel? In Großbockedra gehörten schon vor drei Jahrhunderten beide zur Taufe.</p><p>Taufbecken und Taufengel standen schon 1725 gemeinsam in der Vorgängerkirche. Beide erzählen damit von dem Gotteshaus, das vor dem heutigen Bau hier stand.</p><p>Zusammen überstanden sie den Wechsel des Kirchengebäudes. In Drößnitz dagegen fanden Becken und Engel erst aus verschiedenen Kirchen zueinander.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Gro%C3%9Fbockedra">Wikipedia · Dorfkirche Großbockedra</a></main>
-<script>location.replace("/?spuren&geschichte=182")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=182",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

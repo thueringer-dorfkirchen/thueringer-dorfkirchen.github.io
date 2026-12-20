@@ -20,4 +20,12 @@
 <meta name="description" content="In Eßbach führt die Suche nach einem der ältesten Stücke der Kirche zu den Sitzplätzen auf der rechten Seite.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=236">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Schrein im Kirchenstuhl · Eßbach</h1><img src="card.jpg" alt="Der Schrein im Kirchenstuhl · Eßbach – Dorfkirche Eßbach, Foto © Michael Jahn"><p>In Eßbach führt die Suche nach einem der ältesten Stücke der Kirche zu den Sitzplätzen auf der rechten Seite.</p><p>In einem der Stühle für die Kirchenältesten wird ein Sakramentsschrein aus der Zeit kurz vor 1500 aufbewahrt. In solchen Schreinen verwahrte man die geweihten Hostien.</p><p>Der schlichte Saal mit seinem kleinen Dachreiter erhielt seine Gestalt 1784. Der Schrein führt fast drei Jahrhunderte hinter diese Fassade zurück.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/schleiz/m-schlitz-ziegenr-ck-schleiz-west/essbach/dorfkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=236")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=236",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

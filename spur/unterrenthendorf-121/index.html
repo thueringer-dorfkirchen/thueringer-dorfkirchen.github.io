@@ -20,4 +20,12 @@
 <meta name="description" content="In der Pfarrkirche der Familie Brehm lohnt die Suche nach zwei kleinen Vogelbildern.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=120">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Brehms und die Vögel im Altarraum · Unterrenthendorf</h1><img src="card.jpg" alt="Die Brehms und die Vögel im Altarraum · Unterrenthendorf – Kirche Renthendorf, Foto © Michael Jahn"><p>In der Pfarrkirche der Familie Brehm lohnt die Suche nach zwei kleinen Vogelbildern.</p><p>Christian Ludwig Brehm war hier von 1813 bis 1864 Pfarrer. Sein Sohn Alfred, der spätere Zoologe, wurde im Vorgängerbau getauft und konfirmiert. Im heutigen Altarraum erinnern zwei Einlegearbeiten an die Vögel im Matthäusevangelium.</p><p>Die Einlegearbeiten führen zu einem Bibeltext über die Sorge um das tägliche Brot. Wer den Vögeln weiter folgen will, findet die Gedenkstätte im Brehm-Haus gleich neben der Kirche.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Renthendorf">Wikipedia · Dorfkirche Renthendorf</a></main>
-<script>location.replace("/?spuren&geschichte=120")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=120",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

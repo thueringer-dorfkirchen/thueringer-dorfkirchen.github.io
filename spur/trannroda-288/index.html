@@ -20,4 +20,12 @@
 <meta name="description" content="Auf der jüngeren der beiden alten Glocken von Trannroda steht eine kleine Rechenaufgabe. Die Jahreszahl lautet „m+ccccc+xvii“.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=287">Thüringer Dorfkirchen · Spurensuche →</a><h1>Fünf C für ein Glockenjahr · Trannroda</h1><img src="card.jpg" alt="Fünf C für ein Glockenjahr · Trannroda – Dorfkirche Trannroda, Foto © Michael Jahn"><p>Auf der jüngeren der beiden alten Glocken von Trannroda steht eine kleine Rechenaufgabe. Die Jahreszahl lautet „m+ccccc+xvii“.</p><p>Das M ergibt tausend, jedes der fünf C weitere hundert. Dazu kommen siebzehn. Die Inschrift führt ins Jahr 1517.</p><p>Die Glocke stammt von Heinrich Ciegeler aus Erfurt. Die Kirchengemeinde vermerkt auch eine Beschädigung an der Krone, der Aufhängung ganz oben an der Glocke.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/possneck/krolpa-opitz/trannroda/dorfkirche-trannroda/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=287")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=287",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

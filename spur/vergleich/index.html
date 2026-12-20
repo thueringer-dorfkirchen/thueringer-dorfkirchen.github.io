@@ -15,4 +15,11 @@
 <meta name="twitter:image" content="https://thueringer-dorfkirchen.github.io/spur/vergleich/card.jpg"></head><body><h1>Ein Dorf. Eine Kirche. Warum eigentlich?</h1><a href="/?spuren&amp;thema=vergleich"><img style="max-width:100%" src="card.jpg" alt="Ein Dorf. Eine Kirche. Warum eigentlich?"><br>Spurensuche öffnen →</a>
 <script>const dest=new URL("/?spuren&thema=vergleich",location.origin)
 for(const [k,v] of new URLSearchParams(location.search))if(['gebiet','region','wert','land','radius','optionen','filter','epoche','suche','karte','eintrag'].includes(k))dest.searchParams.set(k,v)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
 location.replace(dest.href)</script></body></html>

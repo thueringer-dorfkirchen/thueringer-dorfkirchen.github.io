@@ -20,4 +20,12 @@
 <meta name="description" content="Wie alt ist die Kirche hinter der Natursteinmauer? Zwei Ortsbeschreibungen führen in verschiedene Jahrhunderte.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=225">Thüringer Dorfkirchen · Spurensuche →</a><h1>1194 oder 1601? · Beutelsdorf</h1><img src="card.jpg" alt="1194 oder 1601? · Beutelsdorf – Dorfkirche Beutelsdorf, Foto © Michael Jahn"><p>Wie alt ist die Kirche hinter der Natursteinmauer? Zwei Ortsbeschreibungen führen in verschiedene Jahrhunderte.</p><p>Die Landeskirche nennt 1194 als erste Erwähnung und verzeichnet zwei Wandbilder aus dem 16. Jahrhundert. Die politische Gemeinde setzt die Gründung der Kirche dagegen auf 1601 an.</p><p>Worauf sich die frühe Erwähnung genau bezieht, bleibt offen. Das heutige Erscheinungsbild schreibt die Gemeinde einem weiteren Umbau im 19. Jahrhundert zu.</p><a href="https://www.uhlstaedt-kirchhasel.de/ortsteile/beutelsdorf.html">Gemeinde Uhlstädt-Kirchhasel</a></main>
-<script>location.replace("/?spuren&geschichte=225")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=225",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

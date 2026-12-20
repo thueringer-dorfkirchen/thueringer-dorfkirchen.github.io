@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Wernburg nach gemalten Gesichtern sucht, sollte beide Gotteshäuser kennen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=165">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Familie zwischen den Heiligen · Wernburg</h1><img src="card.jpg" alt="Die Familie zwischen den Heiligen · Wernburg – St. Ursula, Foto © Michael Jahn"><p>Wer in Wernburg nach gemalten Gesichtern sucht, sollte beide Gotteshäuser kennen.</p><p>Neben St. Ursula lohnt ein Blick zur Sankt-Veit-Kapelle. Ihre Fresken zeigen Heilige und Angehörige der Familie von Brandenstein. Die Kapelle ist bereits 1506 erwähnt.</p><p>In der Kapelle teilen sich biblische und örtliche Geschichte die Wand. Welche Figuren tragen die Kleidung ihrer eigenen Zeit?</p><a href="https://www.vg-oppurg.de/seite/611754/sehenswertes.html">Verwaltungsgemeinschaft Oppurg</a></main>
-<script>location.replace("/?spuren&geschichte=165")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=165",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

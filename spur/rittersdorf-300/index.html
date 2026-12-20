@@ -20,4 +20,12 @@
 <meta name="description" content="Gottfried Hildebrand baute in Untermaßfeld gleich zwei Orgeln. Welche davon kam nach Rittersdorf?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=299">Thüringer Dorfkirchen · Spurensuche →</a><h1>Aus dem Gefängnis nach St. Georg · Rittersdorf</h1><img src="card.jpg" alt="Aus dem Gefängnis nach St. Georg · Rittersdorf – St. Georg, Foto © Michael Jahn"><p>Gottfried Hildebrand baute in Untermaßfeld gleich zwei Orgeln. Welche davon kam nach Rittersdorf?</p><p>Die erste stand seit 1880 in der Dorfkirche von Untermaßfeld. Dort wurde sie 1937 ersetzt. Zu diesem Zeitpunkt stand die Orgel aus Untermaßfeld schon drei Jahre in Rittersdorf.</p><p>Die Jahreszahlen passen zusammen, wenn man im Werkverzeichnis ein paar Zeilen weiterliest. 1886 und 1887 baute Hildebrand ein zweites Instrument mit neun Registern für das Schloss, in dem die Haftanstalt untergebracht war. Dieses Instrument versetzte Rudolf Böhm 1934 nach St. Georg. Nach einer Restaurierung feierte die Gemeinde im Oktober 1998 die erneute Orgelweihe.</p><p>Wer vermittelte den Umzug? Eine Übergabeakte von 1934 liegt uns bisher nicht vor.</p><a href="https://de.wikipedia.org/wiki/Gottfried_Hildebrand">Wikipedia · Hildebrands Werkverzeichnis</a></main>
-<script>location.replace("/?spuren&geschichte=299")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=299",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

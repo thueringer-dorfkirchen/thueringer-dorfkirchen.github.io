@@ -20,4 +20,12 @@
 <meta name="description" content="An der Marktkirche von Bad Langensalza kostet das Ablesen der Uhr einen zweiten Blick.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=42">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wie spät ist es mit nur einem Zeiger? · Bad Langensalza</h1><img src="card.jpg" alt="Wie spät ist es mit nur einem Zeiger? · Bad Langensalza – Marktkirche St. Bonifacii, Foto © Michael Jahn"><p>An der Marktkirche von Bad Langensalza kostet das Ablesen der Uhr einen zweiten Blick.</p><p>Für 120 Gulden baute Volkmar König aus Greußen die Uhr am Turm ein. Wer die Zeit abliest, muss mit einem einzigen Zeiger auskommen.</p><p>Steht der Zeiger auf halbem Weg zwischen zwei Zahlen, ist seit der vollen Stunde eine halbe vergangen. Das Zifferblatt verlangt ein wenig Augenmaß.</p><a href="https://de.wikipedia.org/wiki/Marktkirche_St._Bonifacii_(Bad_Langensalza)">Wikipedia · Marktkirche St. Bonifacii (Bad Langensalza)</a></main>
-<script>location.replace("/?spuren&geschichte=42")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=42",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Eine Mauer im Boden verrät, wie die frühere Kirche endete.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=147">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Kurve unter dem Chor · Beutnitz</h1><img src="card.jpg" alt="Eine Kurve unter dem Chor · Beutnitz – St. Trinitatis, Foto © Michael Jahn"><p>Eine Mauer im Boden verrät, wie die frühere Kirche endete.</p><p>Bei Grabungen kamen 2010 unter dem Chor die Fundamente einer romanischen Apsis zum Vorschein. Der gebogene Mauerzug gehörte zur Vorgängerkirche.</p><p>Verlängert man den Bogen gedanklich, entsteht der runde Abschluss des alten Altarraums. Sein Grundriss überdauerte unter den Füßen der Gemeinde.</p><a href="https://de.wikipedia.org/wiki/St._Trinitatis_(Beutnitz)">Wikipedia · St. Trinitatis (Beutnitz)</a></main>
-<script>location.replace("/?spuren&geschichte=147")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=147",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

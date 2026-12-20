@@ -20,4 +20,12 @@
 <meta name="description" content="Linda · Saale-Orla-Kreis – Dorfkirche Linda im Fotoarchiv Thüringer Dorfkirchen. Foto von Michael Jahn.">
 <style>body{margin:3vh auto;padding:16px;max-width:780px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><h1>Dorfkirche Linda · Linda</h1><img src="card.jpg" alt="Dorfkirche Linda · Linda – Foto © Michael Jahn"><a href="/?foto=linda-927d7795a7">Foto und Kirchensteckbrief öffnen →</a></main>
-<script>location.replace("/?foto=linda-927d7795a7")</script></body></html>
+<script>const dest=new URL("/?foto=linda-927d7795a7",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

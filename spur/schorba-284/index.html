@@ -20,4 +20,12 @@
 <meta name="description" content="Als die Kirche in Schorba verfiel, machte der Buchaer Pfarrer Rüdiger Strumpf Mitte der achtziger Jahre auf ihren Zustand aufmerksam. Hilfe kam auch von jenseits der Grenze.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=283">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Retter aus Schorba und Holtzelfingen · Schorba</h1><img src="card.jpg" alt="Die Retter aus Schorba und Holtzelfingen · Schorba – Kirche Schorba, Foto © Michael Jahn"><p>Als die Kirche in Schorba verfiel, machte der Buchaer Pfarrer Rüdiger Strumpf Mitte der achtziger Jahre auf ihren Zustand aufmerksam. Hilfe kam auch von jenseits der Grenze.</p><p>Menschen aus Schorba arbeiteten ehrenamtlich an ihrer Kirche. Die Partnergemeinde Holtzelfingen in Baden-Württemberg half mit. 1988, noch vor dem Mauerfall, feierte Schorba die Wiedereinweihung.</p><p>Wer sich ansehen möchte, was die beiden Gemeinden bewahrten, kann den Blick weit über die Kanzel heben. Dort stehen Petrus mit dem Schlüssel und Mose mit den Gesetzestafeln.</p><a href="https://www.kirchenkreis-jena.de/kirchenkreis/gemeinden-und-kirchen/magdala/bucha/schorba/ev-dorfkirche/">Kirchenkreis Jena</a></main>
-<script>location.replace("/?spuren&geschichte=283")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=283",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

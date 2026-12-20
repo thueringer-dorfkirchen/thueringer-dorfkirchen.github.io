@@ -20,4 +20,12 @@
 <meta name="description" content="Neben dem Namen eines Orgelbaubetriebs steht in der Geschichte der Aquilakirche auch der einer Familie aus dem Ort.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=276">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Familienname im Orgelverzeichnis · Reichmannsdorf</h1><img src="card.jpg" alt="Ein Familienname im Orgelverzeichnis · Reichmannsdorf – Aquilakirche, Foto © Michael Jahn"><p>Neben dem Namen eines Orgelbaubetriebs steht in der Geschichte der Aquilakirche auch der einer Familie aus dem Ort.</p><p>1902 baute Theodor Kühn aus Schmiedefeld am Rennsteig die Orgel für Reichmannsdorf. Mehr als neun Jahrzehnte später stand eine Sanierung an.</p><p>Für die Arbeiten von 1995 nennt der Kirchenkreis die Firma Schönefeld aus Stadtilm und die Reichmannsdorfer Familie Lange. Wie sie sich die Arbeit teilten, bleibt eine Frage für die Ortschronik.</p><a href="https://www.kirchenkreis-rudolstadt-saalfeld.de/kirchenmusik/unsere-orgeln/kuehn-orgel-reichmannsdorf.html">Kirchenkreis Rudolstadt-Saalfeld</a></main>
-<script>location.replace("/?spuren&geschichte=276")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=276",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

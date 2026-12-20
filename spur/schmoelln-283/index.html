@@ -20,4 +20,12 @@
 <meta name="description" content="In Schmölln genügt ein Blick von einer Empore zur anderen für einen Sprung über drei Jahrhunderte.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=282">Thüringer Dorfkirchen · Spurensuche →</a><h1>Links der Putz, rechts die Malerei · Schmölln</h1><img src="card.jpg" alt="Links der Putz, rechts die Malerei · Schmölln – Dorfkirche Schmölln, Foto © Michael Jahn"><p>In Schmölln genügt ein Blick von einer Empore zur anderen für einen Sprung über drei Jahrhunderte.</p><p>Bei der Renovierung in den neunziger Jahren kamen auf der linken Empore Putzreste zum Vorschein. Die Gemeinde ordnet sie der Zeit der ersten Erwähnung von 1194 zu. Rechts sind Teile einer Malerei aus der Zeit um 1500 freigelegt.</p><p>Noch einmal jünger sind die Ornamente an der Emporenbrüstung und am Gestühl. Sie wurden Anfang des 20. Jahrhunderts mit Schablonen im Jugendstil aufgetragen.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/trockenborn/schmoelln/kirche-schmoelln/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=282")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=282",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

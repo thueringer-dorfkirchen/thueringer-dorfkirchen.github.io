@@ -20,4 +20,12 @@
 <meta name="description" content="Von der Dorfkirche geht der Blick hinauf zu einem zweiten Kirchenraum.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=126">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Vorhang aus Porzellan · Seitenroda</h1><img src="card.jpg" alt="Ein Vorhang aus Porzellan · Seitenroda – Dorfkirche Seitenroda, Foto © Michael Jahn"><p>Von der Dorfkirche geht der Blick hinauf zu einem zweiten Kirchenraum.</p><p>Oberhalb von Seitenroda gibt es eine zweite Kirche zu entdecken. In der Burgkapelle der Leuchtenburg bilden Lamellen aus technischem Porzellan einen Vorhang vom Boden bis zur Decke.</p><p>Wer vor dem Vorhang steht, kann zwischen den einzelnen Lamellen hindurchsehen. Das sonst so vertraute Geschirrmaterial teilt hier einen ganzen Raum.</p><a href="https://de.wikipedia.org/wiki/Leuchtenburg_(Kahla)">Wikipedia · Leuchtenburg (Kahla)</a></main>
-<script>location.replace("/?spuren&geschichte=126")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=126",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

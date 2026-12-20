@@ -20,4 +20,12 @@
 <meta name="description" content="In Kahla können sich auch Schriftforscher für den Klang des Turms interessieren.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=55">Thüringer Dorfkirchen · Spurensuche →</a><h1>Vier Stimmen aus Bronze · Kahla</h1><img src="card.jpg" alt="Vier Stimmen aus Bronze · Kahla – Stadtkirche St. Margarethen, Foto © Michael Jahn"><p>In Kahla können sich auch Schriftforscher für den Klang des Turms interessieren.</p><p>Das Geläut aus Gotik und Frührenaissance blieb in seiner ursprünglichen Zusammensetzung erhalten. An den Glocken lassen sich mehrere mittelalterliche Schriftformen ablesen.</p><p>Die Landeskirche beschreibt ein vierstimmiges Bronzegeläut aus der Zeit vor der Reformation. Der Wert des Ensembles liegt darin, dass sich die Glocken direkt miteinander vergleichen lassen.</p><a href="https://de.wikipedia.org/wiki/St._Margarethen_(Kahla)">Wikipedia · St. Margarethen (Kahla)</a></main>
-<script>location.replace("/?spuren&geschichte=55")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=55",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

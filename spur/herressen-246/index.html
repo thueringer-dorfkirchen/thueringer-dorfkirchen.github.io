@@ -20,4 +20,12 @@
 <meta name="description" content="Beinahe hätte Herressen ein Kapitel zur Geschichte der Apoldaer Glockengießer beigetragen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=245">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Gießerei, die nie gebaut wurde · Herressen</h1><img src="card.jpg" alt="Die Gießerei, die nie gebaut wurde · Herressen – Kirche Herressen, Foto © Michael Jahn"><p>Beinahe hätte Herressen ein Kapitel zur Geschichte der Apoldaer Glockengießer beigetragen.</p><p>Franz Friedrich August Ulrich aus der Glockengießerfamilie wollte 1873 in Herressen eine Gießerei errichten. Die Stadt Apolda verzeichnet in ihrer Ortsgeschichte auch den Ausgang des Vorhabens. Es blieb beim Plan.</p><p>Ein anderes Bauvorhaben im Dorf hinterließ einen handfesten Beleg. In der Kirche erinnert ein beschrifteter Stein an den Neubau von 1629.</p><a href="https://www.apolda.de/stadt-apolda/stadtinformationen/ortsteile/herressen-sulzbach">Stadt Apolda</a></main>
-<script>location.replace("/?spuren&geschichte=245")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=245",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

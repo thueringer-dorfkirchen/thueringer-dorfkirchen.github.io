@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Strößwitz unter die Empore schaut, könnte die gedrehten Stützen für die Arbeit eines Drechslers halten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=39">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Spirale, die im Wald entstand · Strößwitz</h1><img src="card.jpg" alt="Eine Spirale, die im Wald entstand · Strößwitz – St. Stephanus und St. Nikolaus, Foto © Michael Jahn"><p>Wer in Strößwitz unter die Empore schaut, könnte die gedrehten Stützen für die Arbeit eines Drechslers halten.</p><p>Die Säulen der Empore verdanken ihre Drehung dem Baum selbst. Für die Stützen verwendete man Holz, dessen Fasern schon beim Wachsen spiralförmig verliefen.</p><p>Der Fachausdruck dafür lautet Drehwuchs. Am fertigen Bauteil lässt sich so noch die Wuchsrichtung des einstigen Stamms verfolgen.</p><a href="https://de.wikipedia.org/wiki/St._Stephanus_und_St._Nikolaus_(Str%C3%B6%C3%9Fwitz)">Wikipedia · St. Stephanus und St. Nikolaus (Strößwitz)</a></main>
-<script>location.replace("/?spuren&geschichte=39")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=39",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

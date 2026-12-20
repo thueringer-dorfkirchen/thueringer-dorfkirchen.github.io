@@ -20,4 +20,12 @@
 <meta name="description" content="Der Anger von Birkigt hat zwei Endpunkte, die viel über das Dorf verraten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=78">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Dorf zwischen Kirche und Gut · Birkigt</h1><img src="card.jpg" alt="Ein Dorf zwischen Kirche und Gut · Birkigt – Dorfkirche Birkigt, Foto © Michael Jahn"><p>Der Anger von Birkigt hat zwei Endpunkte, die viel über das Dorf verraten.</p><p>Am Birkigter Anger lässt sich die alte Dorfanlage ablesen. Die Kirche markiert das östliche Ende des lang gestreckten Platzes, ein ehemaliges Gut das westliche.</p><p>Im Kirchenraum verschieben sich die Maßstäbe. Dort stehen Figuren aus der Zeit um 1500 unter einer Decke, deren zwei Leinwandbilder erst 1922 entstanden.</p><a href="https://unterwellenborn.de/gemeinde/birkigt.html">Gemeinde Unterwellenborn</a></main>
-<script>location.replace("/?spuren&geschichte=78")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=78",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

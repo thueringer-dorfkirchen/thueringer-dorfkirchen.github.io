@@ -20,4 +20,12 @@
 <meta name="description" content="Der Name Napoleon steht für zwei Schlachtfelder. Persönlich führte er seine Truppen nur an einem davon.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=27">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wer kämpfte eigentlich bei Auerstedt? · Auerstedt</h1><img src="card.jpg" alt="Wer kämpfte eigentlich bei Auerstedt? · Auerstedt – St. Vitus, Foto © Michael Jahn"><p>Der Name Napoleon steht für zwei Schlachtfelder. Persönlich führte er seine Truppen nur an einem davon.</p><p>Während Napoleon bei Jena kämpfte, führte Marschall Davout bei Auerstedt die französischen Truppen. Beide Gefechte gaben der Doppelschlacht ihren Namen.</p><p>St. Vitus erinnert heute als Friedenskirche an das Geschehen. So lässt sich schon an den zwei Namen der Kirche ablesen, wie wichtig der 14. Oktober für den Ort geblieben ist.</p><a href="https://de.wikipedia.org/wiki/Schlacht_bei_Jena_und_Auerstedt">Wikipedia · Schlacht bei Jena und Auerstedt</a></main>
-<script>location.replace("/?spuren&geschichte=27")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=27",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

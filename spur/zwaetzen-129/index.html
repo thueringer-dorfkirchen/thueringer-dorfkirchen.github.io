@@ -20,4 +20,12 @@
 <meta name="description" content="In Zwätzen kennen wir das Jahr, in dem der Baum für die Kirchentür fiel.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=128">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wie alt ist eine Tür? · Zwätzen</h1><img src="card.jpg" alt="Wie alt ist eine Tür? · Zwätzen – St. Marien, Foto © Michael Jahn"><p>In Zwätzen kennen wir das Jahr, in dem der Baum für die Kirchentür fiel.</p><p>An der Südseite blieb die alte Eingangstür fast vollständig erhalten. Die Untersuchung der Jahresringe ergab, dass das Holz 1223 geschlagen wurde. Wann die Tür eingebaut wurde, verrät das Holz allein nicht.</p><p>Zwischen Wald und Kirchenschwelle liegen noch die Arbeit an den Brettern und der Einbau. Für diese Schritte fehlt die Jahreszahl.</p><a href="https://www.kirchbauverein-jena.de/kirchen/jena-zw%C3%A4tzen,-st.-marienkirche">Kirchbauverein Jena</a></main>
-<script>location.replace("/?spuren&geschichte=128")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=128",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

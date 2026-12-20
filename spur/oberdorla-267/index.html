@@ -20,4 +20,12 @@
 <meta name="description" content="Zum Schenkenberg von Oberdorla gehörte über Jahrhunderte ein Ort der Ausbildung.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=266">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wo junge Geistliche lernten · Oberdorla</h1><img src="card.jpg" alt="Wo junge Geistliche lernten · Oberdorla – St. Peter und Paul, Foto © Michael Jahn"><p>Zum Schenkenberg von Oberdorla gehörte über Jahrhunderte ein Ort der Ausbildung.</p><p>Der Peter-und-Paul-Kirche war ein Stift angeschlossen. Hier wurden nach der Ortsgeschichte der Gemeinde Vogtei junge Geistliche ausgebildet.</p><p>1472 endete diese Aufgabe in Oberdorla. Wer die Spur des Stifts weiterverfolgen möchte, muss nach Langensalza gehen. Dorthin wurde es verlegt.</p><a href="https://www.gemeinde-vogtei.de/verzeichnis/objekt.php?mandat=192883">Gemeinde Vogtei</a></main>
-<script>location.replace("/?spuren&geschichte=266")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=266",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Die Bilder von Henningsleben hängen dort, wo sich bei einem Gottesdienst die Besucher anlehnen könnten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=87">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Bildergalerie über den Bänken · Henningsleben</h1><img src="card.jpg" alt="Eine Bildergalerie über den Bänken · Henningsleben – Beatae Mariae Virginis, Foto © Michael Jahn"><p>Die Bilder von Henningsleben hängen dort, wo sich bei einem Gottesdienst die Besucher anlehnen könnten.</p><p>In der 1730 erbauten Kirche lohnt sich ein Blick entlang der Empore. Auf drei Seiten des Raums reihen sich an ihrer Brüstung 22 Bilder aneinander.</p><p>Die Brüstung verbindet die einzelnen Darstellungen. Wer die Folge vollständig sehen will, muss den Blick um zwei Ecken wandern lassen.</p><a href="https://badlangensalza.de/rathaus/verwaltung-politik/ortsteile/henningsleben/">Stadt Bad Langensalza</a></main>
-<script>location.replace("/?spuren&geschichte=87")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=87",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

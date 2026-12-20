@@ -20,4 +20,12 @@
 <meta name="description" content="An dieser Stelle brauchte man einmal einen Fährmann.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=124">Thüringer Dorfkirchen · Spurensuche →</a><h1>Unter einem Dach über die Saale · Kunitz</h1><img src="card.jpg" alt="Unter einem Dach über die Saale · Kunitz – St. Martin, Foto © Michael Jahn"><p>An dieser Stelle brauchte man einmal einen Fährmann.</p><p>Vor 1832 setzte man mit der Fähre über die Saale. Die gedeckte Kunitzer Hausbrücke bestand bis 1945. Seit ihrem Wiederaufbau 2012 kann man hier wieder unter einem Dach den Fluss überqueren.</p><p>Zwischen dem Ende der alten Brücke und der Rückkehr des Dachs vergingen 67 Jahre. Wer heute hinübergeht, erlebt die jüngste Fassung des Übergangs.</p><a href="https://de.wikipedia.org/wiki/Kunitzer_Hausbr%C3%BCcke">Wikipedia · Kunitzer Hausbrücke</a></main>
-<script>location.replace("/?spuren&geschichte=124")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=124",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

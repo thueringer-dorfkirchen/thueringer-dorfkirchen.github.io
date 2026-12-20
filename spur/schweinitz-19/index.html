@@ -20,4 +20,12 @@
 <meta name="description" content="In Schweinitz fällt das Tageslicht durch die Gesichter zweier Männer aus dem 16. Jahrhundert.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=18">Thüringer Dorfkirchen · Spurensuche →</a><h1>Reformatoren im Gegenlicht · Schweinitz</h1><img src="card.jpg" alt="Reformatoren im Gegenlicht · Schweinitz – Evangelische Kirche Schweinitz, Foto © Michael Jahn"><p>In Schweinitz fällt das Tageslicht durch die Gesichter zweier Männer aus dem 16. Jahrhundert.</p><p>Wer die Fensterscheiben genau betrachtet, entdeckt Martin Luther und Philipp Melanchthon. Die beiden Bildscheiben stammen aus dem Jahr 1914.</p><p>Fast vier Jahrhunderte liegen zwischen der Reformation und den Fenstern. Sie zeigen, wie sich die Gemeinde zu Beginn des 20. Jahrhunderts an Luther und Melanchthon erinnerte.</p><a href="https://de.wikipedia.org/wiki/St._Peter_und_Paul_(Schweinitz)">Wikipedia · St. Peter und Paul (Schweinitz)</a></main>
-<script>location.replace("/?spuren&geschichte=18")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=18",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

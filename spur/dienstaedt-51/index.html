@@ -20,4 +20,12 @@
 <meta name="description" content="In Dienstädt hat sich das Werk erhalten. Die Unterschrift des Künstlers fehlt uns.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=50">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Dorf gibt einem Maler seinen Namen · Dienstädt</h1><img src="card.jpg" alt="Ein Dorf gibt einem Maler seinen Namen · Dienstädt – St. Sebastian, Foto © Michael Jahn"><p>In Dienstädt hat sich das Werk erhalten. Die Unterschrift des Künstlers fehlt uns.</p><p>Der Ort gab dem Maler des geschnitzten Flügelaltars seinen Namen. Wer sich hinter dem „Dienstädter Meister“ verbirgt, ist bis heute ungeklärt.</p><p>Die Kunstgeschichte spricht in solchen Fällen von einem Notnamen. Er macht es möglich, über den Künstler und seine Arbeiten zu sprechen, auch wenn der bürgerliche Name fehlt.</p><a href="https://de.wikipedia.org/wiki/St._Sebastian_(Dienst%C3%A4dt)">Wikipedia · St. Sebastian (Dienstädt)</a></main>
-<script>location.replace("/?spuren&geschichte=50")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=50",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

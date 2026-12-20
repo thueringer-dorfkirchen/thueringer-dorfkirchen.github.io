@@ -20,4 +20,12 @@
 <meta name="description" content="„1984 letztmals gespielt“ steht in der Orgelliste für das Weimarer Land. Wer dann den Eintrag der Kirchengemeinde liest, stößt auf eine Überraschung.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=302">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wann erklang die Orgel wieder? · Wittersroda</h1><img src="card.jpg" alt="Wann erklang die Orgel wieder? · Wittersroda – Dorfkirche Wittersroda, Foto © Michael Jahn"><p>„1984 letztmals gespielt“ steht in der Orgelliste für das Weimarer Land. Wer dann den Eintrag der Kirchengemeinde liest, stößt auf eine Überraschung.</p><p>Die kleine Kirche steht im Tal gegenüber den Häusern, neben dem Spritzenhaus und einer Kastanie. Für sie baute Friedrich Wilhelm Dornheim im 19. Jahrhundert eine Orgel mit neun Registern.</p><p>Die Landeskirche nennt 1992 als Jahr der Kirchensanierung. Gleich im nächsten Satz heißt es dort, die Orgel sei wieder spielbar. Ein Instrument kann spielbereit sein, ohne dass jemand darauf spielt. Wann in Wittersroda tatsächlich wieder Musik von der Empore zu hören war, verraten die beiden Einträge nicht.</p><p>Erinnert sich jemand an einen Gottesdienst oder ein Konzert nach 1984, bei dem die Dornheim-Orgel erklang?</p><a href="https://www.ekmd.de/kirche/kirchenkreise/weimar-apolda/blankenhain-ii/droessnitz/wittersroda/kirche-wittersroda/">Kirche vor Ort · EKM</a></main>
-<script>location.replace("/?spuren&geschichte=302")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=302",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

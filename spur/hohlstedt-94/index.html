@@ -20,4 +20,12 @@
 <meta name="description" content="Die meisten Menschen in Hohlstedt hören das Kunstwerk von unten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=93">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zeichnungen über den Köpfen · Hohlstedt</h1><img src="card.jpg" alt="Zeichnungen über den Köpfen · Hohlstedt – Dorfkirche Hohlstedt, Foto © Michael Jahn"><p>Die meisten Menschen in Hohlstedt hören das Kunstwerk von unten.</p><p>Die Glocke von etwa 1430 trägt seltene Ritzzeichnungen. Damit ist sie zugleich ein Zeugnis mittelalterlicher Zeichenkunst.</p><p>Um die feinen Linien zu entdecken, müsste man der Glocke viel näher kommen, als es vom Kirchhof aus möglich ist.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Hohlstedt">Wikipedia · Dorfkirche Hohlstedt</a></main>
-<script>location.replace("/?spuren&geschichte=93")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=93",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

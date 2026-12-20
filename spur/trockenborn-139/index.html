@@ -20,4 +20,12 @@
 <meta name="description" content="Für den Namen und das Jahr muss man in Trockenborn an zwei verschiedene Türen gehen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=138">Thüringer Dorfkirchen · Spurensuche →</a><h1>Drei Buchstaben am Turm · Trockenborn</h1><img src="card.jpg" alt="Drei Buchstaben am Turm · Trockenborn – St. Maria, Foto © Michael Jahn"><p>Für den Namen und das Jahr muss man in Trockenborn an zwei verschiedene Türen gehen.</p><p>Am westlichen Turmeingang stehen die Initialen FDS beim kurfürstlichen Wappen. Sie bedeuten „Fridericus dux Saxoniae“, Friedrich, Herzog von Sachsen. Das Baujahr findet sich dagegen über dem Nordeingang.</p><p>Wer im Westen anfängt und dann um die Ecke nach Norden geht, kann beide Teile der Bauinschrift zusammenlesen.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/trockenborn/trockenborn/kirche-st-maria-trockenborn/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=138")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=138",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

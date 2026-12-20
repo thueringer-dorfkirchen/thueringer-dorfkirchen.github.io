@@ -20,4 +20,12 @@
 <meta name="description" content="In Grumbach erzählt der Standort der Kirche von einer Entscheidung nach einer Katastrophe.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=241">Thüringer Dorfkirchen · Spurensuche →</a><h1>Nach dem Blitz am selben Platz · Grumbach</h1><img src="card.jpg" alt="Nach dem Blitz am selben Platz · Grumbach – St. Vincentius, Foto © Michael Jahn"><p>In Grumbach erzählt der Standort der Kirche von einer Entscheidung nach einer Katastrophe.</p><p>Ein Blitz zerstörte den Vorgängerbau. Die Grumbacher bauten ihre Kirche an derselben Stelle wieder auf. Die Stadt Bad Langensalza datiert den heutigen Bau auf 1607.</p><p>Wer hier nach einem zweiten Kirchplatz sucht, würde am alten Standort vorbeigehen. Er liegt direkt unter der heutigen Kirche.</p><a href="https://badlangensalza.de/rathaus/verwaltung-politik/ortsteile/grumbach/">Stadt Bad Langensalza</a></main>
-<script>location.replace("/?spuren&geschichte=241")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=241",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

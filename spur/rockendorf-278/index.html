@@ -20,4 +20,12 @@
 <meta name="description" content="Über dem Eingang von Rockendorf steht 1781. Die kleinere der beiden Bronzeglocken war damals schon 56 Jahre alt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=277">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Glocke, die älter ist als der Neubau · Rockendorf</h1><img src="card.jpg" alt="Die Glocke, die älter ist als der Neubau · Rockendorf – Dorfkirche Rockendorf, Foto © Michael Jahn"><p>Über dem Eingang von Rockendorf steht 1781. Die kleinere der beiden Bronzeglocken war damals schon 56 Jahre alt.</p><p>1725 goss Rose in Apolda die kleine Glocke. Ihre große Nachbarin im Dachreiter trägt die Jahreszahl 1966.</p><p>Eine mündliche Überlieferung berichtet vom Brand einer älteren Kapelle. Ob die kleine Glocke dort schon geläutet hat, lässt die Kirchenbeschreibung offen.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/possneck/krolpa-opitz/rockendorf/dorfkirche-rockendorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=277")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=277",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Dienstedt auf die Uhr schaut, blickt zum Turm. Für die Glocken lohnt sich ein zweiter Blick über den Kirchhof.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=232">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Uhr am Turm, ein Haus für die Glocken · Dienstedt</h1><img src="card.jpg" alt="Eine Uhr am Turm, ein Haus für die Glocken · Dienstedt – Dorfkirche Dienstedt, Foto © Michael Jahn"><p>Wer in Dienstedt auf die Uhr schaut, blickt zum Turm. Für die Glocken lohnt sich ein zweiter Blick über den Kirchhof.</p><p>Die Uhr sitzt in einem Erker am Turm. Die Gemeinde verzeichnet daneben ein eigenes Glockenhaus. Zwei Aufgaben, die man in einem Kirchturm vermutet, haben hier getrennte Plätze.</p><p>Auch innen lohnt der Vergleich der Zeiten. Der Flügelaltar von 1577 ist älter als die drei für 1605, 1736 und 1886 überlieferten Umbauten.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/gotha/arnstadt-ilmenau/laendlicher-raum/stadtilm/dienstedt/kirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=232")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=232",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

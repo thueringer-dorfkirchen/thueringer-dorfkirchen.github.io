@@ -20,4 +20,12 @@
 <meta name="description" content="An St. Martin in Gräfenwarth erzählen zwei Seiten des Gebäudes von unterschiedlichen Zeiten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=86">Thüringer Dorfkirchen · Spurensuche →</a><h1>Was die Westwand verrät · Gräfenwarth</h1><img src="card.jpg" alt="Was die Westwand verrät · Gräfenwarth – St. Martin, Foto © Michael Jahn"><p>An St. Martin in Gräfenwarth erzählen zwei Seiten des Gebäudes von unterschiedlichen Zeiten.</p><p>Nahe der Mündung der Wettera in die Saale erhielt die Kirche 1702 ihre heutige Gestalt. Die Stadt vermutet an ihrer Stelle einen deutlich älteren Bau.</p><p>Die Jahreszahl steht in einer Kartusche an der Südwand. Die Landeskirche hält wegen des Mauerwerks im Westen einen Ursprung im 13. Jahrhundert für möglich.</p><a href="https://schleiz.de/stadt-verwaltung/ortsteile/graefenwarth">Stadt Schleiz</a></main>
-<script>location.replace("/?spuren&geschichte=86")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=86",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

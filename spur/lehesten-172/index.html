@@ -20,4 +20,12 @@
 <meta name="description" content="Für Jugendliche aus Jena wurde die Kirche in Lehesten zum praktischen Unterrichtsraum.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=171">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Schulklasse, die der Kirche Farbe gab · Lehesten</h1><img src="card.jpg" alt="Die Schulklasse, die der Kirche Farbe gab · Lehesten – Dorfkirche Lehesten, Foto © Michael Jahn"><p>Für Jugendliche aus Jena wurde die Kirche in Lehesten zum praktischen Unterrichtsraum.</p><p>2012 gestalteten Schülerinnen und Schüler aus dem Berufsschulzentrum Jena-Göschwitz unter fachlicher Anleitung die Farben des Innenraums. Im Turm hängen die beiden Glocken übereinander.</p><p>Wer ihre Arbeit betrachtet, sieht eine der jüngsten Schichten im Gebäude. Eine ganz andere Frage der Raumaufteilung wartet im Turm.</p><a href="https://www.kirchenkreis-jena.de/kirchenkreis/gemeinden-und-kirchen/vierzehnheiligen/altengoenna/lehesten/kirche-lehesten/">Kirchenkreis Jena</a></main>
-<script>location.replace("/?spuren&geschichte=171")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=171",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Die Namen Goethe und Schiller fallen heute oft in einem Atemzug. In Rudolstadt lässt sich ihre erste Begegnung auf einen Sonntag datieren.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=3">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Tag, an dem sie sich kennenlernten · Rudolstadt</h1><img src="card.jpg" alt="Der Tag, an dem sie sich kennenlernten · Rudolstadt – Stadtkirche St. Andreas, Foto © Michael Jahn"><p>Die Namen Goethe und Schiller fallen heute oft in einem Atemzug. In Rudolstadt lässt sich ihre erste Begegnung auf einen Sonntag datieren.</p><p>Am 7. September trafen Goethe und Schiller zum ersten Mal aufeinander. Schauplatz war das Beulwitzsche Haus, heute das Schillerhaus Rudolstadt.</p><p>Wer die Szene verorten möchte, findet das Haus heute unter dem Namen des einen Gastes. St. Andreas auf dem Foto gehört zur Stadtkulisse.</p><a href="https://de.wikipedia.org/wiki/Schillerhaus_(Rudolstadt)">Wikipedia · Schillerhaus (Rudolstadt)</a></main>
-<script>location.replace("/?spuren&geschichte=3")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=3",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

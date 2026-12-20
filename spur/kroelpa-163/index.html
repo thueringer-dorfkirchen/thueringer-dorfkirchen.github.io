@@ -20,4 +20,12 @@
 <meta name="description" content="Wo heute Wanderer zur Burg aufbrechen, lag einmal ein Meer.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=162">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Riff über Krölpa · Krölpa</h1><img src="card.jpg" alt="Ein Riff über Krölpa · Krölpa – St. Peter und Paul, Foto © Michael Jahn"><p>Wo heute Wanderer zur Burg aufbrechen, lag einmal ein Meer.</p><p>Krölpa liegt am Fuß eines alten Zechsteinriffs. Der Pinsenberg ist heute Landschaftsschutzgebiet. Von hier führen Wanderwege bis zur Burg Ranis.</p><p>Der erste Abschnitt der Wanderung führt damit viel weiter in die Vergangenheit zurück als ihr Ziel auf dem Burgberg.</p><a href="https://www.kroelpa.de/seite/432779/sehenswertes.html">Gemeinde Krölpa</a></main>
-<script>location.replace("/?spuren&geschichte=162")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=162",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

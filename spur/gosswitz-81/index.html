@@ -20,4 +20,12 @@
 <meta name="description" content="Wer die frühere Kirche von Goßwitz sucht, muss vom heutigen Kirchplatz hinunter ins Dorf gehen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=80">Thüringer Dorfkirchen · Spurensuche →</a><h1>Vom Dorfteich auf den Hügel · Goßwitz</h1><img src="card.jpg" alt="Vom Dorfteich auf den Hügel · Goßwitz – St. Nicolai, Foto © Michael Jahn"><p>Wer die frühere Kirche von Goßwitz sucht, muss vom heutigen Kirchplatz hinunter ins Dorf gehen.</p><p>1534 wurde nahe dem heutigen Dorfteich eine Kirche geweiht. Um 1715 entstand an gleicher Stelle ein Neubau. 1868 musste dieser wegen Baufälligkeit abgerissen werden.</p><p>Die Landeskirche nennt den 18. Oktober 1881 als Tag der Weihe auf der Anhöhe. Der Standortwechsel lässt sich vom alten Dorfteich aus noch heute nachvollziehen.</p><a href="https://unterwellenborn.de/gemeinde/gosswitz.html">Gemeinde Unterwellenborn</a></main>
-<script>location.replace("/?spuren&geschichte=80")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=80",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

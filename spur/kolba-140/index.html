@@ -20,4 +20,12 @@
 <meta name="description" content="In Kolba hat eine Tür ihren Platz behalten und ihre Aufgabe gewechselt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=139">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Eingang liegt jetzt auf dem Dachboden · Kolba</h1><img src="card.jpg" alt="Der Eingang liegt jetzt auf dem Dachboden · Kolba – Johanniskirche, Foto © Michael Jahn"><p>In Kolba hat eine Tür ihren Platz behalten und ihre Aufgabe gewechselt.</p><p>Eine romanische Türöffnung führt heute zum Kirchboden. An ihr lässt sich ablesen, wo man einst in den Wehrturm einstieg.</p><p>Früher begann an dieser Schwelle der Weg in den Turm. Heute begegnet man ihr auf dem Weg unter das Kirchendach.</p><a href="https://www.kirchenkreis-schleiz.de/kirchenkreis/gemeinden-und-kirchen/possneck/langenorla-oppurg/kolba/st-johannes-der-taeufer/">Kirchenkreis Schleiz</a></main>
-<script>location.replace("/?spuren&geschichte=139")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=139",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

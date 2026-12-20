@@ -20,4 +20,12 @@
 <meta name="description" content="Manchmal genügen ein paar Ziffern, um eine Dorfgeschichte wiederzufinden.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=96">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Heimreise steht auf einer Liste · Pfiffelbach</h1><img src="card.jpg" alt="Die Heimreise steht auf einer Liste · Pfiffelbach – Dorfkirche Pfiffelbach, Foto © Michael Jahn"><p>Manchmal genügen ein paar Ziffern, um eine Dorfgeschichte wiederzufinden.</p><p>Im Zweiten Weltkrieg kam eine Pfiffelbacher Glocke unter der Kennung 11-23-207 B nach Ilsenburg. Eine Rücktransportliste vom Februar 1948 dokumentiert ihre Heimkehr.</p><p>Die Nummer verbindet die Glocke im Dorf mit einer Zeile in den Transportpapieren. Auch das thüringische Reisdorf wartete auf eine Glocke aus Ilsenburg.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Pfiffelbach">Wikipedia · Dorfkirche Pfiffelbach</a></main>
-<script>location.replace("/?spuren&geschichte=96")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=96",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

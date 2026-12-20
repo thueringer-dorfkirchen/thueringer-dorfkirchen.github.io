@@ -20,4 +20,12 @@
 <meta name="description" content="Was zeigt ein heutiges Kirchenfoto vom Verlust des Jahres 1945?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=181">Thüringer Dorfkirchen · Spurensuche →</a><h1>Das fehlende Fenster von Treppendorf · Treppendorf</h1><img src="card.jpg" alt="Das fehlende Fenster von Treppendorf · Treppendorf – St. Marien, Foto © Michael Jahn"><p>Was zeigt ein heutiges Kirchenfoto vom Verlust des Jahres 1945?</p><p>Eine Luftmine zerstörte 1945 den gotischen Chor. Mit dem großen Maßwerkfenster gingen auch ein Sakramentshäuschen und ein spätgotischer Marienschrein verloren.</p><p>Das Fenster gehörte zu einem ganzen Raum, der mit ihm verschwand. Erst die Aufzählung der verlorenen Stücke lässt den alten Chor wieder vorstellbar werden.</p><a href="https://de.wikipedia.org/wiki/St._Marien_(Treppendorf)">Wikipedia · St. Marien (Treppendorf)</a></main>
-<script>location.replace("/?spuren&geschichte=181")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=181",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

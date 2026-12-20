@@ -20,4 +20,12 @@
 <meta name="description" content="Im Chor von Nerkewitz kam bei der Arbeit an den Wänden eine ältere Bilderwelt zurück.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=180">Thüringer Dorfkirchen · Spurensuche →</a><h1>Gesichter unter der Farbe · Nerkewitz</h1><img src="card.jpg" alt="Gesichter unter der Farbe · Nerkewitz – St. Georg, Foto © Michael Jahn"><p>Im Chor von Nerkewitz kam bei der Arbeit an den Wänden eine ältere Bilderwelt zurück.</p><p>Bei der Restaurierung kamen übermalte Figuren im Chor zum Vorschein. Die Wand- und Gewölbemalereien entstanden um 1400.</p><p>Die Suche führt vom Mauerwerk bis ins Gewölbe. Wer nur geradeaus schaut, übersieht einen Teil der mittelalterlichen Ausmalung.</p><a href="https://de.wikipedia.org/wiki/St._Georg_(Nerkewitz)">Wikipedia · St. Georg (Nerkewitz)</a></main>
-<script>location.replace("/?spuren&geschichte=180")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=180",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

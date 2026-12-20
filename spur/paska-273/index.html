@@ -20,4 +20,12 @@
 <meta name="description" content="In Paska führen zwei Türen neben dem Altar in einen kleinen Gemeinderaum. Der Einbau hatte eine unerwartete Folge für die Predigt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=272">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zur Kanzel durch die Dachluke · Paska</h1><img src="card.jpg" alt="Zur Kanzel durch die Dachluke · Paska – St. Martin, Foto © Michael Jahn"><p>In Paska führen zwei Türen neben dem Altar in einen kleinen Gemeinderaum. Der Einbau hatte eine unerwartete Folge für die Predigt.</p><p>Durch den nachträglich geschaffenen Raum änderte sich der Weg nach oben. Laut Kirchenbeschreibung lässt sich die Kanzel seither nur noch mühsam über eine Dachluke erreichen. Die Gemeinde nutzt sie deshalb nicht mehr.</p><p>Dabei ist der Platz für den Prediger architektonisch besonders geschickt gewählt. Der hohe gewölbte Chor hinter der Kanzel macht einen eigenen Schalldeckel überflüssig.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/possneck/krolpa-opitz/paska/st-martinkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=272")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=272",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

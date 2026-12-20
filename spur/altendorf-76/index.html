@@ -20,4 +20,12 @@
 <meta name="description" content="1895 bekam der Innenraum von St. Maria in Altendorf einen einheitlich braunen Anstrich. Doch darunter steckten ältere Farben.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=75">Thüringer Dorfkirchen · Spurensuche →</a><h1>Was unter dem Braun lag · Altendorf</h1><img src="card.jpg" alt="Was unter dem Braun lag · Altendorf – St. Maria, Foto © Michael Jahn"><p>1895 bekam der Innenraum von St. Maria in Altendorf einen einheitlich braunen Anstrich. Doch darunter steckten ältere Farben.</p><p>Fast acht Jahrzehnte später stand die Gemeinde vor der Frage, wie der Raum nach der Renovierung aussehen sollte. Erhaltene Farbreste gaben Hinweise auf frühere Fassungen.</p><p>Von 1970 bis 1972 orientierte sich die Gemeinde bei der Gestaltung an diesen Spuren. Die Farbwahl erzählt damit auch etwas über die Menschen, die den Raum restaurierten.</p><a href="https://www.kirchenkreis-eisenberg.de/gemeinden/kahla-5617/altendorf/st-maria-altendorf/">Kirchenkreis Eisenberg</a></main>
-<script>location.replace("/?spuren&geschichte=75")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=75",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

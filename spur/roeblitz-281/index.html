@@ -20,4 +20,12 @@
 <meta name="description" content="In Röblitz begann ein Museum mit einem einzigen verräucherten Nachtwächter. Eine Freundin schenkte die kleine Holzfigur 2008 Petra Schlegel.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=280">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Nachtwächter, der den Stall füllte · Röblitz</h1><img src="card.jpg" alt="Der Nachtwächter, der den Stall füllte · Röblitz – Dorfkirche Röblitz, Foto © Michael Jahn"><p>In Röblitz begann ein Museum mit einem einzigen verräucherten Nachtwächter. Eine Freundin schenkte die kleine Holzfigur 2008 Petra Schlegel.</p><p>Zu Weihnachten stellte die Familie ihre Räuchermännchen in der Bohlenstube des Edelhofs auf. Dann wurde der Platz knapp. 2021 öffnete im früheren Stall die erste öffentliche Weihnachtsausstellung.</p><p>Das jährliche Einpacken und Auspacken wurde bei mehr als 900 Objekten selbst zur Aufgabe. Seit November 2024 hat die Sammlung im Ort eine dauerhafte Ausstellung.</p><a href="https://raeuchermann-museum-roeblitz.jimdofree.com/start/">Räuchermann-Museum Röblitz</a></main>
-<script>location.replace("/?spuren&geschichte=280")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=280",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

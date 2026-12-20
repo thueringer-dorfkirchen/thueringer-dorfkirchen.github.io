@@ -20,4 +20,12 @@
 <meta name="description" content="In Apolda begann ihre gemeinsame Geschichte. Im Krieg trennten sich ihre Wege.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=151">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei Glocken aus einer Werkstatt · Gernewitz</h1><img src="card.jpg" alt="Zwei Glocken aus einer Werkstatt · Gernewitz – Dorfkirche Gernewitz, Foto © Michael Jahn"><p>In Apolda begann ihre gemeinsame Geschichte. Im Krieg trennten sich ihre Wege.</p><p>1747 ließ Gernewitz zwei Glocken in Apolda gießen. Die große wurde für Kriegszwecke eingeschmolzen. Für die kleinere beschreibt der Kirchenartikel noch das Läuten von Hand.</p><p>Die Gemeinde nennt auch den Meister der beiden Glocken. Johann Christoph Rose arbeitete in Apolda. Wer die kleinere Glocke in Bewegung setzen will, muss noch selbst am Seil ziehen.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Gernewitz">Wikipedia · Dorfkirche Gernewitz</a></main>
-<script>location.replace("/?spuren&geschichte=151")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=151",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

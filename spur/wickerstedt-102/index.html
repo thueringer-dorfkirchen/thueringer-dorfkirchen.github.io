@@ -20,4 +20,12 @@
 <meta name="description" content="Wie heiß muss ein Brand sein, der selbst die Bronze im Turm zum Schmelzen bringt?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=101">Thüringer Dorfkirchen · Spurensuche →</a><h1>Als drei Glocken schmolzen · Wickerstedt</h1><img src="card.jpg" alt="Als drei Glocken schmolzen · Wickerstedt – St. Vitus, Foto © Michael Jahn"><p>Wie heiß muss ein Brand sein, der selbst die Bronze im Turm zum Schmelzen bringt?</p><p>Beim Kirchenbrand von 1719 schmolzen alle drei damaligen Glocken. Zum Wiederaufbau gehörte damit auch ein neues Geläut.</p><p>Im Jahr 1719 verstummten in Wickerstedt alle drei Stimmen auf einmal. Auch die älteste der später angeschafften Glocken gehört damit schon zur Geschichte nach dem Feuer.</p><a href="https://de.wikipedia.org/wiki/St._Vitus_(Wickerstedt)">Wikipedia · St. Vitus (Wickerstedt)</a></main>
-<script>location.replace("/?spuren&geschichte=101")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=101",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

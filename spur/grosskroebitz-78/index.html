@@ -20,4 +20,12 @@
 <meta name="description" content="Für ein Baudatum braucht man in Großkröbitz kein Kirchenbuch aufzuschlagen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=77">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Antwort steht im Osten · Großkröbitz</h1><img src="card.jpg" alt="Die Antwort steht im Osten · Großkröbitz – St. Michael, Foto © Michael Jahn"><p>Für ein Baudatum braucht man in Großkröbitz kein Kirchenbuch aufzuschlagen.</p><p>Vom früheren Kirchenbau weiß man wenig. Für seinen Nachfolger liefert die Ostseite selbst einen Hinweis. Eine Inschrift nennt 1718 als Baujahr.</p><p>Wer einmal um die Kirche geht, kann die Zahl am Gebäude suchen. Sie datiert den Neubau und lässt die Frage nach seinem Vorgänger offen.</p><a href="https://www.kirchenkreis-jena.de/kirchenkreis/gemeinden-und-kirchen/magdala/milda/grosskroebitz/st-michael/">Kirchenkreis Jena</a></main>
-<script>location.replace("/?spuren&geschichte=77")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=77",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

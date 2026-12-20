@@ -20,4 +20,12 @@
 <meta name="description" content="In Milda suchte der Kirchbauverein für neue Glocken nach einer bewährten Form.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=134">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wie gießt man einen alten Klang? · Milda</h1><img src="card.jpg" alt="Wie gießt man einen alten Klang? · Milda – St. Jakobus, Foto © Michael Jahn"><p>In Milda suchte der Kirchbauverein für neue Glocken nach einer bewährten Form.</p><p>Von 2014 bis 2017 ergänzte die Gemeinde mit Hilfe des Kirchbauvereins das Geläut nach historischem Vorbild. Für die Form der Glocken war die traditionelle Apoldaer Rippe maßgeblich.</p><p>Gießer nennen den Querschnitt der Glockenwand „Rippe“. Wie dick die Bronze an welcher Stelle ist, prägt den Klang.</p><a href="https://www.kirchbauverein-jena.de/kirchen/kirche-st.-jakob-in-milda">Kirchbauverein Jena</a></main>
-<script>location.replace("/?spuren&geschichte=134")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=134",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

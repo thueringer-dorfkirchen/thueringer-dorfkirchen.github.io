@@ -20,4 +20,12 @@
 <meta name="description" content="Der kürzeste Weg zu einer international gefragten Orgelbauerfamilie führt von Rottenbach ins Nachbardorf.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=167">Thüringer Dorfkirchen · Spurensuche →</a><h1>Von Paulinzella bis Australien · Rottenbach</h1><img src="card.jpg" alt="Von Paulinzella bis Australien · Rottenbach – St. Jacobus, Foto © Michael Jahn"><p>Der kürzeste Weg zu einer international gefragten Orgelbauerfamilie führt von Rottenbach ins Nachbardorf.</p><p>Die Orgel von 1850 stammt aus der Werkstatt von Johann Friedrich Schulze in Paulinzella. Die Stadt Königsee zeichnet nach, wie der Einfluss der Orgelbauerfamilie bis nach England und Australien reichte.</p><p>Für die Orgel in Rottenbach reichte der kurze Weg aus der Werkstatt. Die Geschichte der Familie Schulze führt von dort über zwei Meere.</p><a href="https://www.koenigsee.de/infos-zur-stadt/kirchen/rottenbacher-kirche/">Stadt Königsee</a></main>
-<script>location.replace("/?spuren&geschichte=167")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=167",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

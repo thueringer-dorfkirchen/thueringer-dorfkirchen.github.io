@@ -20,4 +20,12 @@
 <meta name="description" content="Treppendorf · Saalfeld-Rudolstadt – St. Marien im Fotoarchiv Thüringer Dorfkirchen. Foto von Michael Jahn.">
 <style>body{margin:3vh auto;padding:16px;max-width:780px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><h1>St. Marien · Treppendorf</h1><img src="card.jpg" alt="St. Marien · Treppendorf – Foto © Michael Jahn"><a href="/?foto=treppendorf-a95b4d2b39">Foto und Kirchensteckbrief öffnen →</a></main>
-<script>location.replace("/?foto=treppendorf-a95b4d2b39")</script></body></html>
+<script>const dest=new URL("/?foto=treppendorf-a95b4d2b39",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

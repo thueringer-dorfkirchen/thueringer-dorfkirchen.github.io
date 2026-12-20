@@ -863,7 +863,12 @@ function featureButton(fn){
 }
 function shareStory(s){
  sharing.replaceChildren()
- const url=new URL(s.path,location.origin).href
+ const tagged=via=>{
+  const target=new URL(s.path,location.origin)
+  target.searchParams.set('via',via)
+  return target.href
+ }
+ const url=tagged('link')
  const title=s.headline+' · '+s.place
  const row=make(sharing,'div','shareBar')
  make(row,'h2','',s.graphic?'Karte teilen':'Geschichte teilen').id='storyShareHeading'
@@ -885,7 +890,7 @@ function shareStory(s){
   if(navigator.share&&navigator.canShare){
    const bytes=Uint8Array.from(atob(png.split(',')[1]),ch=>ch.charCodeAt(0))
    const file=new File([bytes],filename,{type:'image/png'})
-   const payload={files:[file],text:title+'\n'+url}
+   const payload={files:[file],text:title+'\n'+tagged('apps')}
    if(!navigator.canShare(payload))delete payload.text
    if(navigator.canShare(payload))btn(options,'','Karte teilen',async()=>{
     try{await navigator.share(payload)}
@@ -897,13 +902,13 @@ function shareStory(s){
  link.type='url';link.readOnly=true;link.value=url;link.setAttribute('aria-label','Link zur Geschichte');link.onclick=()=>link.select()
  const x=make(options,'a','',s.graphic?'Link auf X teilen':'Auf X teilen')
  x.target='_blank';x.rel='noopener noreferrer'
- x.href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:title,url})
+ x.href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:title,url:tagged('x')})
  btn(options,'','Link kopieren',async()=>{
   try{await navigator.clipboard.writeText(url);status.textContent='Link kopiert.'}
   catch{link.focus();link.select();status.textContent='Der Link ist markiert. Bitte kopieren.'}
  })
  if(navigator.share)btn(options,'','Weitere Apps …',async()=>{
-  try{await navigator.share({title,url})}
+  try{await navigator.share({title,url:tagged('apps')})}
   catch(e){if(e.name!=='AbortError')status.textContent='Bitte kopiere den Link zum Teilen.'}
  })
  sharing.showModal()

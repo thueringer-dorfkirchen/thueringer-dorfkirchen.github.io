@@ -20,4 +20,12 @@
 <meta name="description" content="Neuhaus am Rennweg · Sonneberg – Stadtkirche Neuhaus am Rennweg im Fotoarchiv Thüringer Dorfkirchen. Foto von Michael Jahn.">
 <style>body{margin:3vh auto;padding:16px;max-width:780px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><h1>Stadtkirche Neuhaus am Rennweg · Neuhaus am Rennweg</h1><img src="card.jpg" alt="Stadtkirche Neuhaus am Rennweg · Neuhaus am Rennweg – Foto © Michael Jahn"><a href="/?foto=neuhaus-am-rennweg-013e36689c">Foto und Kirchensteckbrief öffnen →</a></main>
-<script>location.replace("/?foto=neuhaus-am-rennweg-013e36689c")</script></body></html>
+<script>const dest=new URL("/?foto=neuhaus-am-rennweg-013e36689c",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

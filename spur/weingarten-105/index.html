@@ -20,4 +20,12 @@
 <meta name="description" content="In Weingarten war der Weg von der Gussform zum Turm ungewöhnlich kurz.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=104">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Glockengießerei für einen Tag · Weingarten</h1><img src="card.jpg" alt="Eine Glockengießerei für einen Tag · Weingarten – Dorfkirche Weingarten, Foto © Michael Jahn"><p>In Weingarten war der Weg von der Gussform zum Turm ungewöhnlich kurz.</p><p>Im Mai 2013 wurde die zweite Glocke gleich hinter der Kirche gegossen. Sie ersetzte eine für Kriegszwecke eingeschmolzene Vorgängerin und erklang zu Erntedank im Dienst der Gemeinde.</p><p>Zwischen dem flüssigen Metall im Mai und dem ersten Erntedank mit der neuen Glocke lag nur ein Sommer.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/gotha/nessetal-hainich/siloah/weingarten/kirche/">EKM</a></main>
-<script>location.replace("/?spuren&geschichte=104")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=104",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

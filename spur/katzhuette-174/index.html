@@ -20,4 +20,12 @@
 <meta name="description" content="In Katzhütte begegnet man einer Glocke auf Augenhöhe.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=173">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Glocke neben dem Altar · Katzhütte</h1><img src="card.jpg" alt="Die Glocke neben dem Altar · Katzhütte – Michaeliskirche, Foto © Michael Jahn"><p>In Katzhütte begegnet man einer Glocke auf Augenhöhe.</p><p>Adolf Erdmann goss die Glocke 1815 im örtlichen Eisenhüttenwerk. Als ihr Klöppel brach, blieb sie erhalten. Ein eigener hölzerner Glockenstuhl neben dem Altar wurde ihr neuer Platz.</p><p>Der Weg vom Eisenwerk in die Kirche war kurz. Die letzte Etappe führte ausgerechnet an den Ort, von dem aus man ein Geläut sonst nur hört.</p><a href="https://de.wikipedia.org/wiki/Michaeliskirche_(Katzh%C3%BCtte)">Wikipedia · Michaeliskirche (Katzhütte)</a></main>
-<script>location.replace("/?spuren&geschichte=173")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=173",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Wer die Bauzeit der Kirche in Oesterbehringen am Turm abzulesen versucht, landet mehrere Jahrhunderte zu früh.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=268">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Turm der Vorgängerin · Oesterbehringen</h1><img src="card.jpg" alt="Der Turm der Vorgängerin · Oesterbehringen – Christuskirche, Foto © Michael Jahn"><p>Wer die Bauzeit der Kirche in Oesterbehringen am Turm abzulesen versucht, landet mehrere Jahrhunderte zu früh.</p><p>Als zwischen 1689 und 1692 die heutige Kirche entstand, blieb der romanische Chorturm der älteren Kirche erhalten. Im Inneren reichen Teile eines gotischen Altars ins 14. Jahrhundert zurück.</p><p>Ein drittes Datum gehört zum Klang des Raumes. 1827 baute Valentin Knauf die Orgel ein.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/gotha/nessetal-hainich/behringen-5702/behringen/kirche-oesterbehringen-namenlos/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=268")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=268",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

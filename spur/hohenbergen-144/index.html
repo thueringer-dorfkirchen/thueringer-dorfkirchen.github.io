@@ -20,4 +20,12 @@
 <meta name="description" content="Warum heißt Hohenbergen so? Eine Sage nimmt den Ortsnamen beim Wort.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=143">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Dorf sucht einen neuen Platz · Hohenbergen</h1><img src="card.jpg" alt="Ein Dorf sucht einen neuen Platz · Hohenbergen – Martin Luther-Kirche, Foto © Michael Jahn"><p>Warum heißt Hohenbergen so? Eine Sage nimmt den Ortsnamen beim Wort.</p><p>Eine Sage erklärt den Ortsnamen mit einem Neuanfang. Nach der Zerstörung ihres Dorfes suchten die Bewohner einen neuen Platz und fanden ihn zwischen zwei hohen Bergen.</p><p>Wer heute die beiden Höhen sucht, kann die Landschaft mit den Augen der Erzähler sehen. Wann das Dorf wirklich entstand, lässt sich aus der Sage allein kaum ableiten.</p><a href="https://www.nottertal-heilingerhoehen.de/kommunalpolitik/ortsteil-hohenbergen/gemeindeportrait/">Stadt Nottertal-Heilinger Höhen</a></main>
-<script>location.replace("/?spuren&geschichte=143")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=143",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

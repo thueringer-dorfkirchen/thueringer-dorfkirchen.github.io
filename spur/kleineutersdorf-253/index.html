@@ -20,4 +20,12 @@
 <meta name="description" content="Petrus und Paulus sind als Schnitzfiguren in Kleineutersdorf erhalten. Für eine andere Figur führt der Weg nach Eisenach.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=252">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Reise der schönen Madonna · Kleineutersdorf</h1><img src="card.jpg" alt="Die Reise der schönen Madonna · Kleineutersdorf – St. Peter und Paul, Foto © Michael Jahn"><p>Petrus und Paulus sind als Schnitzfiguren in Kleineutersdorf erhalten. Für eine andere Figur führt der Weg nach Eisenach.</p><p>Von zwei spätgotischen Altären blieben fünf geschnitzte Figuren übrig, darunter die beiden Heiligen, denen die Kirche geweiht ist.</p><p>Eine um 1420 entstandene Maria mit dem Kind gehört zum Typ der „Schönen Madonna“. Die Kirchengemeinde nennt als ihren heutigen Aufbewahrungsort das Museum in Eisenach.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/kahla-5617/kleineutersdorf/st-peter-und-paul-kleineutersdorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=252")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=252",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

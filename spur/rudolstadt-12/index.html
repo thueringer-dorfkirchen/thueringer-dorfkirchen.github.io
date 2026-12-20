@@ -20,4 +20,12 @@
 <meta name="description" content="Von der Glocke in St. Andreas kennen wir das Gussjahr. Für die Entstehungsgeschichte eines Gedichts ist die Quellenlage weniger eindeutig.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=11">Thüringer Dorfkirchen · Spurensuche →</a><h1>Hat Osanna Schiller auf eine Idee gebracht? · Rudolstadt</h1><img src="card.jpg" alt="Hat Osanna Schiller auf eine Idee gebracht? · Rudolstadt – Stadtkirche St. Andreas, Foto © Michael Jahn"><p>Von der Glocke in St. Andreas kennen wir das Gussjahr. Für die Entstehungsgeschichte eines Gedichts ist die Quellenlage weniger eindeutig.</p><p>Im Turm hängt die 1499 gegossene Osanna. Der Legende nach brachte ihre Inschrift Schiller bei einem Turmbesuch auf die Idee zu „Das Lied von der Glocke“.</p><p>Die Osanna war zu Schillers Zeit schon fast drei Jahrhunderte alt. Der schöne Gedanke, der Dichter habe hier seinen entscheidenden Einfall gehabt, bleibt eine Überlieferung.</p><a href="https://de.wikipedia.org/wiki/St._Andreas_(Rudolstadt)">Wikipedia · St. Andreas (Rudolstadt)</a></main>
-<script>location.replace("/?spuren&geschichte=11")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=11",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

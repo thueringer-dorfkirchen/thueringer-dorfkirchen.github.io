@@ -20,4 +20,12 @@
 <meta name="description" content="Auf dieser Etappe des Goethewegs weitet sich der Blick weit über die nächsten Dörfer hinaus.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=108">Thüringer Dorfkirchen · Spurensuche →</a><h1>Nach dem Färberdorf kommt der Turm · Neckeroda</h1><img src="card.jpg" alt="Nach dem Färberdorf kommt der Turm · Neckeroda – Dorfkirche Neckeroda, Foto © Michael Jahn"><p>Auf dieser Etappe des Goethewegs weitet sich der Blick weit über die nächsten Dörfer hinaus.</p><p>Hinter dem Färberdorf Neckeroda führt der Goethe-Erlebnisweg zum Luisenturm. Von oben reicht der Blick über das Saaletal bis zum Thüringer Schiefergebirge.</p><p>Vom Turm aus lässt sich der Verlauf der Saale in der Landschaft suchen. Unten in Neckeroda verschwindet dieser weite Horizont wieder hinter den Häusern.</p><a href="https://de.wikipedia.org/wiki/Goethewanderweg_Weimar%E2%80%93Gro%C3%9Fkochberg">Wikipedia · Goethewanderweg Weimar–Großkochberg</a></main>
-<script>location.replace("/?spuren&geschichte=108")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=108",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

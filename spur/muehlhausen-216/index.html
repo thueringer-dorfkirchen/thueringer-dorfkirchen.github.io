@@ -20,4 +20,12 @@
 <meta name="description" content="In der Marienkirche von Mühlhausen hatte Thomas Müntzer gepredigt. Rund 450 Jahre später änderte der Raum seine Aufgabe.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=215">Thüringer Dorfkirchen · Spurensuche →</a><h1>Vom Gotteshaus zum Museum · Mühlhausen</h1><img src="card.jpg" alt="Vom Gotteshaus zum Museum · Mühlhausen – Marienkirche, Foto © Michael Jahn"><p>In der Marienkirche von Mühlhausen hatte Thomas Müntzer gepredigt. Rund 450 Jahre später änderte der Raum seine Aufgabe.</p><p>1975 wurde die Kirche von ihrer gottesdienstlichen Bestimmung entbunden. Der Fachausdruck dafür lautet Profanierung. Der mächtige Bau mit den fünf Schiffen blieb stehen.</p><p>Heute führt der Weg durch die Kirchentüren ins Museum St. Marien und in die Müntzergedenkstätte. Der einstige Pfarrer gehört nun selbst zu den Menschen, deren Geschichte hier erzählt wird.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/nordthueringen/muehlhausen/muehlhausen/st-marien/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=215")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=215",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

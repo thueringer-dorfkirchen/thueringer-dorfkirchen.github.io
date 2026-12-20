@@ -20,4 +20,12 @@
 <meta name="description" content="Zwei Jahre liegen zwischen der Zerstörung von St. Georg und der Rückkehr der Gemeinde. Ein Stück der alten Kirche verbindet beide Tage.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=46">Thüringer Dorfkirchen · Spurensuche →</a><h1>Das Fenster, das den Brand überstand · Dittersdorf</h1><img src="card.jpg" alt="Das Fenster, das den Brand überstand · Dittersdorf – St. Georg, Foto © Michael Jahn"><p>Zwei Jahre liegen zwischen der Zerstörung von St. Georg und der Rückkehr der Gemeinde. Ein Stück der alten Kirche verbindet beide Tage.</p><p>Der Brand von 1991 zerstörte die Kirche fast vollständig. Das alte Ostfenster blieb erhalten. Schon zwei Jahre später wurde die Kirche wieder eingeweiht.</p><p>Der Kirchenbau hatte schon mehrere Leben hinter sich. Die Landeskirche nennt einen Vorgänger aus dem 14. Jahrhundert und eine Erweiterung von 1710.</p><a href="https://www.kirchenkreis-schleiz.de/kirchenkreis/gemeinden-und-kirchen/dittersdorf/dittersdorf/st-georg/">Kirchenkreis</a></main>
-<script>location.replace("/?spuren&geschichte=46")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=46",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

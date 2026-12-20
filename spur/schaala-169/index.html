@@ -20,4 +20,12 @@
 <meta name="description" content="In Schaala liegen zwischen dem Mauerwerk und dem Schnitzwerk Jahrhunderte.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=168">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Altar aus der Saalfelder Schule · Schaala</h1><img src="card.jpg" alt="Ein Altar aus der Saalfelder Schule · Schaala – Wehrkirche Schaala, Foto © Michael Jahn"><p>In Schaala liegen zwischen dem Mauerwerk und dem Schnitzwerk Jahrhunderte.</p><p>Die Mauern der einstigen Wehrkirche reichen bis in die Romanik zurück. Der gotische Flügelaltar kam viel später hinzu. Der Kirchenkreis ordnet ihn der Saalfelder Schule um 1500 zu.</p><p>„Schule“ meint hier die künstlerische Verwandtschaft mit Arbeiten aus der Gegend um Saalfeld. Einen einzelnen Schnitzer nennt diese Zuordnung noch nicht.</p><a href="https://www.kirchenkreis-rudolstadt-saalfeld.de/kontakt/einrichtungen-gemeinden/rudolstadt-volkstedt/eichfeld/schaala/wehrkirche-schaala/">Kirchenkreis Rudolstadt-Saalfeld</a></main>
-<script>location.replace("/?spuren&geschichte=168")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=168",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

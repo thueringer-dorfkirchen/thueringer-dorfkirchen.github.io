@@ -20,4 +20,12 @@
 <meta name="description" content="In Rothenstein führt die Spur zu Goethe über einen Pfarrer und drei Generationen einer Familie.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=56">Thüringer Dorfkirchen · Spurensuche →</a><h1>Christianes Urgroßvater · Rothenstein</h1><img src="card.jpg" alt="Christianes Urgroßvater · Rothenstein – St. Wenzel, Foto © Michael Jahn"><p>In Rothenstein führt die Spur zu Goethe über einen Pfarrer und drei Generationen einer Familie.</p><p>In St. Wenzel erinnert ein Grabstein an Pfarrer Johann Friedrich Vulpius. Der langjährige Rothensteiner Pfarrer war der Urgroßvater von Christiane, Goethes späterer Frau.</p><p>Die Inschrift führt drei Generationen zurück. Erst über Christiane wird aus dem Grab eines Dorfpfarrers auch eine Spur zur Familie Goethe.</p><a href="https://www.kirchenkreis-jena.de/kirchenkreis/gemeinden-und-kirchen/goeschwitz-rothenstein/rothenstein/st-wenzel/">Kirchenkreis Jena</a></main>
-<script>location.replace("/?spuren&geschichte=56")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=56",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

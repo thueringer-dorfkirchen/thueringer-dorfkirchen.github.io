@@ -20,4 +20,12 @@
 <meta name="description" content="Ein Löwe liegt auf einem Buch. Er sitzt genau dort, wo die beiden Seiten eines steinernen Spitzbogens zusammenlaufen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=227">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Löwe über der verschwundenen Tür · Bodelwitz</h1><img src="card.jpg" alt="Der Löwe über der verschwundenen Tür · Bodelwitz – St. Laurentius (Bodelwitz), Foto © Michael Jahn"><p>Ein Löwe liegt auf einem Buch. Er sitzt genau dort, wo die beiden Seiten eines steinernen Spitzbogens zusammenlaufen.</p><p>Am Türgewände ist die Zahl 1483 zu lesen. Die eiserne Tür trug einst die Umrisse des heiligen Laurentius, dem die Kirche geweiht ist.</p><p>Wer heute unter dem Löwen hindurchgehen möchte, steht vor einem Denkmal. Die ehemalige Türnische erinnert an die Gefallenen des Ersten Weltkriegs.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/possneck/langenorla-oppurg/bodelwitz/st-laurentius/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=227")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=227",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

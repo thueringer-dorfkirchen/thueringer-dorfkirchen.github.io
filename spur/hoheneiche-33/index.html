@@ -20,4 +20,12 @@
 <meta name="description" content="In Hoheneiche beginnt die Geschichte des 14. Oktober schon am 12. Oktober.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=32">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei Tage vor der Doppelschlacht · Hoheneiche</h1><img src="card.jpg" alt="Zwei Tage vor der Doppelschlacht · Hoheneiche – Michaelskirche, Foto © Michael Jahn"><p>In Hoheneiche beginnt die Geschichte des 14. Oktober schon am 12. Oktober.</p><p>Auf der Heerstraße durch Hoheneiche zogen französische Truppen in Richtung des späteren Schlachtfelds von Jena und Auerstedt.</p><p>Die Michaelskirche markiert einen Ort am Weg der Truppen. Von hier aus lässt sich der zeitliche Abstand zwischen dem Durchmarsch und den Kämpfen bei Jena ablesen.</p><a href="https://de.wikipedia.org/wiki/Hoheneiche_(Saalfeld)">Wikipedia · Hoheneiche (Saalfeld)</a></main>
-<script>location.replace("/?spuren&geschichte=32")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=32",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

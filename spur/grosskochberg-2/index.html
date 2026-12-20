@@ -20,4 +20,12 @@
 <meta name="description" content="Wer auf Schloss Kochberg zu Gast war, konnte Eindrücke in Briefen festhalten. Goethe hinterließ auch Bilder.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=1">Thüringer Dorfkirchen · Spurensuche →</a><h1>Goethe kam mit dem Zeichenstift · Großkochberg</h1><img src="card.jpg" alt="Goethe kam mit dem Zeichenstift · Großkochberg – St. Michael, Foto © Michael Jahn"><p>Wer auf Schloss Kochberg zu Gast war, konnte Eindrücke in Briefen festhalten. Goethe hinterließ auch Bilder.</p><p>Goethe kam immer wieder auf Schloss Kochberg. Von seinen Besuchen sind auch Zeichnungen des Schlosses überliefert.</p><p>Den Weg zum Schloss weist schon die Lage von St. Michael. Die Kirche steht nahe der alten Wasserburg, die zum Wasserschloss umgebaut wurde.</p><a href="https://de.wikipedia.org/wiki/Schloss_Kochberg">Wikipedia · Schloss Kochberg</a></main>
-<script>location.replace("/?spuren&geschichte=1")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=1",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Was wurde in Lichtenau aus einem gefällten Baum?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=192">Thüringer Dorfkirchen · Spurensuche →</a><h1>Drei Berufe aus einem Wald · Lichtenau</h1><img src="card.jpg" alt="Drei Berufe aus einem Wald · Lichtenau – Dorfkirche Lichtenau, Foto © Michael Jahn"><p>Was wurde in Lichtenau aus einem gefällten Baum?</p><p>In Lichtenau hatte ein sächsischer Forstmeister seinen Sitz. Zwischen dem 16. und 17. Jahrhundert prägte der Wald das Dorf. Die Stadt nennt unter den Berufen der Einwohner Scheitflößer, Köhler und Pechbrenner.</p><p>Die Berufsbezeichnungen verraten verschiedene Wege des Holzes. Es reiste auf dem Wasser, wurde zu Holzkohle oder lieferte Pech.</p><a href="https://www.neustadtanderorla.de/stadt/ortsteile/lichtenau/">Stadt Neustadt an der Orla</a></main>
-<script>location.replace("/?spuren&geschichte=192")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=192",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

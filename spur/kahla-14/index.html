@@ -20,4 +20,12 @@
 <meta name="description" content="Margarethe ist Namensgeberin der Kirche und Schutzheilige der Stadt. In der Reformationszeit gerieten die Bilder der Heiligen in Gefahr.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=13">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wann verschwanden die Bilder? · Kahla</h1><img src="card.jpg" alt="Wann verschwanden die Bilder? · Kahla – Stadtkirche St. Margarethen, Foto © Michael Jahn"><p>Margarethe ist Namensgeberin der Kirche und Schutzheilige der Stadt. In der Reformationszeit gerieten die Bilder der Heiligen in Gefahr.</p><p>Die Stadtchronik datiert den Bildersturm in der Margarethenkirche auf 1523. Erst für die beiden folgenden Jahre verzeichnet sie Predigten Martin Luthers in Kahla.</p><p>Die Reihenfolge zählt. Wer beides auf dasselbe Jahr datiert, könnte meinen, Luther habe hier vor dem Bildersturm gepredigt.</p><a href="https://de.wikipedia.org/wiki/St._Margarethen_(Kahla)">Wikipedia · St. Margarethen (Kahla)</a></main>
-<script>location.replace("/?spuren&geschichte=13")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=13",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

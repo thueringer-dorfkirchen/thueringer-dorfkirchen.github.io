@@ -20,4 +20,12 @@
 <meta name="description" content="Der erste Anhaltspunkt wartet rechts vor dem Triumphbogen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=179">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Altar in Einzelteilen · Volkmannsdorf</h1><img src="card.jpg" alt="Ein Altar in Einzelteilen · Volkmannsdorf – Dorfkirche Volkmannsdorf, Foto © Michael Jahn"><p>Der erste Anhaltspunkt wartet rechts vor dem Triumphbogen.</p><p>Die Teile eines spätgotischen Schnitzaltars sind heute über die Kirche verteilt. Das Hauptstück steht rechts vor dem Triumphbogen. Maria mit dem Kind ist dort von vier Heiligen umgeben.</p><p>Von der Gruppe um Maria aus beginnt die Suche nach den übrigen Teilen. Welche Figuren könnten einmal neben ihr gestanden haben?</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Volkmannsdorf">Wikipedia · Dorfkirche Volkmannsdorf</a></main>
-<script>location.replace("/?spuren&geschichte=179")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=179",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

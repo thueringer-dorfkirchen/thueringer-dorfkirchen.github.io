@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Altdörnfeld die Orgel sucht, sollte zuerst zum Altar schauen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=222">Thüringer Dorfkirchen · Spurensuche →</a><h1>Altar, Kanzel und darüber die Musik · Altdörnfeld</h1><img src="card.jpg" alt="Altar, Kanzel und darüber die Musik · Altdörnfeld – Dorfkirche Altdörnfeld, Foto © Michael Jahn"><p>Wer in Altdörnfeld die Orgel sucht, sollte zuerst zum Altar schauen.</p><p>Hinter dem niedrigen Kanzelaltar hängt die Orgel. So liegen der Platz für das Abendmahl, der Ort der Predigt und die Pfeifen des Instruments dicht übereinander.</p><p>Die Gemeinde datiert die Orgel auf die Zeit um 1735. Damit wäre sie sogar älter als der auf 1746 datierte Barockbau.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/weimar-apolda/blankenhain-i/blankenhain/dorfkirche-altdoernfeld/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=222")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=222",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

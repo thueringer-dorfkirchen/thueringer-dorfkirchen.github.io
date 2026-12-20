@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Hochdorf nach den Anfängen der Thüringer Bienenkunde sucht, kommt am Pfarrhaus vorbei.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=91">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Bienenprofessor aus dem Pfarrhaus · Hochdorf</h1><img src="card.jpg" alt="Der Bienenprofessor aus dem Pfarrhaus · Hochdorf – St. Udalricus (Hochdorf), Foto © Michael Jahn"><p>Wer in Hochdorf nach den Anfängen der Thüringer Bienenkunde sucht, kommt am Pfarrhaus vorbei.</p><p>Im Pfarrhaus kam 1867 August Ludwig zur Welt. Der spätere Bienenkundler wurde als Thüringer Bienenprofessor bekannt.</p><p>1916 gründete Ludwig an der Universität Jena einen Lehrbienenstand. An seinem 80. Geburtstag verlieh ihm die Universität 1947 die Ehrenprofessur.</p><a href="https://de.wikipedia.org/wiki/St._Udalricus_(Hochdorf)">Wikipedia · St. Udalricus (Hochdorf)</a></main>
-<script>location.replace("/?spuren&geschichte=91")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=91",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

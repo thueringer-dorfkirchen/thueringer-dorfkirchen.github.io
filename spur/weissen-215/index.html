@@ -20,4 +20,12 @@
 <meta name="description" content="Als der Blitz in den Turm von Weißen einschlug, trafen herabfallende Steine auch das Kirchenschiff.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=214">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Blitz und 32 Jahre bis zur Weihe · Weißen</h1><img src="card.jpg" alt="Ein Blitz und 32 Jahre bis zur Weihe · Weißen – Dorfkirche Weißen, Foto © Michael Jahn"><p>Als der Blitz in den Turm von Weißen einschlug, trafen herabfallende Steine auch das Kirchenschiff.</p><p>Nach dem 6. April 1972 reichte es zunächst für eine notdürftige Reparatur. Die Kirche blieb über Jahre baufällig. Nach der Wende setzten sich Pfarrer Johannes Dieter und freiwillige Helfer gegen den Abriss ein.</p><p>1993 begannen die großen Bauarbeiten. Erst kamen die Dächer über Schiff und Apsis, 1998 die Haube auf dem Turm. Am 18. September 2004 feierte Weißen die Wiedereinweihung.</p><a href="https://de.wikipedia.org/wiki/Dorfkirche_Wei%C3%9Fen">Wikipedia · Dorfkirche Weißen</a></main>
-<script>location.replace("/?spuren&geschichte=214")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=214",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

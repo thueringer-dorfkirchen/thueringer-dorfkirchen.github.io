@@ -20,4 +20,12 @@
 <meta name="description" content="Wohin führt der Buchstabe am Wegesrand von Hochdorf?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=107">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein weißes G zwischen den Feldern · Hochdorf</h1><img src="card.jpg" alt="Ein weißes G zwischen den Feldern · Hochdorf – St. Udalricus (Hochdorf), Foto © Michael Jahn"><p>Wohin führt der Buchstabe am Wegesrand von Hochdorf?</p><p>Wer dem weißen G folgt, erreicht Hochdorf auf Feldwegen. Der rund 29 Kilometer lange Weg verbindet Weimar mit Schloss Kochberg, wo Goethe Charlotte von Stein besuchte.</p><p>Die Markierung erzählt von einem Besuchsweg. Wer ihr weiter bis zum Schloss folgt, erreicht das Ziel von Goethes Reisen zu Charlotte.</p><a href="https://de.wikipedia.org/wiki/Goethewanderweg_Weimar%E2%80%93Gro%C3%9Fkochberg">Wikipedia · Goethewanderweg Weimar–Großkochberg</a></main>
-<script>location.replace("/?spuren&geschichte=107")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=107",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

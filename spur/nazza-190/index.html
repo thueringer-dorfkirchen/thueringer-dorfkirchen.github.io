@@ -20,4 +20,12 @@
 <meta name="description" content="In der alten Schule von Nazza liest man heute auch auf Stoff.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=189">Thüringer Dorfkirchen · Spurensuche →</a><h1>Was die Deckchen erzählen · Nazza</h1><img src="card.jpg" alt="Was die Deckchen erzählen · Nazza – Christuskirche, Foto © Michael Jahn"><p>In der alten Schule von Nazza liest man heute auch auf Stoff.</p><p>Seit dem 11. Juli 1999 beherbergt die alte Schule die Heimatstube. Die Gemeinde beschreibt Sprüche, die auf Deckchen, Zierbändern und Wandbehängen eingestickt sind.</p><p>Zum zwanzigjährigen Bestehen erinnerte die Heimatstube an ihre Anfänge in zwei Räumen. Aus Mihla kam zum Jubiläum eine Puppe, für die Frau Engel eigens eine Tracht genäht hatte.</p><a href="https://www.nazza.de/verzeichnis/objekt.php?mandat=35363">Gemeinde Nazza</a></main>
-<script>location.replace("/?spuren&geschichte=189")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=189",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

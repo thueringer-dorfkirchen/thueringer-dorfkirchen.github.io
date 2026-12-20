@@ -20,4 +20,12 @@
 <meta name="description" content="Ein Teil der alten Außenansicht von Frießnitz ist heute im Inneren verborgen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=237">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Außengiebel im Turm · Frießnitz</h1><img src="card.jpg" alt="Ein Außengiebel im Turm · Frießnitz – Dorfkirche Frießnitz, Foto © Michael Jahn"><p>Ein Teil der alten Außenansicht von Frießnitz ist heute im Inneren verborgen.</p><p>Der Chor der romanischen Kirche wurde um die Mitte des 13. Jahrhunderts aufgestockt. Über ihm entstand der Turm. Damit verschwand der alte Ostgiebel des Kirchenschiffs aus dem freien Blick.</p><p>Wie das Dehio-Handbuch festhält, ist der Giebel im Turm noch sichtbar. Er zeichnet nach, wo das Kirchenschiff einst endete.</p><a href="https://de.dehio.org/bauwerk/friessnitz-ev-pfarrkirche">Dehio-Handbuch · Thüringen</a></main>
-<script>location.replace("/?spuren&geschichte=237")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=237",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

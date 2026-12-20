@@ -20,4 +20,12 @@
 <meta name="description" content="Ein Blick in die ältere Beschreibung des Kanzelaltars zeigt, wie viel in dieser Kirche einmal zu sehen war.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=284">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die fehlenden Figuren von Schönborn · Schönborn</h1><img src="card.jpg" alt="Die fehlenden Figuren von Schönborn · Schönborn – Dorfkirche Schönborn (Triptis), Foto © Michael Jahn"><p>Ein Blick in die ältere Beschreibung des Kanzelaltars zeigt, wie viel in dieser Kirche einmal zu sehen war.</p><p>Die Gemeinde verzeichnet für 1990 und 1991 den Diebstahl mehrerer gotischer Schnitzfiguren, zweier Engel und zweier Altarleuchter aus Zinn. Für die Leuchter ist sogar das Jahr 1898 überliefert.</p><p>Eine weitere Spur führt nach Eisenach. Dort beschreibt die Gemeinde einen erhaltenen gotischen Altarschrein mit der Anbetung der Könige. Er gehört nicht zur Liste der gestohlenen Stücke.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/ottendorf/schoenborn/kirche-schoenborn/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=284")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=284",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

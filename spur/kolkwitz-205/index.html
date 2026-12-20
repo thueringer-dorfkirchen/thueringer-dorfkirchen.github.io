@@ -20,4 +20,12 @@
 <meta name="description" content="Ein Quadrat und ein halber Kreis helfen, sich die alte Kirche von Kolkwitz vorzustellen.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=204">Thüringer Dorfkirchen · Spurensuche →</a><h1>Als das Kirchenschiff zu klein wurde · Kolkwitz</h1><img src="card.jpg" alt="Als das Kirchenschiff zu klein wurde · Kolkwitz – Dorfkirche Kolkwitz, Foto © Michael Jahn"><p>Ein Quadrat und ein halber Kreis helfen, sich die alte Kirche von Kolkwitz vorzustellen.</p><p>Die romanische Kirche hatte einen quadratischen Chor mit Tonnengewölbe. 1816 riss man das Kirchenschiff ab, um Platz für einen deutlich größeren Neubau zu schaffen.</p><p>Das Quadrat beschreibt den Grundriss des Chors, der Bogen den Querschnitt des Gewölbes. Der Wunsch nach mehr Platz veränderte 1816 den Raum davor.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/kirchhasel/kolkwitz/ev-dorfkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=204")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=204",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

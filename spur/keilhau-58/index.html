@@ -20,4 +20,12 @@
 <meta name="description" content="Das Altarbild von Keilhau ist zugleich ein Gruppenporträt aus der Geschichte der benachbarten Schule.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=57">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Schüler malt seine Lehrer · Keilhau</h1><img src="card.jpg" alt="Ein Schüler malt seine Lehrer · Keilhau – Kirche Keilhau, Foto © Michael Jahn"><p>Das Altarbild von Keilhau ist zugleich ein Gruppenporträt aus der Geschichte der benachbarten Schule.</p><p>Auf Friedrich Ungers Altarbild segnet Jesus die Kinder. Drei Jünger tragen die Gesichtszüge von Middendorf, Langethal und Barop, die mit Friedrich Fröbel in Keilhau arbeiteten. Unger war selbst Schüler der Anstalt.</p><p>Für die Menschen aus der Schule dürfte der Anblick besonders gewesen sein. Sie konnten mitten in einer biblischen Szene vertraute Gesichter wiederfinden.</p><a href="https://www.kirchenkreis-rudolstadt-saalfeld.de/kontakt/einrichtungen-gemeinden/rudolstadt-volkstedt/eichfeld/keilhau/ev-wehrkirche-keilhau/">Kirchenkreis Rudolstadt-Saalfeld</a></main>
-<script>location.replace("/?spuren&geschichte=57")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=57",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

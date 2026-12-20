@@ -20,4 +20,12 @@
 <meta name="description" content="In Berichten über den 14. Oktober erscheint Closewitz als militärisches Ziel. Auf der Karte ist es ein Dorf mit einer Kirche in seiner Mitte.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=28">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der Morgen unter Beschuss · Closewitz</h1><img src="card.jpg" alt="Der Morgen unter Beschuss · Closewitz – Kirche Closewitz, Foto © Michael Jahn"><p>In Berichten über den 14. Oktober erscheint Closewitz als militärisches Ziel. Auf der Karte ist es ein Dorf mit einer Kirche in seiner Mitte.</p><p>Napoleon ließ das Feuer auf Closewitz eröffnen. Der Beschuss sollte den anschließenden Angriff auf das Dorf vorbereiten.</p><p>Die benachbarten Orte Cospeda und Lützeroda helfen, die Richtung des Vorstoßes nachzuvollziehen. Die drei Ortsnamen tauchen im selben Angriffsbefehl auf.</p><a href="https://de.wikipedia.org/wiki/Schlacht_bei_Jena_und_Auerstedt">Wikipedia · Schlacht bei Jena und Auerstedt</a></main>
-<script>location.replace("/?spuren&geschichte=28")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=28",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

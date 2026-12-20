@@ -20,4 +20,12 @@
 <meta name="description" content="Zwischen Dachschindeln und Zeitmessung liegen in Zimmritz zwölf Jahre.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=135">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wozu brauchte die Kirche eine Sanduhr? · Zimmritz</h1><img src="card.jpg" alt="Wozu brauchte die Kirche eine Sanduhr? · Zimmritz – Christi Himmelfahrt, Foto © Michael Jahn"><p>Zwischen Dachschindeln und Zeitmessung liegen in Zimmritz zwölf Jahre.</p><p>Im Jahr 1700 schaffte die Gemeinde eine Sanduhr für ihre Kirche an. Zwölf Jahre zuvor hatte man noch das Dach des Beinhauses mit neuen Schindeln gedeckt.</p><p>Solche kleinen Anschaffungen verraten, was die Gemeinde damals beschäftigte. Wie lange der Sand bei jedem Umdrehen rieselte, bleibt offen.</p><a href="https://www.kirchenkreis-jena.de/kirchenkreis/gemeinden-und-kirchen/magdala/milda/zimmritz/christi-himmelfahrt/">Kirchenkreis Jena</a></main>
-<script>location.replace("/?spuren&geschichte=135")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=135",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

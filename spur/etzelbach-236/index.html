@@ -20,4 +20,12 @@
 <meta name="description" content="1867 stand die alte Etzelbacher Kirche noch dort, wo heute der Friedhof liegt. Für die Gemeinde war sie zu klein geworden.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=235">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Neubau mit eigener Stimme · Etzelbach</h1><img src="card.jpg" alt="Ein Neubau mit eigener Stimme · Etzelbach – Dorfkirche Etzelbach, Foto © Michael Jahn"><p>1867 stand die alte Etzelbacher Kirche noch dort, wo heute der Friedhof liegt. Für die Gemeinde war sie zu klein geworden.</p><p>Nach dem Abriss dauerte es zwei Jahre bis zur Einweihung des neugotischen Neubaus. Auch der Klang des neuen Raums beschäftigte die Gemeinde schon während dieser Zeit.</p><p>Die Orgel wurde eigens für die neue Kirche entworfen. Noch im Jahr der Weihe 1869 war das Instrument mit seinen 13 Registern fertig.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/kirchhasel/etzelbach/ev-dorfkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=235")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=235",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

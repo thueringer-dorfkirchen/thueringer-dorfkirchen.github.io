@@ -20,4 +20,12 @@
 <meta name="description" content="Eine Reise von Australien nach Thüringen führte eine Familie zwei Jahrhunderte zurück.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=59">Thüringer Dorfkirchen · Spurensuche →</a><h1>16.000 Kilometer auf der Spur einer Taufe · Königsee</h1><img src="card.jpg" alt="16.000 Kilometer auf der Spur einer Taufe · Königsee – Stadtkirche „Zum Lobe Gottes“, Foto © Michael Jahn"><p>Eine Reise von Australien nach Thüringen führte eine Familie zwei Jahrhunderte zurück.</p><p>2024 kam eine Besucherin aus Dubbo auf den Spuren ihrer Familie nach Königsee. In der Stadtkirche ging sie einer Taufe aus dem Jahr 1824 nach. Damals stand hier noch die Vorgängerkirche.</p><p>Der Heimatverein nennt den Familiennamen Wohlfarth. Für die Besucherin zählte der Ort, an dem ihr Vorfahr getauft worden war, selbst wenn die damaligen Mauern längst verschwunden waren.</p><a href="https://www.koenigsee.de/artikel/heimatverein-koenigsee-australischer-gast-auf-den-spuren-seiner-vorfahren-in-koenigsee/">Heimatverein Königsee · Stadt Königsee</a></main>
-<script>location.replace("/?spuren&geschichte=59")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=59",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

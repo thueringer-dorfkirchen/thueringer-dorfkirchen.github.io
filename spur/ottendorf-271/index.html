@@ -20,4 +20,12 @@
 <meta name="description" content="Warum hat Ottendorf zwei Friedhöfe? Die Antwort liegt im Oberdorf, an einem Ort, an dem heute eine Kirche fehlt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=270">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei Friedhöfe für eine Kirche · Ottendorf</h1><img src="card.jpg" alt="Zwei Friedhöfe für eine Kirche · Ottendorf – St. Trinitatis, Foto © Michael Jahn"><p>Warum hat Ottendorf zwei Friedhöfe? Die Antwort liegt im Oberdorf, an einem Ort, an dem heute eine Kirche fehlt.</p><p>Früher hatte Ottendorf zwei Gotteshäuser. Die Kirche im Oberdorf verlor an Bedeutung und wurde 1756 abgetragen, weil sie baufällig war.</p><p>Auch die verbliebene Trinitatiskirche hatte eine Vorgängerin. Auf ihrem Platz stand einst eine hölzerne Kapelle, die dem heiligen Andreas geweiht war.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/ottendorf/ottendorf/st-trinitatis-ottendorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=270")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=270",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

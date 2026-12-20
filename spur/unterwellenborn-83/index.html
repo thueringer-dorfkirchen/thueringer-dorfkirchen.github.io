@@ -20,4 +20,12 @@
 <meta name="description" content="Wer Unterwellenborn vom Wasser aus erkundet, findet die Spur zur ältesten Dorfanlage.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=82">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Quelle im Ortsnamen · Unterwellenborn</h1><img src="card.jpg" alt="Die Quelle im Ortsnamen · Unterwellenborn – St. Nikolai, Foto © Michael Jahn"><p>Wer Unterwellenborn vom Wasser aus erkundet, findet die Spur zur ältesten Dorfanlage.</p><p>Das „born“ im Ortsnamen verweist auf eine Trinkwasserquelle. Die Gemeinde verortet den alten Brunnen an der Stelle des großen Teichs. Das Angerdorf lag westlich der Nikolaikirche.</p><p>Auf einem Rundgang lassen sich die beiden Orientierungspunkte noch verwenden. Vom Teich geht es zum Anger und von dort zur Kirche.</p><a href="https://unterwellenborn.de/gemeinde/unterwellenborn.html">Gemeinde Unterwellenborn</a></main>
-<script>location.replace("/?spuren&geschichte=82")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=82",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

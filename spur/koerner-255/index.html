@@ -20,4 +20,12 @@
 <meta name="description" content="In der Oberkirche von Körner reicht die Geschichte der Glocken weiter zurück als die der spätgotischen Maßwerkfenster.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=254">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Geläut aus der Zeit vor den Fenstern · Körner</h1><img src="card.jpg" alt="Ein Geläut aus der Zeit vor den Fenstern · Körner – St. Wiperti, Foto © Michael Jahn"><p>In der Oberkirche von Körner reicht die Geschichte der Glocken weiter zurück als die der spätgotischen Maßwerkfenster.</p><p>Der Kirchenkreis nennt für das Geläut das Jahr 1380 als frühestes Datum. Die Fenster führen in die Spätgotik, die gewölbte Holzdecke ins 17. Jahrhundert.</p><p>Auch die Musik im Inneren hat ihr eigenes Datum. Robert Knauf und Sohn bauten die Orgel von St. Wiperti im Jahr 1875.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/nordthueringen/helbe-notter/koerner-menteroda/koerner/oberkirche-st-wiperti/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=254")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=254",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

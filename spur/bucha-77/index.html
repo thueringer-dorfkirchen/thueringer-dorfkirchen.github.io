@@ -20,4 +20,12 @@
 <meta name="description" content="Wer den alten Ortsnamen laut ausspricht, hört am Ende eine Silbe, die heute fast verschwunden ist.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=76">Thüringer Dorfkirchen · Spurensuche →</a><h1>Das Wasser in Bucha · Bucha</h1><img src="card.jpg" alt="Das Wasser in Bucha · Bucha – St. Michael, Foto © Michael Jahn"><p>Wer den alten Ortsnamen laut ausspricht, hört am Ende eine Silbe, die heute fast verschwunden ist.</p><p>Der Kirchenkreis deutet den alten Namen Buchaha als Hinweis auf einen von Wasser durchflossenen Buchenwald. Im zweiten Teil des Namens steckt demnach ein altes Wort für Wasserlauf.</p><p>Das ist eine sprachliche Deutung. Sie gibt eine Vorstellung davon, wie Menschen die Landschaft beschrieben haben könnten, bevor der Name seine heutige Form bekam.</p><a href="https://www.kirchenkreis-jena.de/kirchenkreis/gemeinden-und-kirchen/magdala/bucha/st-michael/">Kirchenkreis Jena</a></main>
-<script>location.replace("/?spuren&geschichte=76")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=76",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

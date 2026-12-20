@@ -20,4 +20,12 @@
 <meta name="description" content="In Kammerforst kann man diese Frage für ein ganzes Dorf stellen. Die Antwort reicht bis in den Dreißigjährigen Krieg zurück.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=246">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wer wohnte vor uns in diesem Haus? · Kammerforst</h1><img src="card.jpg" alt="Wer wohnte vor uns in diesem Haus? · Kammerforst – St. Andreas, Foto © Michael Jahn"><p>In Kammerforst kann man diese Frage für ein ganzes Dorf stellen. Die Antwort reicht bis in den Dreißigjährigen Krieg zurück.</p><p>Die Sparte Heimatgeschichte des Heimatvereins wertet Kirchenbücher, Chroniken und Archivakten aus. Für die Ortschronik haben die Mitglieder nach eigener Auskunft die Bewohner aller Wohnhäuser seit 1641 lückenlos zusammengestellt.</p><p>Die Liste ist beim Ortschronisten Gerald Gräbedünkel einsehbar. Wer einen Familiennamen in einem Kirchenbuch entdeckt, kann hier nach dem Haus suchen, zu dem er gehörte.</p><a href="https://heimatverein-kammerforst.de/heimatgeschichte/">Heimatverein Kammerforst · Heimatgeschichte</a></main>
-<script>location.replace("/?spuren&geschichte=246")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=246",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

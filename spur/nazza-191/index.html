@@ -20,4 +20,12 @@
 <meta name="description" content="Was lässt sich mit einer Burg anfangen, der das Dach fehlt?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=190">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wenn die Ruine zur Bühne wird · Nazza</h1><img src="card.jpg" alt="Wenn die Ruine zur Bühne wird · Nazza – Christuskirche, Foto © Michael Jahn"><p>Was lässt sich mit einer Burg anfangen, der das Dach fehlt?</p><p>Der Burg- und Heimatverein Nazza berichtet von einem ungewöhnlichen Konzertort. Beim Haineck Open Air wird die Burgruine zur Kulisse für Livemusik.</p><p>Für das Konzert bleibt der Blick in den Himmel frei. Wer vom Dorf zur Ruine hinaufgeht, wechselt von der Ortsgeschichte mitten ins heutige Vereinsleben.</p><a href="https://www.nazza.de/verzeichnis/visitenkarte/111099/burg-und-heimatverein-nazza">Burg- und Heimatverein Nazza</a></main>
-<script>location.replace("/?spuren&geschichte=190")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=190",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

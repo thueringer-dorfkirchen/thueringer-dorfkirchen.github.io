@@ -20,4 +20,12 @@
 <meta name="description" content="Wo fängt die Geschichte an der Empore an?">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=140">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Bilderbuch über den Köpfen · Moxa</h1><img src="card.jpg" alt="Ein Bilderbuch über den Köpfen · Moxa – St. Martin, Foto © Michael Jahn"><p>Wo fängt die Geschichte an der Empore an?</p><p>Die Bilder an der Empore erzählen Stationen aus dem Leben Jesu. Wer am Kanzelaltar beginnt und im Uhrzeigersinn schaut, sieht zunächst die Weisen bei Herodes und dann die Anbetung des Kindes.</p><p>Zwischen den ersten beiden Bildern wechseln die Weisen den Schauplatz. Eben standen sie noch vor einem König, jetzt knien sie vor einem Kind.</p><a href="https://www.kirchenkreis-schleiz.de/kirchenkreis/gemeinden-und-kirchen/possneck/krolpa-opitz/moxa/st-martin/">Kirchenkreis Schleiz</a></main>
-<script>location.replace("/?spuren&geschichte=140")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=140",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

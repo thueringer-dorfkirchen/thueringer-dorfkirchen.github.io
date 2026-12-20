@@ -20,4 +20,12 @@
 <meta name="description" content="Zum Lesen dieser Bibel muss man den Kopf in den Nacken legen. In Lippersdorf beginnt die Geschichte über den Kirchenbänken.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=259">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Bilderbibel in 55 Feldern · Lippersdorf</h1><img src="card.jpg" alt="Eine Bilderbibel in 55 Feldern · Lippersdorf – St. Nikolaus, Foto © Michael Jahn"><p>Zum Lesen dieser Bibel muss man den Kopf in den Nacken legen. In Lippersdorf beginnt die Geschichte über den Kirchenbänken.</p><p>1718 bemalte der Ronneburger Johann Conrad Schöning 55 Deckenfelder mit biblischen Szenen und Personen. Als Vorlagen dienten ihm Kupferstiche aus einer Bibel.</p><p>Wer den Blick vom Schiff in den Chor wandern lässt, bemerkt einen Wechsel. Im Schiff überwiegen Geschichten aus dem Alten Testament. Die Gemeinde liest die Bilder im Chor als gemaltes Glaubensbekenntnis.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/eisenberg/ottendorf/lippersdorf-erdmannsdorf/st-nicolai-lippersdorf/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=259")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=259",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

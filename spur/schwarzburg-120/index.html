@@ -20,4 +20,12 @@
 <meta name="description" content="Der Ort der Unterschrift steht fest. Mit der Suche nach dem richtigen Zimmer wird es schwieriger.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=119">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wo saß Ebert an jenem Augusttag? · Schwarzburg</h1><img src="card.jpg" alt="Wo saß Ebert an jenem Augusttag? · Schwarzburg – Talkirche, Foto © Michael Jahn"><p>Der Ort der Unterschrift steht fest. Mit der Suche nach dem richtigen Zimmer wird es schwieriger.</p><p>Am 11. August 1919 unterzeichnete Friedrich Ebert in Schwarzburg die Weimarer Verfassung. An welcher Stelle im Ort das geschah, ist bis heute ungeklärt.</p><p>Der Kartenpunkt führt zur Kirche in Schwarzburg. Wer dort nach dem Schreibtisch des Reichspräsidenten sucht, müsste zunächst das Rätsel um den Schauplatz lösen.</p><a href="https://de.wikipedia.org/wiki/Schloss_Schwarzburg">Wikipedia · Schloss Schwarzburg</a></main>
-<script>location.replace("/?spuren&geschichte=119")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=119",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

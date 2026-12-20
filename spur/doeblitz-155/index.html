@@ -20,4 +20,12 @@
 <meta name="description" content="Als die Gemeinde wieder einzog, tauchten an den Wänden Bilder auf.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=154">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwei Rückkehrer im selben Jahr · Döblitz</h1><img src="card.jpg" alt="Zwei Rückkehrer im selben Jahr · Döblitz – Wehrkirche, Foto © Michael Jahn"><p>Als die Gemeinde wieder einzog, tauchten an den Wänden Bilder auf.</p><p>1965 wurde die Kirche wieder für Gottesdienste genutzt. Bei der Restaurierung im selben Jahr kamen Reste von Wandmalereien aus dem 14. oder 15. Jahrhundert zum Vorschein.</p><p>Die ersten Besucher nach der Restaurierung konnten damit Spuren einer Ausmalung sehen, die bereits rund ein halbes Jahrtausend alt war.</p><a href="https://de.wikipedia.org/wiki/Wehrkirche_D%C3%B6blitz">Wikipedia · Wehrkirche Döblitz</a></main>
-<script>location.replace("/?spuren&geschichte=154")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=154",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

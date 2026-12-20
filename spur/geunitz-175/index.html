@@ -20,4 +20,12 @@
 <meta name="description" content="Wie Menschen aus Geunitz und Alfdorf mitten im Kalten Krieg gemeinsam St. Elisabeth sanierten.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=174">Thüringer Dorfkirchen · Spurensuche →</a><h1>Eine Kirche, zwei deutsche Staaten · Geunitz</h1><img src="card.jpg" alt="Eine Kirche, zwei deutsche Staaten · Geunitz – St. Elisabeth, Foto © Michael Jahn"><p>Wie Menschen aus Geunitz und Alfdorf mitten im Kalten Krieg gemeinsam St. Elisabeth sanierten.</p><p>An der Süd- und Ostseite von St. Elisabeth lassen sich noch Reste gotischer Spitzbogenfenster erkennen. Die großen Fenster und die Emporen kamen in der Barockzeit hinzu. Eine weitere wichtige Etappe der Baugeschichte ist am Mauerwerk schwerer abzulesen.</p><p>Die DDR-Behörden genehmigten eine Partnerschaft mit Alfdorf in Baden-Württemberg. Von 1981 bis 1985 arbeiteten Menschen aus beiden deutschen Staaten an der Sanierung der Kirche. Vier Jahre nach Abschluss der Arbeiten fiel die Berliner Mauer.</p><a href="https://de.wikipedia.org/wiki/St._Elisabeth_(Geunitz)">Wikipedia · St. Elisabeth (Geunitz)</a></main>
-<script>location.replace("/?spuren&geschichte=174")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=174",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

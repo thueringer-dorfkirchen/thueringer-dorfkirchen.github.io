@@ -20,4 +20,12 @@
 <meta name="description" content="In Vierzehnheiligen lohnt sich der Blick über den Altar. Die Geschichte des farbigen Fensters beginnt mit einem fehlenden Chor.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=31">Thüringer Dorfkirchen · Spurensuche →</a><h1>Das Fenster nach der Schlacht · Vierzehnheiligen</h1><img src="card.jpg" alt="Das Fenster nach der Schlacht · Vierzehnheiligen – Kirche zu den vierzehn Nothelfern, Foto © Michael Jahn"><p>In Vierzehnheiligen lohnt sich der Blick über den Altar. Die Geschichte des farbigen Fensters beginnt mit einem fehlenden Chor.</p><p>Schon 1801 war der Chor der Kirche abgerissen worden. Erst fünf Jahre später kam es zur Schlacht bei Jena und Auerstedt.</p><p>Als die Gemeinde den Chor nach der Schlacht erneuerte, erhielt die Kirche das farbige Fenster über dem Altar. Die Reihenfolge ist wichtig. Der Abriss lag Jahre vor den Kämpfen.</p><a href="https://de.wikipedia.org/wiki/Kirche_Vierzehnheiligen_(Jena)">Wikipedia · Kirche Vierzehnheiligen (Jena)</a></main>
-<script>location.replace("/?spuren&geschichte=31")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=31",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

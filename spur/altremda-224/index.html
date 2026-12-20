@@ -20,4 +20,12 @@
 <meta name="description" content="Am 31. Juli 1892 brannte die Altremdaer Kirche bis auf die Grundmauern nieder. Ein Jahr später hatte das Dorf seine Kirche wieder.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=223">Thüringer Dorfkirchen · Spurensuche →</a><h1>Was nach dem Julibrand blieb · Altremda</h1><img src="card.jpg" alt="Was nach dem Julibrand blieb · Altremda – Dorfkirche Altremda, Foto © Michael Jahn"><p>Am 31. Juli 1892 brannte die Altremdaer Kirche bis auf die Grundmauern nieder. Ein Jahr später hatte das Dorf seine Kirche wieder.</p><p>Vor dem Brand waren zwei Bauzeiten unterscheidbar. Das Langhaus stammte von 1778, der Turm im Osten war älter.</p><p>Die Stiftung KiBa nennt drei Arbeiten von 1893, die man beim Besuch nacheinander sehen kann. Draußen sind es die Turmhaube und das Satteldach, drinnen die neue Ausmalung.</p><a href="https://www.stiftung-kiba.de/gefoerderte_kirchen.php?id=4">Stiftung KiBa</a></main>
-<script>location.replace("/?spuren&geschichte=223")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=223",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

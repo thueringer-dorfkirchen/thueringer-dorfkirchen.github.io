@@ -20,4 +20,12 @@
 <meta name="description" content="Im Park von Niederroßla beginnt eine Geschichte, die sich nur zur Hälfte belegen lässt.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=109">Thüringer Dorfkirchen · Spurensuche →</a><h1>Hat Goethe die Kastanien gepflanzt? · Niederroßla</h1><img src="card.jpg" alt="Hat Goethe die Kastanien gepflanzt? · Niederroßla – Dorfkirche Niederroßla, Foto © Michael Jahn"><p>Im Park von Niederroßla beginnt eine Geschichte, die sich nur zur Hälfte belegen lässt.</p><p>Zwischen 1779 und 1789 hielt sich Goethe mehrfach im Schloss Niederroßla auf. Dass er selbst Kastanien im Park pflanzte, ist eine Überlieferung.</p><p>Für die Besuche gibt es Daten. Wer bei den Bäumen den Spaten in der Hand hielt, bleibt eine offene Frage.</p><a href="https://de.wikipedia.org/wiki/Schloss_Niederro%C3%9Fla">Wikipedia · Schloss Niederroßla</a></main>
-<script>location.replace("/?spuren&geschichte=109")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=109",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

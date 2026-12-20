@@ -20,4 +20,12 @@
 <meta name="description" content="Ein Blick von Cospeda zu den Nachbarorten macht den Angriffsplan vom Oktober 1806 lesbar.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=29">Thüringer Dorfkirchen · Spurensuche →</a><h1>Drei Dörfer in einem Befehl · Cospeda</h1><img src="card.jpg" alt="Drei Dörfer in einem Befehl · Cospeda – St. Ägidius, Foto © Michael Jahn"><p>Ein Blick von Cospeda zu den Nachbarorten macht den Angriffsplan vom Oktober 1806 lesbar.</p><p>Napoleon gab Marschall Lannes den Auftrag, die vorgeschobenen Stellungen bei Cospeda, Lützeroda und Closewitz anzugreifen.</p><p>Auf einer heutigen Karte lassen sich die drei Orte noch immer als Gruppe erkennen. In Closewitz führte der Angriff unmittelbar in den bebauten Ort.</p><a href="https://de.wikipedia.org/wiki/Schlacht_bei_Jena_und_Auerstedt">Wikipedia · Schlacht bei Jena und Auerstedt</a></main>
-<script>location.replace("/?spuren&geschichte=29")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=29",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Unter einem fremden Namen fand Friedrich Schiller in Bauerbach Zuflucht.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=9">Thüringer Dorfkirchen · Spurensuche →</a><h1>Wer war Dr. Ritter? · Bauerbach</h1><img src="card.jpg" alt="Wer war Dr. Ritter? · Bauerbach – Dorfkirche Bauerbach, Foto © Michael Jahn"><p>Unter einem fremden Namen fand Friedrich Schiller in Bauerbach Zuflucht.</p><p>Am 7. Dezember 1782 begann sein Aufenthalt im Gutshof der Familie von Wolzogen. Dort trat der Dichter unter dem Decknamen Dr. Ritter auf.</p><p>Bis zum 24. Juni 1783 blieb Schiller in Bauerbach. Vom Standort der Dorfkirche aus führt die Spur zum Gutshof, in dem er mehr als ein halbes Jahr verbrachte.</p><a href="https://de.wikipedia.org/wiki/Bauerbach_(Grabfeld)">Wikipedia · Bauerbach (Grabfeld)</a></main>
-<script>location.replace("/?spuren&geschichte=9")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=9",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Für einen Ausflug in die Sternkunde reicht in Pößneck ein Gang um St. Bartholomäus.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=47">Thüringer Dorfkirchen · Spurensuche →</a><h1>Zwölf Zeichen am Kirchturm · Pößneck</h1><img src="card.jpg" alt="Zwölf Zeichen am Kirchturm · Pößneck – Stadtkirche St. Mauritius, Foto © Michael Jahn"><p>Für einen Ausflug in die Sternkunde reicht in Pößneck ein Gang um St. Bartholomäus.</p><p>An der Nordwand des Turms lohnt sich ein Blick auf die Uhr. Auf ihr sind die Zeichen des Tierkreises zu entdecken.</p><p>Das Zifferblatt verbindet zwei Arten, Zeit zu gliedern. Die Stunde liest man am Zeiger ab, die zwölf Tierkreiszeichen gehören zum Lauf des Jahres.</p><a href="https://de.wikipedia.org/wiki/Stadtkirche_P%C3%B6%C3%9Fneck">Wikipedia · Stadtkirche Pößneck</a></main>
-<script>location.replace("/?spuren&geschichte=47")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=47",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Die Arbeiten an der Annenkirche begannen im letzten Jahr vor der deutschen Einheit und endeten im Jahr danach.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=248">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein neues Portal für die heilige Anna · Keßlar</h1><img src="card.jpg" alt="Ein neues Portal für die heilige Anna · Keßlar – Annenkirche, Foto © Michael Jahn"><p>Die Arbeiten an der Annenkirche begannen im letzten Jahr vor der deutschen Einheit und endeten im Jahr danach.</p><p>Zwischen 1989 und 1991 erhielt die Kirche ein neues Portal. Im Inneren wurde der Altarraum neu geordnet und die barocke Ausstattung farblich überarbeitet.</p><p>Das älteste datierte Stück auf der Liste der Restauratoren stammte von 1504. Es war der gotische Annenaltar, den die Kirchengemeinde dem Meckfelder Meister zuschreibt.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/weimar-apolda/blankenhain-ii/kesslar/annenkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=248")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=248",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

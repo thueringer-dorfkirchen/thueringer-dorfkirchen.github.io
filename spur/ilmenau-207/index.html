@@ -20,4 +20,12 @@
 <meta name="description" content="Im Herbst 1989 war St. Jakobus in Ilmenau ein Ausgangspunkt der friedlichen Revolution.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=206">Thüringer Dorfkirchen · Spurensuche →</a><h1>Vom Kirchplatz auf die Straße · Ilmenau</h1><img src="card.jpg" alt="Vom Kirchplatz auf die Straße · Ilmenau – St. Jakobus, Foto © Michael Jahn"><p>Im Herbst 1989 war St. Jakobus in Ilmenau ein Ausgangspunkt der friedlichen Revolution.</p><p>Von der Kirche zogen Menschen zu Demonstrationen durch die Stadt. Wer die Geschichte vor Ort sucht, findet die Spur schon draußen, ohne die Kirchentür zu öffnen.</p><p>Das Denkmal an St. Jakobus verbindet zwei Erinnerungen. Es ist den Opfern der Diktatur von 1945 bis 1989 gewidmet und erinnert an die Demonstrationen jenes Herbstes.</p><a href="https://de.wikipedia.org/wiki/St._Jakobus_(Ilmenau)">Wikipedia · St. Jakobus (Ilmenau)</a></main>
-<script>location.replace("/?spuren&geschichte=206")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=206",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="Über den Mauern von Golmsdorf liegt ein Stück Baugeschichte aus Holz.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=68">Thüringer Dorfkirchen · Spurensuche →</a><h1>Das Jahr in den Balken · Golmsdorf</h1><img src="card.jpg" alt="Das Jahr in den Balken · Golmsdorf – St. Barbara, Foto © Michael Jahn"><p>Über den Mauern von Golmsdorf liegt ein Stück Baugeschichte aus Holz.</p><p>Vom Vorgängerbau blieb der Chorturm stehen. Die Hölzer seines Fachwerkaufsatzes konnten auf das Jahr 1440 datiert werden.</p><p>Das Datum gehört zunächst zu den Balken. Wer aus ihm das Alter der ganzen Kirche ableiten wollte, würde die Baugeschichte des stehen gebliebenen Turms übersehen.</p><a href="https://www.kirchbauverein-jena.de/kirchen/kirche-st.-barbara-in-golmsdorf">Kirchbauverein Jena</a></main>
-<script>location.replace("/?spuren&geschichte=68")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=68",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

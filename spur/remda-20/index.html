@@ -20,4 +20,12 @@
 <meta name="description" content="Ein Liederdichter, ein Reformator und zwei Komponisten teilen sich in Remda eine Kirchenwand.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=19">Thüringer Dorfkirchen · Spurensuche →</a><h1>Ein Treffen, das es nie gab · Remda</h1><img src="card.jpg" alt="Ein Treffen, das es nie gab · Remda – St. Simon und Juda, Foto © Michael Jahn"><p>Ein Liederdichter, ein Reformator und zwei Komponisten teilen sich in Remda eine Kirchenwand.</p><p>Auf der Kirchenwand begegnen sich Menschen aus verschiedenen Jahrhunderten. Neben Händel und Paul Gerhardt finden sich auch Porträts von Bach und Luther.</p><p>Paul Gerhardt schrieb Liedtexte, Bach und Händel vertonten geistliche Musik. Die Malerei bringt zusammen, was im Gottesdienst bis heute gemeinsam erklingen kann.</p><a href="https://de.wikipedia.org/wiki/St._Simon_und_Juda_(Remda)">Wikipedia · St. Simon und Juda (Remda)</a></main>
-<script>location.replace("/?spuren&geschichte=19")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=19",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

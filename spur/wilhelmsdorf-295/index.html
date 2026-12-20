@@ -20,4 +20,12 @@
 <meta name="description" content="Wer in Wilhelmsdorf nur nach vorn zum Altar schaut, übersieht rechts unter der Empore ein Stück der älteren Kirche.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=294">Thüringer Dorfkirchen · Spurensuche →</a><h1>Die Mondsichel unter der Empore · Wilhelmsdorf</h1><img src="card.jpg" alt="Die Mondsichel unter der Empore · Wilhelmsdorf – Dorfkirche Wilhelmsdorf (Saale), Foto © Michael Jahn"><p>Wer in Wilhelmsdorf nur nach vorn zum Altar schaut, übersieht rechts unter der Empore ein Stück der älteren Kirche.</p><p>Ein spätgotischer Altarschrein zeigt Maria mit dem Kind auf einer Mondsichel. Neben ihr kämpft Georg mit dem Drachen. Auf der anderen Seite trägt eine Heilige Kelch und Brot.</p><p>Die Gemeinde vermutet in ihr Elisabeth von Thüringen. Der Schrein ist für sie zugleich ein Hinweis, dass es hier wohl schon vor 1500 eine Kirche gab.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/schleiz/possneck/krolpa-opitz/wilhelmsdorf/dorfkirche/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=294")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=294",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

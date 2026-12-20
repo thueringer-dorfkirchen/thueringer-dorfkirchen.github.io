@@ -20,4 +20,12 @@
 <meta name="description" content="Ein berühmter Name kann sich hartnäckig an einen Text heften. In Paulinzella hat das gleich zwei Dichter ins Spiel gebracht.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=8">Thüringer Dorfkirchen · Spurensuche →</a><h1>Der falsche Dichter von Paulinzella · Paulinzella</h1><img src="card.jpg" alt="Der falsche Dichter von Paulinzella · Paulinzella – Klosterruine Paulinzella, Foto © Michael Jahn"><p>Ein berühmter Name kann sich hartnäckig an einen Text heften. In Paulinzella hat das gleich zwei Dichter ins Spiel gebracht.</p><p>Lange schrieb man Schiller ein Gedicht über die Klosterruine zu. Verfasst hat es A. E. Hermann. Goethe wiederum widmete der Ruine eigene Prosa.</p><p>Wer die Texte zur Ruine nebeneinanderlegt, hat es also mit zwei verschiedenen Fragen zu tun. Wer schrieb die Verse, und wer beschrieb den Ort in Prosa?</p><a href="https://de.wikipedia.org/wiki/Klosterruine_Paulinzella">Wikipedia · Klosterruine Paulinzella</a></main>
-<script>location.replace("/?spuren&geschichte=8")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=8",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

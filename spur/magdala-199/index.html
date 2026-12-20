@@ -20,4 +20,12 @@
 <meta name="description" content="In Magdala traf der Krieg zuerst die Stadt und dann die Burg.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=198">Thüringer Dorfkirchen · Spurensuche →</a><h1>Was der Graben noch zeigt · Magdala</h1><img src="card.jpg" alt="Was der Graben noch zeigt · Magdala – St. Johannis, Foto © Michael Jahn"><p>In Magdala traf der Krieg zuerst die Stadt und dann die Burg.</p><p>Im Sächsischen Bruderkrieg wurde 1450 ein Teil der Stadt zerstört, zwei Jahre später auch die Burg. Von der Anlage zeugen noch Mauerreste und der umlaufende Graben.</p><p>Der Graben zeichnet den Umriss dort weiter, wo die Mauern fehlen. Wer ihm folgt, kann sich die Ausdehnung der Anlage vorstellen.</p><a href="https://de.wikipedia.org/wiki/Magdala">Wikipedia · Magdala</a></main>
-<script>location.replace("/?spuren&geschichte=198")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=198",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>

@@ -20,4 +20,12 @@
 <meta name="description" content="In Weischwitz konnte der Prediger beim Sprechen zusehen, wie ihm die Zeit davonlief. Und das gleich viermal.">
 <style>body{margin:3vh auto;padding:16px;max-width:680px;color:#143d34;font:18px/1.5 system-ui}img{width:100%}a{color:#09715d}</style></head>
 <body><main><a href="/?spuren&amp;geschichte=291">Thüringer Dorfkirchen · Spurensuche →</a><h1>Vier Sanduhren für eine Predigt · Weischwitz</h1><img src="card.jpg" alt="Vier Sanduhren für eine Predigt · Weischwitz – Kirche Weischwitz, Foto © Michael Jahn"><p>In Weischwitz konnte der Prediger beim Sprechen zusehen, wie ihm die Zeit davonlief. Und das gleich viermal.</p><p>An der Kanzel ist ein Stundenglas mit vier einzelnen Sanduhren erhalten. Der Sand braucht in jedem Glas unterschiedlich lange, bis er ganz nach unten gerieselt ist.</p><p>Damit ließen sich am selben Platz verschiedene Zeitspannen ablesen. Wie viele Minuten die Gemeinde ihrem Pfarrer jeweils zugestand, verrät die Kirchenbeschreibung leider nicht.</p><a href="https://www.ekmd.de/kirche/kirchenkreise/rudolstadt-saalfeld/kaulsdorf-obernitz/weischwitz/ev-kirche-weischwitz/">Evangelische Kirche in Mitteldeutschland</a></main>
-<script>location.replace("/?spuren&geschichte=291")</script></body></html>
+<script>const dest=new URL("/?spuren&geschichte=291",location.origin)
+const via=new URLSearchParams(location.search).get('via')
+if(['x','link','apps'].includes(via))dest.searchParams.set('via',via)
+try{
+ const host=new URL(document.referrer).hostname
+ if(/^(?:www\.)?(?:x\.com|twitter\.com|t\.co)$/.test(host))dest.searchParams.set('von','x')
+ if(/^(?:www\.)?google\.(?:com|de|at|ch|fr|pl|cz|co\.uk)$/.test(host))dest.searchParams.set('von','google')
+}catch{}
+location.replace(dest.href)</script></body></html>
