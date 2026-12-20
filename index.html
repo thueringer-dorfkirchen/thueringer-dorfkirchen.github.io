@@ -181,7 +181,8 @@ dialog[aria-labelledby=name].full>img:first-of-type{cursor:zoom-out}
  main #grid button small{font-size:12px;font-weight:400}
 }
 @media(max-width:380px){header .engraving{display:none}header nav{gap:3px}}
-@media(max-height:565px){:root{--bottom:0px}#plate,#rose{display:none}header #subtitle{display:block;font-size:12px}header{padding:4px 12px 7px}main #findChurchBox{max-width:410px}}
+@media(max-height:565px) and (min-width:761px){:root{--bottom:0px}#plate{display:none}}
+@media(max-height:565px){#rose{display:none}header{padding:4px 12px 7px}main #findChurchBox{max-width:410px}}
 #stats small{white-space:pre;max-width:none;line-height:1.75;color:#efe7d4}
 #rose{top:26px;left:auto;right:calc(var(--side) + 22px);width:63px}
 #map .pin:not(.pile) strong{display:none}
@@ -477,7 +478,7 @@ function resize(height){
  main.classList.toggle('expanded',!compact&&h>=245)
  main.style.setProperty('--bottom',compact?'77px':h+'px')
  handle.setAttribute('aria-label',compact?'Vorschau öffnen':h>=245?'Vorschau verkleinern':'Vorschau vergrößern')
- map.invalidateSize({pan:false,debounceMoveend:true})
+ map.invalidateSize({pan:true,debounceMoveend:true})
 }
 handle.setAttribute('aria-label','Vorschau vergrößern')
 handle.title='Zum Anpassen ziehen oder tippen'
@@ -509,9 +510,28 @@ handle.onkeydown=e=>{
  e.preventDefault()
  resize(e.key==='ArrowUp'?(plate.offsetHeight<150?188:plate.offsetHeight+55):(plate.offsetHeight<=188?77:plate.offsetHeight-55))
 }
-window.addEventListener('resize',()=>{
- if(main.style.getPropertyValue('--bottom')&&innerWidth<=760&&main.clientHeight)resize(parseFloat(main.style.getPropertyValue('--bottom')))
-})
+function syncPreview(){
+ const manual=main.style.getPropertyValue('--bottom')
+ const mobile=matchMedia('(max-width:760px)').matches
+ if(manual&&mobile&&main.clientHeight){
+  resize(parseFloat(manual))
+  return
+ }
+ const short=mobile&&matchMedia('(max-height:565px)').matches
+ main.classList.toggle('folded',short)
+ main.classList.remove('expanded')
+ handle.setAttribute('aria-label',short?'Vorschau öffnen':'Vorschau vergrößern')
+}
+// Set the sheet height before Leaflet measures the viewport on resize.
+window.addEventListener('resize',syncPreview,{capture:true})
+syncPreview()
+document.addEventListener('DOMContentLoaded',()=>{
+ const el=map.getContainer(),size=map.getSize()
+ if(groups.size&&el.clientHeight&&(size.y!==el.clientHeight||size.x!==el.clientWidth)){
+  map.invalidateSize({pan:true})
+  fit()
+ }
+},{once:true})
 $id('plate').prepend(handle)
 })()
 </script></html>

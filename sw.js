@@ -1,4 +1,4 @@
-const shell='dorfkirchen-app-0be6f356489e', albums='dorfkirchen-alben-1'
+const shell='dorfkirchen-app-f53b680c06b3', albums='dorfkirchen-alben-1'
 const files=['original-cover.jpg','title-page.jpg','pages-106-107.jpg','modern.css?v=foto12','share.js?v=af3ed87a8723','./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=6755a378cd23','spuren.js?v=b2b999c92ccb','spuren.css?v=teilen11','mobil.js?v=atlas7','mobil.css','manifest.webmanifest?v=atlas7','thueringen-herz.png?v=atlas6','herz-michael-jahn.png','region.png','icons/kirche-180.png?v=atlas7','icons/kirche-192.png?v=atlas7','icons/kirche-512.png?v=atlas7']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(shell)
