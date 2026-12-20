@@ -1,4 +1,42 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Thüringer Dorfkirchen</title>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Thüringer Dorfkirchen</title><script id="publicStats">;(()=>{
+ if(location.origin!=='https://thueringer-dorfkirchen.github.io'||new URLSearchParams(location.search).has('pflege'))return
+ const blocked=navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver
+ let skip=!!blocked, ref='', last='', timer
+ try{skip ||= localStorage.getItem('skipgc')==='t'}catch{}
+ try{
+  const from=new URL(document.referrer)
+  if(from.origin!==location.origin&&/^https?:$/.test(from.protocol))ref=from.origin+'/'
+ }catch{}
+ // Only curated virtual pages. Never send location.search, hashes or map positions.
+ window.publicVisit=(path,title)=>{
+  clearTimeout(timer)
+  if(skip||path===last)return
+  timer=setTimeout(()=>{
+   if(skip||document.hidden)return
+   last=path
+   const params=new URLSearchParams({p:path,t:title,s:screen.width,rnd:Math.random().toString(36).slice(2,10)})
+   if(ref)params.set('r',ref)
+   ref=''
+   fetch('https://thueringer-dorfkirchen.goatcounter.com/count?'+params,{
+    mode:'no-cors',credentials:'omit',referrerPolicy:'origin',keepalive:true
+   }).catch(()=>{})
+  },300)
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  const opt=document.getElementById('skipStats')
+  opt.checked=skip
+  opt.disabled=!!blocked
+  opt.onchange=()=>{
+   skip=opt.checked
+   try{localStorage.setItem('skipgc',skip?'t':'f')}catch{}
+  }
+  for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',()=>{
+   if(!document.querySelector('dialog[open]'))last=''
+  })
+  if(!timer)window.publicVisit('/','Karte')
+ })
+})()
+</script>
 <link rel="manifest" href="./manifest.webmanifest?v=atlas7">
 <meta name="theme-color" content="#183f35">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -290,7 +328,7 @@ header.heartLeft .fanHeart{order:-1;margin:0 10px 0 2px}
  <div class="flip"><button aria-label="Vorige Kirche">←</button><span id="position"></span><button aria-label="Nächste Kirche">→</button></div>
 </aside>
 <div id="rose" aria-hidden="true"><svg viewBox="-50 -61 100 111"><text y="-47" text-anchor="middle" fill="currentColor" font-family="Georgia" font-size="15">N</text><g stroke="currentColor" fill="none"><circle r="31"/><circle r="34" stroke-dasharray="1 3.45" stroke-width="4"/><path d="M-21 -21L21 21M-21 21L21 -21"/><g id="north"><path d="M-6 0L0 -43 6 0Z" fill="#fcf5df"/><path d="M0 0V-43L6 0Z" fill="currentColor"/></g><use href="#north" transform="rotate(90)"/><use href="#north" transform="rotate(180)"/><use href="#north" transform="rotate(270)"/><circle r="4" fill="#bd9149"/></g></svg></div>
-<div id="map"></div><div id="grid" hidden></div><div id="empty" hidden>Kein Ort gefunden</div></main><dialog aria-labelledby="name"><button class="close" aria-label="Schließen" onclick="dlg.close()">×</button><img><article><small hidden id="count"></small><span class="photoCredit">Fotos © Michael Jahn</span><h2 id="name"></h2><small hidden id="details"></small><footer><a target="_blank" rel="noopener noreferrer">In Apple Karten</a><button aria-label="Vorheriges Foto" onclick="show(current-1)">‹</button><button aria-label="Nächstes Foto" onclick="show(current+1)">›</button></footer></article></dialog><script src="leaflet.js"></script><script src="kreise.js?v=1"></script><script src="app.js?v=85fcf73a78e0"></script><style>
+<div id="map"></div><div id="grid" hidden></div><div id="empty" hidden>Kein Ort gefunden</div></main><dialog aria-labelledby="name"><button class="close" aria-label="Schließen" onclick="dlg.close()">×</button><img><article><small hidden id="count"></small><span class="photoCredit">Fotos © Michael Jahn</span><h2 id="name"></h2><small hidden id="details"></small><footer><a target="_blank" rel="noopener noreferrer">In Apple Karten</a><button aria-label="Vorheriges Foto" onclick="show(current-1)">‹</button><button aria-label="Nächstes Foto" onclick="show(current+1)">›</button></footer></article></dialog><script src="leaflet.js"></script><script src="kreise.js?v=1"></script><script src="app.js?v=9f2d171b2e0b"></script><style>
 #ribbon{position:absolute;z-index:4;top:0;left:2.1%;display:block;filter:drop-shadow(0 4px 4px #47301f4a)}
 #ribbon button{position:relative;display:flex;flex-direction:column;gap:7px;background:linear-gradient(90deg,#7c2d20,#a33b2a 12%,#923123 84%,#722316);font:italic 16px Georgia;color:#fff4d8;width:84px;border-radius:0;padding:13px 0 29px;clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);transition:padding .24s}
 #ribbon button:before{content:'';position:absolute;inset:0 5px 16%;border-inline:1px dashed #e6b66e88}
@@ -391,6 +429,12 @@ dialog article .photoCredit{display:block;font:12px/1.4 system-ui;color:#58685d;
 <p>Auf den Seiten 106 und 107 sieht man links die Treppe zur Empore in Schmieden, rechts den Altarschrein mit Maria und Michael in Großkochberg.</p>
 <p>Meist gehe ich einmal um die Kirche herum. Ist die Tür verschlossen, versuche ich, durch ein Fenster einen Blick ins Innere zu werfen.</p>
 <p>So wächst diese Karte, Dorf für Dorf.</p>
+    <details style="font:14px/1.5 system-ui"><summary>Datenschutz und Besucherstatistik</summary>
+    Wir nutzen <a href="https://www.goatcounter.com/privacy" rel="noopener noreferrer" target="_blank">GoatCounter</a>
+    ohne Statistik-Cookies. Für die Zählung verarbeitet GoatCounter IP-Adresse, Browserdaten, Bildschirmbreite,
+    aufgerufene Ansicht und gegebenenfalls die verweisende Domain. Suchtexte und GPS-Koordinaten werden nicht übermittelt.
+    <br><label><input id="skipStats" type="checkbox" style="width:auto;height:auto"> Auf diesem Gerät nicht mitzählen</label>
+    </details>
 <div class="heartSign"><img src="herz-michael-jahn.png" width="1080" height="1080" alt="Michael Jahn zeigt Herz für Thüringen – dasgrueneherz.de"></div>
 <div class="byline"><strong>Idee und Fotografie · Michael Jahn</strong>Alle Rechte an meinen Kirchenfotos vorbehalten. Gesetzlich erlaubte Nutzungen bleiben unberührt.</div>
 <button id="appHelp">App installieren &amp; offline lesen</button><button id="browseBook">Im Bildband blättern <span>⟶</span></button>
@@ -411,7 +455,7 @@ for(const button of $('insideBook').children)button.onclick=()=>{
  $('pageView').alt=img.alt
  $('pageZoom').showModal()
 }
-ribbon.firstChild.onclick=()=>{book.showModal();book.scrollTop=0}
+ribbon.firstChild.onclick=()=>{window.publicVisit?.('/vorwort','Vorwort');book.showModal();book.scrollTop=0}
 $('browseBook').onclick=()=>{book.close();search.value='';typeFilter.value='';fit();toggleGrid(true);grid.scrollTop=0}
 function enlarge(on){
  book.classList.toggle('enlarged',on)
@@ -420,7 +464,7 @@ function enlarge(on){
 }
 jacket.onclick=()=>enlarge(!book.classList.contains('enlarged'))
 book.onclose=()=>enlarge(false)
-})()</script><script src="./mobil.js?v=atlas7"></script><script src="spuren.js?v=895bb20e7e36"></script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=ec401fecd03b"></script><script>;(()=>{
+})()</script><script src="./mobil.js?v=atlas7"></script><script src="spuren.js?v=d06a5f061436"></script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=ec401fecd03b"></script><script>;(()=>{
 const $id=id=>document.getElementById(id)
 const reader=$id('reader'),article=dlg.querySelector('article')
 const label=document.createElement('div')

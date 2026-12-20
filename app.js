@@ -118,6 +118,8 @@ function filterSite(d,term){
 }
 
 function toggleGrid(on){
+ window.publicVisit?.(on?'/bildband':'/',on?'Bildband':'Karte')
+
  grid.hidden=!on
  $('map').inert=on
  $('map').parentElement.classList.toggle('listing',on)
@@ -135,6 +137,8 @@ function filterRows(items){
 function show(i){
 current=i=(i+photos.length)%photos.length
 titleDetails(photos[i])
+window.publicVisit?.('/kirche/'+encodeURIComponent(photos[i].name)+'-'+photos[i].group,photos[i].name)
+
 const {id,date,p}=photos[i],img=dlg.querySelector('img')
 img.src='img/'+id+'.webp';img.alt='Kirche in '+names[i]
 document.querySelector('#name').textContent=names[i]
