@@ -1,0 +1,41 @@
+dialog.euDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:clamp(16px,3vw,32px);width:min(96vw,940px);max-width:96vw;height:auto;max-height:94dvh;border:0;border-radius:22px;background:#fcfcf7;color:#153e36;overflow:auto;overscroll-behavior:contain;font:16px/1.45 system-ui;text-align:left;box-shadow:0 12px 52px #0e2e2840}
+dialog.euDialog[open]{display:block}
+.euDialog::backdrop{background:#102e2ac9}
+.euDialog h2{font:740 clamp(25px,4vw,36px)/1.08 system-ui;letter-spacing:-.04em;margin:10px 0 6px}
+.euDialog p{margin:6px 0 14px;font:15px/1.4 system-ui}
+.euDialog .euKicker{letter-spacing:.13em;text-transform:uppercase;font:700 11px/1.35 system-ui;color:#186256}
+.euDialog .euButtons,.euDialog .euTabs,.euDialog .euFilters{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.euDialog button{font:650 15px/1.25 system-ui;background:#e6efe9;color:#154238;padding:12px 15px;border:none;border-radius:14px;cursor:pointer;min-height:44px}
+.euDialog button:is(.euOn,[aria-pressed=true]){background:#11483d;color:white}
+.euDialog button:disabled{opacity:.55}
+.euDialog label{display:block;font:600 14px/1.4 system-ui;margin:10px 0}
+.euDialog select,.euDialog input{display:block;box-sizing:border-box;padding:10px;width:100%;min-width:0;background:white;color:#163f37;border:1px solid #bdd1c8;border-radius:11px;font:16px system-ui;margin:4px 0}
+.euDialog .euFilters{margin-top:12px}
+.euDialog .euFilters select{flex:1}
+.euDialog .euCredit{display:block;font-size:12px;color:#516c62;margin-top:18px}
+.euCredit a{color:inherit;text-decoration:underline}
+.euDialog .euEmpty{background:linear-gradient(125deg,#dfefe5,#f4efdf);padding:clamp(20px,5vw,54px);border-radius:16px}
+.euEmpty p{max-width:460px}
+.euDialog .euCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:12px}
+.euDialog button.euCard{display:block;overflow:hidden;padding:0 0 14px;text-align:left;background:#edf3ed;align-self:stretch}
+.euCard :is(b,span,small){display:block;padding:0 11px;overflow-wrap:anywhere}
+.euCard small{font-size:11px;color:#46695d;margin:9px 0 4px}
+.euCard span{font-size:13px;font-weight:450;margin-top:4px}
+.euDialog .euCard img,.euDialog.euView>img,.euDialog .euPair>img{display:block;position:static;width:100%;height:auto;max-height:none;object-fit:cover;aspect-ratio:4/3}
+.euDialog.euView>img{max-height:60dvh;object-fit:contain;background:#143f36;margin:12px 0;border-radius:12px}
+.euDialog .euAtlas{height:clamp(250px,52dvh,580px);border-radius:16px}
+dialog.euForm{width:min(540px,97vw)}
+.euForm .euPair{display:grid;grid-template-columns:40% 1fr;height:clamp(145px,23dvh,225px);gap:8px;margin:12px 0}
+.euForm .euPair>div,.euDialog .euPair>img{height:100%;border-radius:12px;min-width:0;min-height:0;object-fit:contain;background:#e0e9df}
+.euForm #euRegion{font-weight:bold;margin:0}
+.euForm #euError{color:#883c1f}
+.euDialog .leaflet-container img{border-radius:0}
+@media(max-width:440px){.euDialog button{padding:10px;font-size:14px}.euDialog .euKicker{font-size:10px}}
+.euDialog .leaflet-control-zoom{display:block}.euDialog .leaflet-control-zoom a{width:32px!important;height:32px!important;line-height:32px!important}
+.euDialog button.euCard{position:relative;display:flex;flex-direction:column;align-items:stretch}
+.euDialog .euCard .euBadge{position:absolute;top:8px;right:8px;border-radius:20px;padding:4px 9px;background:#103d35ed;color:white;font:650 12px system-ui}
+.euDialog .euStrip{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.euDialog .euStrip button{flex:0 0 60px;padding:2px;height:60px;border-radius:10px}
+.euStrip img{display:block;width:56px;height:56px;border-radius:8px;object-fit:cover}
+.euStrip button[aria-pressed=true] img{outline:2px solid white;outline-offset:-4px}
+.euDialog button.euCard img{margin:0;padding:0;flex:none;align-self:start}.euDialog button.euCard{justify-content:flex-start;gap:0}

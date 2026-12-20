@@ -335,7 +335,7 @@ header.heartLeft .fanHeart{order:-1;margin:0 10px 0 2px}
  <div class="flip"><button aria-label="Vorige Kirche">←</button><span id="position"></span><button aria-label="Nächste Kirche">→</button></div>
 </aside>
 <div id="rose" aria-hidden="true"><svg viewBox="-50 -61 100 111"><text y="-47" text-anchor="middle" fill="currentColor" font-family="Georgia" font-size="15">N</text><g stroke="currentColor" fill="none"><circle r="31"/><circle r="34" stroke-dasharray="1 3.45" stroke-width="4"/><path d="M-21 -21L21 21M-21 21L21 -21"/><g id="north"><path d="M-6 0L0 -43 6 0Z" fill="#fcf5df"/><path d="M0 0V-43L6 0Z" fill="currentColor"/></g><use href="#north" transform="rotate(90)"/><use href="#north" transform="rotate(180)"/><use href="#north" transform="rotate(270)"/><circle r="4" fill="#bd9149"/></g></svg></div>
-<div id="map"></div><div id="grid" hidden></div><div id="empty" hidden>Kein Ort gefunden</div></main><dialog aria-labelledby="name"><button class="close" aria-label="Schließen" onclick="dlg.close()">×</button><img><article><small hidden id="count"></small><span class="photoCredit">Fotos © Michael Jahn</span><h2 id="name"></h2><small hidden id="details"></small><footer><a target="_blank" rel="noopener noreferrer">In Apple Karten</a><button aria-label="Vorheriges Foto" onclick="show(current-1)">‹</button><button aria-label="Nächstes Foto" onclick="show(current+1)">›</button></footer></article></dialog><script src="leaflet.js"></script><script src="kreise.js?v=1"></script><script src="app.js?v=4bc774ded3aa"></script><style>
+<div id="map"></div><div id="grid" hidden></div><div id="empty" hidden>Kein Ort gefunden</div></main><dialog aria-labelledby="name"><button class="close" aria-label="Schließen" onclick="dlg.close()">×</button><img><article><small hidden id="count"></small><span class="photoCredit">Fotos © Michael Jahn</span><h2 id="name"></h2><small hidden id="details"></small><footer><a target="_blank" rel="noopener noreferrer">In Apple Karten</a><button aria-label="Vorheriges Foto" onclick="show(current-1)">‹</button><button aria-label="Nächstes Foto" onclick="show(current+1)">›</button></footer></article></dialog><script src="leaflet.js"></script><script src="kreise.js?v=1"></script><script src="app.js?v=539b4ac748d0"></script><style>
 #ribbon{position:absolute;z-index:4;top:0;left:2.1%;display:block;filter:drop-shadow(0 4px 4px #47301f4a)}
 #ribbon button{position:relative;display:flex;flex-direction:column;gap:7px;background:linear-gradient(90deg,#7c2d20,#a33b2a 12%,#923123 84%,#722316);font:italic 16px Georgia;color:#fff4d8;width:84px;border-radius:0;padding:13px 0 29px;clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%);transition:padding .24s}
 #ribbon button:before{content:'';position:absolute;inset:0 5px 16%;border-inline:1px dashed #e6b66e88}
@@ -471,7 +471,39 @@ function enlarge(on){
 }
 jacket.onclick=()=>enlarge(!book.classList.contains('enlarged'))
 book.onclose=()=>enlarge(false)
-})()</script><script src="./mobil.js?v=atlas7"></script><script src="spuren.js?v=a57531e05025"></script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=6a14fe15e4fc"></script><script>;(()=>{
+})()</script><script src="./mobil.js?v=atlas7"></script><style>#spuren .spPage button.trailTile{box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr) 24px;align-items:center;width:100%;margin:0 0 12px;padding:14px 18px;min-height:84px;gap:14px;border:0;border-radius:16px;background:#dcefe4;color:#103e36;text-align:left;cursor:pointer;white-space:normal}
+#spuren .spPage button.trailTile svg{width:26px;height:26px;color:#116854}
+#spuren .spPage button.trailTile span{font:700 clamp(17px,2.1vw,21px)/1.22 system-ui;letter-spacing:-.03em}
+#spuren .spPage button.trailTile small{display:block;color:#126856;letter-spacing:.11em;text-transform:uppercase;font:700 11px/1.35 system-ui;margin:0 0 4px}
+#spuren .spPage button.trailTile b{font:700 24px/1 system-ui;margin:0}
+#spuren .spPage button.trailTile:is(:hover,:focus-visible){background:#123e36;color:white}
+#spuren .spPage button.trailTile:is(:hover,:focus-visible) :is(small,svg){color:#a7ebcf}
+main.listing #grid #euBanner:not([hidden]){display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;width:100%;max-width:none;padding:14px 18px;margin:0;gap:12px;background:#dcefe4;border:0;border-radius:14px;color:#123e36;font:700 17px/1.3 system-ui;text-align:left}
+@media(max-width:520px){#spuren .spPage button.trailTile{grid-template-columns:24px minmax(0,1fr) 21px;gap:11px;padding:12px;min-height:82px;margin-bottom:10px}#spuren .spPage button.trailTile small{font-size:10px}}
+</style><script>window.trailTiles=page=>{
+ const features=page.querySelectorAll('.spFeature')
+ const travel=document.createElement('button')
+ travel.type='button'
+ travel.onclick=()=>window.travel.open()
+ features[0].before(travel)
+ const configure=(button,kicker,title,path)=>{
+  if(!button)return
+  const label=document.createElement('span'),tag=document.createElement('small')
+  tag.textContent=kicker;label.append(tag,title)
+  const arrow=document.createElement('b');arrow.textContent='→';arrow.setAttribute('aria-hidden','true')
+  button.classList.add('trailTile')
+  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>'
+  button.append(label,arrow)
+ }
+ configure(page.querySelector('.ktEntry'),'Deutschland und seine Nachbarn','Im Land der tausend Kirchtürme','M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17')
+ configure(page.querySelector('.fvEntry:not(.ktEntry)'),'Thüringen und seine Nachbarn','Ein Dorf. Eine Kirche. Warum eigentlich?','M3 4h18v3H3z M3 11h10v3H3z M3 18h15v3H3z')
+ const book=page.querySelector('.ein79')
+ if(book)configure(book,book.querySelector('small').textContent,'Auf den Spuren von 1979','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15')
+ configure(travel,'Europa · Bildband und Karte','Über den Tellerrand','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20')
+ configure(features[0],'MDR und Kirchenzeitung','50 Geschichten aus den Medien','M5 4h17v15q0 2-2 2H4q-2 0-2-2V9h3v10 M9 8h9 M9 12h9 M9 16h6')
+ configure(features[1],'Thüringen in der DDR','Kirchen hinter dem Eisernen Vorhang','M3 21h18 M5 21V10l4-7 4 7v11 M13 12l6 3v6 M9 3V1 M7 2h4 M9 12v2')
+}
+</script><link rel="stylesheet" href="europa/album.css?v=1"><script src="europa/album.js?v=1"></script><script src="spuren.js?v=23977b2f5686"></script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=6a14fe15e4fc"></script><script>;(()=>{
 const $id=id=>document.getElementById(id)
 const reader=$id('reader'),article=dlg.querySelector('article')
 const label=document.createElement('div')

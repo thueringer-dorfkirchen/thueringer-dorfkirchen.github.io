@@ -786,7 +786,7 @@ function home(){
  if(pilot)btn(page,'spFeature','Neu · 50 Geschichten aus MDR und Kirchenzeitung   →',()=>openMedia('Medienfunde'))
  if(pilot)btn(page,'spFeature',ddrTitle+'   →',()=>{mode='DDR';era=tag=term='';home()})
  if(pilot)frankenEntry(page)
- if(pilot)atlasEntry(page)
+ if(pilot){atlasEntry(page);window.trailTiles(page)}
  const media=mode==='Archiv'&&mediaTags.includes(tag)
  if(media){
   make(page,'div','spMeta','Medienfunde · 44 Standorte')
