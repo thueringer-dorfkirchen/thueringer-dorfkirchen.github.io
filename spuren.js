@@ -276,8 +276,14 @@ make(document.head,'style','',`
 #spuren .ktFaith small{display:block;color:#475f55;font-size:13px;margin:3px 0 12px}
 #spuren .ktFaith p,#spuren .ktFaith a{font-size:14px;line-height:1.45;margin:10px 0 4px}
 #spuren .ktFaith a{color:#075b49}
-#spuren .ktRate{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0;font-size:14px}
-.ktRate i{display:block;height:6px;grid-column:1/-1;background:#dae5df;border-radius:4px}
+#spuren .ktTrio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+#spuren .ktTrio>div{background:white;border-radius:10px;padding:12px 5px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;border-top:4px solid currentColor}
+#spuren .ktTrio b{font-size:clamp(20px,2.4vw,31px);letter-spacing:-.04em;line-height:1.15;white-space:nowrap}
+#spuren .ktTrio span{font-size:14px;line-height:1.28;color:#173b33;font-weight:650;hyphens:auto;overflow-wrap:anywhere}
+#spuren .ktTrio small{font-size:12px;margin:auto 0 0;padding-top:5px;line-height:1.35;white-space:pre-line}
+#spuren .ktFaith details{margin:12px 0 0;padding:10px 0 0;border-top:1px solid #c9ddd3;background:transparent}
+#spuren .ktFaith summary{font-size:14px;cursor:pointer;font-weight:650}
+@media(max-width:1000px){#spuren .ktFaith{padding:10px}#spuren .ktTrio{gap:4px}#spuren .ktTrio span{font-size:12px}#spuren .ktTrio small{font-size:11px}}
 #spuren .fvEntry.ktEntry{background:#dcefe4;color:#123e36}
 #spuren .fvEntry.ktEntry small{color:#006e59}
 #spuren .kt{font-variant-numeric:tabular-nums}
@@ -345,7 +351,7 @@ function kirchtuerme(){
  <div class="kicker">Spurensuche / 10 Länder · 163 Regionen</div>
  <h2 tabindex="-1">Im Land der tausend Kirchtürme</h2>
  <p>Das Thüringen-Paradox zeigt sich schon auf der Fahrt nach Unterfranken. In Thüringen stehen 10,7 Kirchen je 100 km², in Unterfranken 11,6. Doch in Thüringen gehörte 2022 nur etwa jeder Vierte einer der beiden großen Kirchen an, in Unterfranken waren es zwei von drei.</p>
- <button class="ktJump ktCompare" type="button">Kirchenbindung auf der Karte ansehen →</button>
+ <button class="ktJump ktCompare" type="button">Religiöse Zugehörigkeit im ESS vergleichen →</button>
 
  <div class="ktGrid">
   <div class="ktCard">
@@ -359,7 +365,6 @@ function kirchtuerme(){
   <div>
    <div class="ktHead"><strong>Thüringen</strong><select aria-label="Vergleichsregion" class="ktRegion"></select></div>
    <h3 style="margin:14px 0 4px;font-size:18px">Konfession und Kirchenbindung</h3>
-   <div class="ktLocal" style="font-size:14px;line-height:1.55">Thüringen · Zensus 2022<br><b>26,1 %</b> zusammen · 18,9 % evangelisch · 7,2 % katholisch</div>
    <section aria-label="Konfession und Kirchenbindung" class="ktFaith"></section>
    <div class="ktRows"></div>
    <label><input type="checkbox" class="ktBroad"> Weitere christliche Gottesdienststätten mitzählen</label>
@@ -384,7 +389,7 @@ function kirchtuerme(){
  <button type="button" class="ktJump" data-ess="FRF1">Elsass ↗</button>
  <button type="button" class="ktJump" data-ess="FR10">Île-de-France ↗</button>
  <p>Die regionalen Werte für Polen, Frankreich und Belgien sind Schätzungen aus sechs Runden des <a href="https://www.europeansocialsurvey.org/data-portal">European Social Survey (ESS) ↗</a> zwischen 2010 und 2024. Die Karte zeigt den Durchschnitt dieser Jahre. Für den Zeitvergleich in Polen stehen die erste und die letzte dieser Runden einander gegenüber.</p>
- <details><summary>Was bedeutet Kirchenbindung hier?</summary><p>Die Karte zeigt je Land eine eigene Kennzahl. Deutschland und die Schweiz zählen Mitglieder zweier Kirchen, Dänemark die der Volkskirche. In Österreich, Tschechien und den Niederlanden geht es um Selbstauskünfte mit unterschiedlichen Fragen. Die Übersicht verwendet dieselbe Farbskala für alle Länder. Wegen unterschiedlicher Definitionen und Erhebungsjahre empfiehlt sich der Vergleich innerhalb eines Landes. Für Polen, Frankreich und Belgien wurden dieselben Fragen ausgewertet. Die Werte sagen für sich genommen nichts über die Häufigkeit des Gottesdienstbesuchs aus.</p>
+ <details><summary>Was bedeutet Kirchenbindung hier?</summary><p>Für den internationalen Vergleich stammen alle drei Angaben zur Religion auf der Karte aus dem European Social Survey (ESS). Die regionale Übersicht ergänzt sie, soweit verfügbar, um die Mitgliedschaft laut Kirchenstatistik oder Zensus. Diese Angaben beziehen sich teils auf andere Jahre und Personengruppen. Die Unterschiede lassen sich deshalb keiner bestimmten Gruppe zuordnen.</p>
  <p>Für Deutschland wurden die Gemeindezahlen nach Region addiert und durch die jeweilige Gesamtbevölkerung geteilt. Kleine Abweichungen sind durch Rundung und statistische Geheimhaltung möglich. Für Luxemburg, Korsika und die fünf französischen Überseeregionen fehlt eine Regionalquote. Grau bedeutet fehlende Daten.</p>
  <p>Die drei ESS-Karten zeigen Selbstauskünfte von Menschen ab 15 Jahren in Privathaushalten. Die Fragen betreffen die Zugehörigkeit zu einer Religion (rlgblg), die Konfession (rlgdnm) und den Gottesdienstbesuch ohne besondere Anlässe (rlgatnd). Der katholische Anteil bezieht auch Menschen ohne Religion in die Grundgesamtheit ein. Pro Frage zählen nur gültige Antworten. In Deutschland gelten die Angaben für Bundesländer, in der Schweiz für sieben Großregionen. Die übrigen Länder verwenden die dargestellten Regionen. Je nach Verfügbarkeit fließen drei bis sechs Runden ein. Für Dänemark verwenden wir nur die Runden 5 bis 7, da die Zuordnung der Regionen in Runde 9 unklar ist. Für Tschechien liegen die Runden 5 bis 9 vor, für Österreich 7 bis 9 und 11, für Bremen 5 bis 9. Die übrigen Schätzungen nutzen die Runden 5 bis 9 und 11. Die einzelnen Runden sind jeweils mit dem ESS-Gewicht pspwght gewichtet und gehen gleich stark in den Mittelwert ein. Bei kleinen Stichproben können die Werte stärker schwanken. Die Bretagne umfasst die Verwaltungsregion ohne Loire-Atlantique.</p></details>
  <h3>Zwei Wege, Kirchen zu zählen</h3>
@@ -450,8 +455,7 @@ function kirchtuerme(){
  function panel(r){
   const box=get('.ktFaith')
   box.replaceChildren()
-  const survey=hasSurvey(r)&&(metric>=6||notes[r.country]===surveyNote)
-  const v=survey?ess[r.code]:faith[r.code],meta=survey?surveyNote:notes[r.country]
+  const v=ess[r.code],local=faith[r.code],meta=notes[r.country]
   const link=(title,url)=>{const a=make(box,'a','',title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
   make(box,'strong','',r.name)
   if(!v){
@@ -465,29 +469,43 @@ function kirchtuerme(){
    }
    return
   }
-  if(survey&&highlights[r.code])make(box,'p','',highlights[r.code])
-  if(survey&&v[7])make(box,'p','','Alle drei Angaben gelten für '+v[7]+' insgesamt. Für '+r.name+' weist der ESS keinen eigenen Wert aus.')
-  const combined=!survey&&['CH053','CH054'].includes(r.code)
-  make(box,'small','',meta[0]+(survey?' · '+v[8]:'')+(combined?' · beide Appenzell zusammen':''))
-  const row=(text,n,style)=>{
-   const bar=make(box,'div','ktRate')
-   make(bar,'span','',text)
-   make(bar,'b','',survey?n+' %':percent(n))
-   const track=make(bar,'i','')
-   const fill=make(track,'i','')
-   fill.style.width=n+'%';fill.style.background=style
+  const membership=['DE','DK','CH'].includes(r.country)
+  const combined=['CH053','CH054'].includes(r.code)
+  if(v[7])make(box,'p','','Die ESS-Werte gelten für '+v[7]+' insgesamt.')
+  const cards=make(box,'div','ktTrio')
+  const tile=(value,label,source,color)=>{
+   const item=make(cards,'div','')
+   item.style.color=color
+   make(item,'b','',value)
+   make(item,'span','',label)
+   make(item,'small','',source)
   }
-  row(meta[1],v[0],'#095d4c')
-  if(meta[2])row(meta[2],v[1],'#956038')
-  if(meta[3])row(meta[3],v[2],survey?'#785486':'#42679e')
-  if(!survey&&r.country==='AT')row('Orthodox',v[3],'#785486')
-  if(!survey&&r.country==='NL')row('Mindestens monatlich im Gottesdienst',v[3],'#785486')
-  if(!survey&&r.country==='DE')make(box,'p','','2011 waren es '+percent(v[3])+' in beiden Kirchen zusammen. Bis 2022 sank der Anteil um '+fmt(v[3]-v[0])+' Prozentpunkte.')
-  make(box,'p','',meta[4])
-  if(survey)make(box,'small','','Mittel aus '+v[6].length+' ESS-Runden ('+v[6].join(', ')+'). Gültige Antworten in der Reihenfolge oben · '+v.slice(3,6).join(' / ')+'. Kleine Unterschiede können zufällig sein.')
-  if(survey&&Math.min(...v.slice(3,6))<150)make(box,'p','','Sehr kleine Stichprobe. Diese Schätzung ist besonders unsicher.')
-  if(!survey&&hasSurvey(r))btn(box,'ktJump','Gottesdienstbesuch im ESS · '+ess[r.code][2]+' %'+(ess[r.code][7]?' ('+ess[r.code][7]+')':''),()=>{metric=7;draw();get('.ktGrid').scrollIntoView({block:'start'})})
-  link('Quelle und Daten',meta[5])
+  const period='ESS\n'+v[8]
+  tile(v[0]+' %','Religiös zugehörig',period,'#095d4c')
+  if(membership){
+   const source={DE:'Zensus 2022',CH:'Kirchenstatistik 2018',DK:'Danmarks Statistik 2024'}[r.country]
+   tile(percent(local[0]),r.country==='DK'?'Mitglied der Folkekirke':'Mitglied einer der beiden Kirchen',source,'#915326')
+  }else tile(v[1]+' %','Römisch-katholisch',period,'#915326')
+  tile(v[2]+' %','Gottesdienst mind. monatlich',period,'#704f83')
+  if(membership){
+   const text=r.country==='DE'?'Der Zensus zählt evangelische ('+percent(local[2])+') und römisch-katholische ('+percent(local[1])+') Mitglieder in der Gesamtbevölkerung.':meta[1]+(combined?' · beide Appenzell zusammen':'')+'.'
+   make(box,'p','',text)
+  }
+  make(box,'p','','Im ESS geben Menschen ab 15 Jahren selbst an, ob sie einer Religion angehören. Der Gottesdienstbesuch umfasst alle Religionen, ohne besondere Anlässe.')
+  if(membership)make(box,'p','','Römisch-katholisch laut ESS · '+v[1]+' %')
+  if(highlights[r.code])make(box,'p','',highlights[r.code])
+  const details=make(box,'details','')
+  make(details,'summary','','Quellen und Einordnung')
+  const cite=(title,url)=>{const a=make(details,'a','',title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+  make(details,'p','','Mittel aus '+v[6].length+' Befragungsrunden. Gültige Antworten zu Zugehörigkeit, katholischer Konfession und Gottesdienstbesuch · '+v.slice(3,6).join(' / ')+'. Kleine Unterschiede können zufällig sein.')
+  if(Math.min(...v.slice(3,6))<150)make(details,'p','','Sehr kleine Stichprobe. Diese Schätzung ist besonders unsicher.')
+  cite('European Social Survey',surveyNote[5])
+  if(meta!==surveyNote){
+   make(details,'p','',meta[1]+' · '+percent(local[0])+'. '+meta[4])
+   if(meta[2])make(details,'p','',[meta[2]+' '+percent(local[1]),meta[3]&&meta[3]+' '+percent(local[2]),r.country==='AT'&&'Orthodox '+percent(local[3]),r.country==='NL'&&'Gottesdienst mindestens monatlich '+percent(local[3])].filter(Boolean).join(' · '))
+   if(r.country==='DE')make(details,'p','','2011 gehörten '+percent(local[3])+' der Bevölkerung einer der beiden Kirchen an.')
+   cite(meta[0],meta[5])
+  }
  }
  const country=get('.ktCountry')
  const countries={DE:'Deutschland',BE:'Belgien',DK:'Dänemark',FR:'Frankreich',LU:'Luxemburg',NL:'Niederlande',AT:'Österreich',PL:'Polen',CH:'Schweiz',CZ:'Tschechien'}
@@ -497,7 +515,7 @@ function kirchtuerme(){
  const palette=['#d9efdd','#a9dbc2','#63b798','#247e69','#06473e']
  const stops=[[4,7,10,15],[3,5,8,12],[25,40,55,70],[.5,1,1.5,2.5],[10,25,50,100],[20,40,60,80],[10,30,45,75],[10,15,25,60],[30,45,60,80]]
  const groupsByCountry=Object.entries(countries).map(([code,name])=>[code,name,regions.map((r,i)=>i).filter(i=>regions[i].country===code).sort((a,b)=>regions[a].name.localeCompare(regions[b].name,'de'))])
- let selected=3,metric=0
+ let selected=0,metric=0
  country.add(new Option('Alle Länder','all'))
  for(const [code,name,ids] of groupsByCountry){
   country.add(new Option(name,code))
@@ -513,10 +531,9 @@ function kirchtuerme(){
   choice.add(new Option(['Kirchen je 100 km²','Kirchen je 10.000 Einwohner','Dörfer mit Kirche bis 500 m','Mittlere Entfernung in km','Kapellen je 100 Kirchen'][i],i))
   return btn(get('.ktRows'),'ktMetric','',()=>{metric=i;draw()})
  })
- choice.add(new Option('Kirchenbindung (%)',5))
+ choice.add(new Option('Religiöse Zugehörigkeit · ESS (%)',8))
  choice.add(new Option('Römisch-katholisch · ESS (%)',6))
  choice.add(new Option('Gottesdienst ≥ monatlich · ESS (%)',7))
- choice.add(new Option('Religiöse Zugehörigkeit · ESS (%)',8))
  page.querySelectorAll('[data-ess]').forEach(button=>button.onclick=()=>{
   selected=regions.findIndex(r=>r.code===button.dataset.ess)
   country.value=scope(regions[selected]);metric=7;draw()
@@ -524,7 +541,7 @@ function kirchtuerme(){
   country.focus({preventScroll:true})
  })
  get('.ktCompare').onclick=()=>{
-  metric=5;selected=regions.findIndex(r=>r.code==='DE26');country.value='all';draw()
+  metric=8;selected=0;country.value='all';draw()
   get('.ktGrid').scrollIntoView({block:'start'})
  }
  const marks=regions.map(({name,path,center:[x,y]},i)=>{
@@ -541,12 +558,9 @@ function kirchtuerme(){
   const broad=Number(get('.ktBroad').checked)
   const data=regions.map(r=>r.stats[broad])
   menu.value=selected;choice.value=metric
-  const values=metric>=6?regions.map(r=>ess[r.code]?.[metric===8?0:metric-5]??null):metric===5?regions.map(r=>faith[r.code]?.[0]??null):data.map(r=>r.values[metric])
+  const values=metric>=6?regions.map(r=>ess[r.code]?.[metric===8?0:metric-5]??null):data.map(r=>r.values[metric])
   const active=regions[selected]
   panel(active)
-  const local=get('.ktLocal')
-  local.hidden=metric>=6||active.country!=='DE'||selected===0
-  if(active.country==='DE')local.innerHTML='Thüringen · Zensus 2022<br><b>26,1 %</b> zusammen · 18,9 % evangelisch · 7,2 % katholisch<br>2011 waren es 31,0 %.'
   get('.ktFaith').hidden=false
   get('.ktRows').hidden=selected===0
   get('.ktSummary').hidden=false
@@ -593,13 +607,7 @@ function kirchtuerme(){
   if(!svg.contains(document.activeElement)){svg.append(marks[0],marks[selected])}
   get('.ktRead').textContent=active.name+' · '+(metric>=6&&ess[active.code]?.[7]?'Wert für '+ess[active.code][7]:countries[active.country])+' · '+val(values[selected],metric)
   get('.ktHint').textContent='Orange zeigt die Auswahl, die dunkle Linie Thüringen. Grau bedeutet fehlende Dorfwerte.'+(country.value==='all'?' Für kleinere Regionen ein Land wählen.':'')
-  if(metric===5){
-   const info=faith[active.code]&&notes[active.country]
-   const overview=country.value==='all'
-   const detail=info?info[1]+' · '+info[0]+'.':'Keine Regionalquote für diese Auswahl.'
-   get('.ktHint').textContent=detail+(overview?' Grau markiert Regionen ohne Quote. Definitionen und Jahre unterscheiden sich je Land.':'')+' Orange zeigt die Auswahl.'
-   if(!info&&!overview&&!regions.some(r=>inView(r)&&faith[r.code]))legend.replaceChildren()
-  }else if(metric>=6){
+  if(metric>=6){
    const sample=ess[active.code]
    const scopeNote=sample?.[7]?'Wert für '+sample[7]+' insgesamt. ':''
    get('.ktHint').textContent=scopeNote+(sample?'ESS · '+sample[8]+' · '+sample[6].length+' Runden. ':'Keine ESS-Daten für diese Auswahl. ')+'Deutschland nach Bundesländern, Schweiz nach Großregionen. Zeiträume variieren. '+(metric===7?'Alle Religionen, ohne besondere Anlässe. ':'')+'Grau bedeutet fehlende Daten. Orange zeigt die Auswahl.'
@@ -657,7 +665,7 @@ function kirchtuerme(){
    const c=scope(regions[pos])
    country.value=params.get('land')==='all'&&!c.startsWith('FRY')?'all':c
   }
-  if(/^[0-8]$/.test(params.get('wert')))metric=Number(params.get('wert'))
+  if(/^[0-8]$/.test(params.get('wert')))metric=params.get('wert')==='5'?8:Number(params.get('wert'))
   get('.ktBroad').checked=params.get('optionen')==='1'
  }
  function mapGraphic(){
@@ -681,9 +689,9 @@ function kirchtuerme(){
   write(r.name,44,292,52,'white',490)
   const value=get('.ktRead').textContent.split(' · ').pop()
   write(value==='–'?'Keine Daten':value,40,405,96,'white',490)
-  const detail=metric>=6?(sample?.[7]?'Wert für '+sample[7]:countries[r.country]):metric===5?(notes[r.country]?.[1]||countries[r.country]):get('.ktBroad').checked?'Weitere Gottesdienststätten mitgezählt':countries[r.country]
+  const detail=metric>=6?(sample?.[7]?'Wert für '+sample[7]:countries[r.country]):get('.ktBroad').checked?'Weitere Gottesdienststätten mitgezählt':countries[r.country]
   write(detail,44,458,26,'#c0f1d8',490,500)
-  const source=metric>=6?(sample?'ESS · '+sample[8]+' · '+sample[6].length+' Runden':'Keine regionale ESS-Schätzung'):metric===5?(notes[r.country]?.[0]||'Regionalvergleich'):'© OpenStreetMap-Mitwirkende · ODbL'
+  const source=metric>=6?(sample?'ESS · '+sample[8]+' · '+sample[6].length+' Runden':'Keine regionale ESS-Schätzung'):'© OpenStreetMap-Mitwirkende · ODbL'
   write(source,44,538,21,'white',495,550)
   write('thueringer-dorfkirchen.github.io',44,585,22,'#a4edcf',500,500)
   const box=svg.viewBox.baseVal,scale=Math.min(570/box.width,452/box.height)
@@ -704,7 +712,7 @@ function kirchtuerme(){
    write(t.textContent,615+i*113,534,20,dark,102)
   })
   write('Orange · Auswahl     Grau · keine Daten',614,571,19,dark,545,550)
-  write('Grenzen © Eurostat GISCO'+(metric>=6?'   ·   Erhebungsjahre variieren':metric===5?'   ·   Definitionen variieren':''),614,602,17,dark,550,450)
+  write('Grenzen © Eurostat GISCO'+(metric>=6?'   ·   Erhebungsjahre variieren':''),614,602,17,dark,550,450)
   return canvas
  }
  featureButton(()=>shareFeature('kirchtuerme',get('h2').textContent+' · '+regions[selected].name,{region:regions[selected].code,land:country.value,wert:metric,optionen:+get('.ktBroad').checked},mapGraphic()))
