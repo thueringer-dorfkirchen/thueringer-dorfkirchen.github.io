@@ -271,8 +271,15 @@ function franken(){
  get('h2').focus({preventScroll:true})
 }
 make(document.head,'style','',`
+#spuren .ktFaith{padding:16px;background:#eff5f1;border-radius:16px;margin:12px 0;line-height:1.45}
+#spuren .ktFaith strong{display:block;font-size:19px}
+#spuren .ktFaith small{display:block;color:#475f55;font-size:13px;margin:3px 0 12px}
+#spuren .ktFaith p,#spuren .ktFaith a{font-size:14px;line-height:1.45;margin:10px 0 4px}
+#spuren .ktFaith a{color:#075b49}
+#spuren .ktRate{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0;font-size:14px}
+.ktRate i{display:block;height:6px;grid-column:1/-1;background:#dae5df;border-radius:4px}
 #spuren .fvEntry.ktEntry{background:#dcefe4;color:#123e36}
-#spuren .ktEntry small{color:#006e59}
+#spuren .fvEntry.ktEntry small{color:#006e59}
 #spuren .kt{font-variant-numeric:tabular-nums}
 .kt .ktGrid{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
 .kt .ktCard{background:#edf3ee;border-radius:20px;padding:16px}
@@ -337,7 +344,9 @@ function kirchtuerme(){
  page.innerHTML=`
  <div class="kicker">Spurensuche / 10 Länder · 163 Regionen</div>
  <h2 tabindex="-1">Im Land der tausend Kirchtürme</h2>
- <p>Ist Thüringen wirklich etwas Besonderes? Auf gleicher Fläche stehen hier etwa doppelt so viele Kirchen wie in Vorpommern. Rechnet man pro Kopf, liegen beide fast gleichauf. Tippe auf eine Region oder wähle ein Land für die Detailkarte.</p>
+ <p>Das Thüringen-Paradox zeigt sich schon auf der Fahrt nach Unterfranken. In Thüringen stehen 10,7 Kirchen je 100 km², in Unterfranken 11,6. Doch in Thüringen gehörte 2022 nur etwa jeder Vierte einer der beiden großen Kirchen an, in Unterfranken waren es zwei von drei.</p>
+ <button class="ktJump ktCompare" type="button">Kirchenbindung auf der Karte ansehen →</button>
+
  <div class="ktGrid">
   <div class="ktCard">
    <div class="ktNavigation"><select class="ktCountry" aria-label="Kartenausschnitt"></select><button type="button" class="ktAll">Übersicht</button></div>
@@ -349,11 +358,35 @@ function kirchtuerme(){
   </div>
   <div>
    <div class="ktHead"><strong>Thüringen</strong><select aria-label="Vergleichsregion" class="ktRegion"></select></div>
+   <h3 style="margin:14px 0 4px;font-size:18px">Konfession und Kirchenbindung</h3>
+   <div class="ktLocal" style="font-size:14px;line-height:1.55">Thüringen · Zensus 2022<br><b>26,1 %</b> zusammen · 18,9 % evangelisch · 7,2 % katholisch</div>
+   <section aria-label="Konfession und Kirchenbindung" class="ktFaith"></section>
    <div class="ktRows"></div>
    <label><input type="checkbox" class="ktBroad"> Weitere christliche Gottesdienststätten mitzählen</label>
    <div class="ktSummary" aria-live="polite"></div>
   </div>
  </div>
+ <h3>Das Thüringen-Paradox</h3>
+ <p>Ein Kirchturm kann mehrere Jahrhunderte überdauern. Für den Bau war entscheidend, wo Menschen damals siedelten, wer eine Kirche stiftete und welche Dörfer sich eine Pfarrei teilten. Heute kann ein Pfarrer viele Orte betreuen, in denen jeweils eine eigene Kirche steht.</p>
+ <p>In der DDR setzte die SED vor allem junge Menschen unter Druck, etwa bei der Entscheidung zwischen Jugendweihe und Konfirmation. Wenn Eltern ihre Kinder nicht mehr taufen ließen, konnte sich die Distanz zur Kirche über Generationen fortsetzen. Auch nach der Wiedervereinigung ging der Anteil der Kirchenmitglieder zurück.</p>
+ <p>In Thüringen sank der Anteil der evangelischen und römisch-katholischen Bevölkerung von 31,0 % im Jahr 2011 auf 26,1 % im Jahr 2022. 2022 waren 18,9 % aller Einwohner evangelisch und 7,2 % römisch-katholisch. Wer keiner dieser beiden Kirchen angehört, kann anderen Glaubensgemeinschaften angehören. Auch wer den Kirchturm im Dorf erhalten will, muss dafür kein Kirchenmitglied sein.</p>
+ <p><a href="https://de.wikipedia.org/wiki/Christen_und_Kirchen_in_der_DDR">Kirchen in der DDR ↗</a> · <a href="https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/Publikationen/Downloads-Publikationen/Sonderauswertungen/religionszugehoerigkeit_zenus2022_und_zensus2011_bundesland.xlsx?__blob=publicationFile&amp;v=3">Zensus 2011 und 2022 ↗</a></p>
+ <p>Wie oft gehen Menschen heute zum Gottesdienst? Im European Social Survey gaben in Thüringen rund 8 % an, mindestens einmal im Monat einen Gottesdienst zu besuchen. In Bayern waren es 25 %. Diese Angaben umfassen alle Religionen. Die Befragung unterscheidet in Deutschland zwischen Bundesländern.</p>
+ <button type="button" class="ktJump" data-ess="DEG0">Gottesdienstbesuch in Thüringen ↗</button>
+ <h3>Polen · Wie oft gehen die Menschen noch zur Kirche?</h3>
+ <p>2010/11 gaben in Polen 71 % der Befragten an, mindestens einmal im Monat einen Gottesdienst zu besuchen. 2023/24 waren es noch 58 %. Der Anteil der Menschen, die sich als römisch-katholisch bezeichneten, ging im selben Zeitraum von 89 % auf 83 % zurück.</p>
+ <p>Wie unterschiedlich der Alltag aussieht, zeigt der Vergleich zwischen Ostsee und Karpaten. Im Mittel der sechs Befragungsrunden besuchten in Westpommern 54 % mindestens monatlich einen Gottesdienst, im Karpatenvorland 90 %.</p>
+ <button type="button" class="ktJump" data-ess="PL42">Westpommern ↗</button>
+ <button type="button" class="ktJump" data-ess="PL82">Karpatenvorland ↗</button>
+ <h3>Frankreich · Bretagne und Großraum Paris</h3>
+ <p>Zu den bretonischen Pardons ziehen Gläubige in Prozessionen zu ihren Kapellen. In der Bretagne bezeichneten sich 43 % als römisch-katholisch, in der Île-de-France rund um Paris 34 %. Beim Gottesdienstbesuch kehrt sich das Bild um. Mindestens monatlich gingen in der Bretagne 10 %, im Elsass 17 % und in der Île-de-France 20 % zu einem Gottesdienst. Hier zählen alle Religionen mit.</p>
+ <button type="button" class="ktJump" data-ess="FRH0">Bretagne ↗</button>
+ <button type="button" class="ktJump" data-ess="FRF1">Elsass ↗</button>
+ <button type="button" class="ktJump" data-ess="FR10">Île-de-France ↗</button>
+ <p>Die regionalen Werte für Polen, Frankreich und Belgien sind Schätzungen aus sechs Runden des <a href="https://www.europeansocialsurvey.org/data-portal">European Social Survey (ESS) ↗</a> zwischen 2010 und 2024. Die Karte zeigt den Durchschnitt dieser Jahre. Für den Zeitvergleich in Polen stehen die erste und die letzte dieser Runden einander gegenüber.</p>
+ <details><summary>Was bedeutet Kirchenbindung hier?</summary><p>Die Karte zeigt je Land eine eigene Kennzahl. Deutschland und die Schweiz zählen Mitglieder zweier Kirchen, Dänemark die der Volkskirche. In Österreich, Tschechien und den Niederlanden geht es um Selbstauskünfte mit unterschiedlichen Fragen. Die Übersicht verwendet dieselbe Farbskala für alle Länder. Wegen unterschiedlicher Definitionen und Erhebungsjahre empfiehlt sich der Vergleich innerhalb eines Landes. Für Polen, Frankreich und Belgien wurden dieselben Fragen ausgewertet. Die Werte sagen für sich genommen nichts über die Häufigkeit des Gottesdienstbesuchs aus.</p>
+ <p>Für Deutschland wurden die Gemeindezahlen nach Region addiert und durch die jeweilige Gesamtbevölkerung geteilt. Kleine Abweichungen sind durch Rundung und statistische Geheimhaltung möglich. Für Luxemburg, Korsika und die fünf französischen Überseeregionen fehlt eine Regionalquote. Grau bedeutet fehlende Daten.</p>
+ <p>Die drei ESS-Karten zeigen Selbstauskünfte von Menschen ab 15 Jahren in Privathaushalten. Die Fragen betreffen die Zugehörigkeit zu einer Religion (rlgblg), die Konfession (rlgdnm) und den Gottesdienstbesuch ohne besondere Anlässe (rlgatnd). Der katholische Anteil bezieht auch Menschen ohne Religion in die Grundgesamtheit ein. Pro Frage zählen nur gültige Antworten. In Deutschland gelten die Angaben für Bundesländer, in der Schweiz für sieben Großregionen. Die übrigen Länder verwenden die dargestellten Regionen. Je nach Verfügbarkeit fließen drei bis sechs Runden ein. Für Dänemark verwenden wir nur die Runden 5 bis 7, da die Zuordnung der Regionen in Runde 9 unklar ist. Für Tschechien liegen die Runden 5 bis 9 vor, für Österreich 7 bis 9 und 11, für Bremen 5 bis 9. Die übrigen Schätzungen nutzen die Runden 5 bis 9 und 11. Die einzelnen Runden sind jeweils mit dem ESS-Gewicht pspwght gewichtet und gehen gleich stark in den Mittelwert ein. Bei kleinen Stichproben können die Werte stärker schwanken. Die Bretagne umfasst die Verwaltungsregion ohne Loire-Atlantique.</p></details>
  <h3>Zwei Wege, Kirchen zu zählen</h3>
  <p>Stell dir vor, du fährst in Vorpommern von Dorf zu Dorf. Zwischen den Kirchen liegen oft längere Wege. Vom eingezeichneten Dorfpunkt zum nächsten erfassten Kirchengebäude sind es im Mittel rund 1,7 Kilometer Luftlinie, in Thüringen etwa ein Kilometer. Zugleich leben in Vorpommern auf derselben Fläche weniger Menschen. Das erklärt, warum sich beim Wechsel zur Einwohnerzahl das Bild dreht.</p>
  <h3>In Schwaben lohnt der zweite Blick</h3>
@@ -380,13 +413,89 @@ function kirchtuerme(){
  page.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'})
  const menu=get('.ktRegion'),choice=get('.ktChoice'),svg=get('.ktMap')
  const metrics=['Kirchen je 100 km²','Kirchen je 10.000 Einwohner','Dörfer mit Kirche im Umkreis von 500 m','Mittlere Luftlinie zur nächsten Kirche','Kapellen je 100 Kirchen']
+ const faith={"DEF0": [45.3, 5.4, 39.9, 57.5], "DE60": [30.5, 8.5, 22.0, 39.6], "DE91": [54.3, 15.4, 38.9, 66.0], "DE50": [37.5, 8.9, 28.5, 51.1], "DEA1": [52.2, 32.0, 20.1, 64.3], "DEA2": [53.7, 37.6, 16.0, 66.0], "DEA3": [63.9, 45.0, 18.9, 75.8], "DEA4": [56.4, 23.2, 33.2, 68.4], "DEA5": [57.7, 30.6, 27.0, 69.4], "DE71": [49.8, 19.7, 30.1, 63.1], "DEB1": [63.2, 38.8, 24.4, 76.5], "DEB2": [71.3, 61.9, 9.4, 84.0], "DEB3": [56.5, 27.9, 28.6, 70.5], "DE14": [55.4, 27.8, 27.6, 68.0], "DE119": [64.1, 25.0, 39.1, 76.5], "DE12": [56.1, 32.4, 23.7, 70.1], "DE21": [51.1, 40.7, 10.3, 64.9], "DE22": [71.3, 64.7, 6.7, 84.8], "DE23": [73.2, 62.4, 10.9, 85.6], "DE24": [71.3, 35.4, 35.9, 83.0], "DE25": [57.6, 23.2, 34.4, 71.5], "DE26": [67.3, 50.7, 16.5, 81.1], "DE27": [61.5, 48.6, 12.9, 75.1], "DEC0": [66.7, 51.0, 15.7, 81.1], "DE30": [21.1, 7.6, 13.6, 28.1], "DE40": [16.6, 3.4, 13.2, 20.3], "DE803": [16.4, 3.2, 13.2, 20.4], "DE80L": [16.9, 3.0, 13.9, 20.7], "DED2": [19.9, 3.5, 16.4, 23.8], "DEE0": [13.8, 3.0, 10.8, 17.0], "DEG0": [26.1, 7.2, 18.9, 31.0], "CZ010": [11.6, 4.2], "CZ020": [8.2, 3.5], "CZ031": [12.0, 7.0], "CZ032": [8.2, 3.9], "CZ041": [6.8, 2.3], "CZ042": [5.0, 1.7], "CZ051": [6.6, 2.4], "CZ052": [9.2, 4.3], "CZ053": [12.1, 6.1], "CZ063": [20.9, 13.6], "CZ064": [19.3, 12.4], "CZ071": [14.5, 9.4], "CZ072": [27.6, 18.2], "CZ080": [17.8, 9.3], "AT11": [80.3, 65.5, 11.4, 2.7], "AT21": [77.2, 63.4, 7.4, 3.7], "AT12": [73.4, 58.1, 3.3, 2.9], "AT31": [73.4, 62.3, 3.2, 2.9], "AT32": [74.2, 57.5, 3.0, 5.0], "AT22": [71.7, 63.3, 3.2, 2.7], "AT33": [73.2, 66.2, 3.0, 3.1], "AT34": [68.3, 60.7, 2.5, 3.8], "AT13": [49.0, 31.8, 3.7, 11.2], "CH040": [53.4, 25.5, 28.0], "CH021": [68.2, 15.9, 52.3], "CH011": [57.1, 31.4, 25.7], "CH033": [55.6, 31.8, 23.8], "CH055": [65.2, 44.6, 20.7], "CH013": [56.5, 43.9, 12.6], "CH061": [70.1, 59.9, 10.2], "CH070": [68.2, 66.7, 1.5], "CH012": [82.0, 76.2, 5.8], "CH022": [75.0, 62.0, 13.0], "CH032": [54.5, 24.8, 29.6], "CH057": [64.6, 30.8, 33.9], "CH023": [52.8, 31.5, 21.3], "CH056": [78.8, 45.3, 33.5], "CH031": [26.3, 12.7, 13.5], "CH024": [65.4, 36.3, 29.1], "CH063": [71.7, 60.2, 11.6], "CH066": [62.3, 48.9, 13.5], "CH052": [56.5, 20.9, 35.6], "CH025": [84.5, 74.9, 9.6], "CH053": [72.1, 39.1, 32.9], "CH065": [75.6, 65.6, 10.0], "CH051": [67.2, 33.1, 34.1], "CH064": [79.0, 71.2, 7.8], "CH062": [83.1, 78.5, 4.6], "CH054": [72.1, 39.1, 32.9], "NL11": [31.6, 4.9, 18.7, 16.9], "NL12": [42.8, 6.6, 28.5, 19.4], "NL13": [38.1, 9.3, 23.9, 14.3], "NL21": [57.8, 23.3, 26.1, 23.6], "NL23": [44.8, 12.2, 15.5, 20.3], "NL22": [53.7, 21.6, 23.2, 19.7], "NL35": [45.6, 13.2, 20.3, 19.7], "NL32": [37.1, 16.3, 7.9, 11.0], "NL36": [47.8, 14.5, 18.2, 18.0], "NL34": [53.4, 16.1, 28.4, 25.3], "NL41": [61.2, 48.0, 5.6, 11.8], "NL42": [72.1, 64.5, 2.2, 13.2], "DK01": [58.8], "DK02": [75.5], "DK03": [77.2], "DK04": [76.9], "DK05": [81.0], "BE10": [61, 24, 30, 861, 857, 863], "BE21": [42, 32, 13, 1771, 1765, 1773], "BE22": [47, 38, 15, 968, 966, 969], "BE23": [40, 34, 12, 1352, 1350, 1352], "BE24": [38, 31, 13, 1029, 1026, 1029], "BE25": [39, 35, 11, 1268, 1265, 1271], "BE31": [42, 35, 13, 368, 368, 369], "BE32": [41, 32, 13, 1131, 1130, 1131], "BE33": [42, 33, 12, 979, 978, 979], "BE34": [40, 36, 13, 281, 280, 281], "BE35": [40, 37, 11, 443, 442, 444], "PL21": [93, 92, 80, 905, 905, 904], "PL22": [84, 82, 62, 1160, 1158, 1158], "PL41": [88, 87, 69, 816, 815, 812], "PL42": [85, 84, 54, 406, 405, 406], "PL43": [91, 91, 53, 275, 274, 269], "PL51": [86, 84, 59, 637, 637, 638], "PL52": [92, 91, 70, 241, 241, 239], "PL61": [87, 86, 64, 512, 510, 507], "PL62": [85, 83, 60, 338, 338, 339], "PL63": [87, 86, 67, 561, 559, 558], "PL71": [88, 88, 53, 755, 754, 756], "PL72": [94, 94, 72, 375, 375, 370], "PL81": [94, 93, 76, 568, 567, 568], "PL82": [96, 96, 90, 621, 619, 610], "PL84": [95, 87, 78, 309, 308, 310], "PL91": [87, 86, 65, 1313, 1308, 1301], "FR10": [57, 34, 20, 1630, 1623, 1638], "FRB0": [41, 34, 9, 490, 490, 492], "FRC1": [53, 41, 11, 319, 319, 320], "FRC2": [53, 39, 14, 218, 218, 217], "FRD1": [50, 42, 13, 282, 282, 283], "FRD2": [49, 41, 13, 336, 336, 336], "FRE1": [43, 36, 10, 697, 695, 699], "FRE2": [43, 35, 12, 375, 374, 375], "FRF1": [60, 40, 17, 367, 367, 368], "FRF2": [44, 39, 7, 227, 227, 228], "FRF3": [57, 50, 17, 470, 469, 471], "FRG0": [43, 39, 8, 695, 693, 696], "FRH0": [45, 43, 10, 691, 690, 691], "FRI1": [49, 44, 11, 642, 639, 643], "FRI2": [43, 39, 5, 175, 175, 176], "FRI3": [36, 33, 5, 369, 369, 371], "FRJ1": [47, 39, 11, 450, 449, 448], "FRJ2": [53, 44, 11, 619, 617, 620], "FRK1": [46, 40, 15, 276, 275, 275], "FRK2": [52, 39, 12, 1237, 1235, 1239], "FRL0": [52, 38, 11, 843, 841, 843]}
+ const notes={
+ DE:['Zensus 2022','Mitgliedschaft in den beiden großen Kirchen','Römisch-katholisch','Evangelisch','Die beiden öffentlich-rechtlichen Kirchen zusammen. Andere Gemeinschaften und Menschen ohne Konfession stehen in einer gemeinsamen Restgruppe. Aus den Gemeindezahlen summiert, mit kleinen Abweichungen durch statistische Geheimhaltung.','https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/Publikationen/Downloads-Publikationen/Sonderauswertungen/religionszugehoerigkeit_zenus2022_und_zensus2011_bundesland.xlsx?__blob=publicationFile&v=3'],
+ CH:['Schweiz · 2018','Mitgliedschaft in zwei Landeskirchen','Römisch-katholisch','Evangelisch-reformiert','Anteil an der Gesamtbevölkerung. Quelle ist die Zusammenstellung der kantonalen Kirchenstatistiken für 2018.','https://de.wikipedia.org/wiki/Religionen_in_der_Schweiz'],
+ DK:['Danmarks Statistik · 2024','Mitglieder der Folkekirke','','','Evangelisch-lutherische Volkskirche. Die Mitgliedschaft am 1. Januar wurde aus den Gemeinden der fünf damaligen Regionen ermittelt.','https://www.statbank.dk/KM6'],
+ AT:['Statistik Austria · 2021','Christliche Konfessionen insgesamt','Römisch-katholisch','Evangelisch A. B. und H. B.','Hochrechnung der Religionszugehörigkeit für die Gesamtbevölkerung. Die Auswahl unten zeigt drei der christlichen Konfessionen.','https://www.statistik.at/statistiken/bevoelkerung-und-soziales/bevoelkerung/weiterfuehrende-bevoelkerungsstatistiken/religionsbekenntnis'],
+ CZ:['Tschechischer Zensus · 2021','Mit religiöser Zugehörigkeit','Römisch-katholische Kirche','','Freiwillige Angabe einer Kirche, Religionsgemeinschaft oder Bewegung, bezogen auf alle Einwohner. Die engere katholische Angabe umfasst nur die explizit genannte Kirche. Fehlende Antworten bedeuten keine Konfessionslosigkeit.','https://scitani.gov.cz/religious-beliefs'],
+ NL:['CBS · 2015','Mit religiöser Zugehörigkeit','Römisch-katholisch','Protestantisch','Selbstauskunft ab 18 Jahren. Die Gesamtzahl umfasst alle Religionen. Für den protestantischen Anteil sind drei Gruppen zusammengefasst. Quelle sind die Tabellen 3.2.2 und 3.2.3.','https://www.cbs.nl/-/media/_pdf/2016/51/religie-regionaal-2010-2015.pdf']
+ }
+ const ess={"DEG0": [34, 6, 8, 758, 757, 758, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DE91": [69, 17, 19, 1410, 1407, 1410, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DE803": [28, 3, 7, 589, 588, 587, [5, 6, 7, 8, 9, 11], "Mecklenburg-Vorpommern", "2010–2023"], "DE80L": [28, 3, 7, 589, 588, 587, [5, 6, 7, 8, 9, 11], "Mecklenburg-Vorpommern", "2010–2023"], "DE40": [28, 4, 9, 892, 890, 892, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DE12": [68, 30, 21, 1824, 1820, 1830, [5, 6, 7, 8, 9, 11], "Baden-Württemberg", "2010–2023"], "DE14": [68, 30, 21, 1824, 1820, 1830, [5, 6, 7, 8, 9, 11], "Baden-Württemberg", "2010–2023"], "DE27": [69, 44, 25, 2399, 2397, 2399, [5, 6, 7, 8, 9, 11], "Bayern", "2010–2023"], "DE71": [66, 21, 21, 1061, 1059, 1060, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DED2": [27, 3, 10, 1366, 1365, 1365, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DEE0": [24, 5, 5, 791, 789, 791, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DE24": [69, 44, 25, 2399, 2397, 2399, [5, 6, 7, 8, 9, 11], "Bayern", "2010–2023"], "DE25": [69, 44, 25, 2399, 2397, 2399, [5, 6, 7, 8, 9, 11], "Bayern", "2010–2023"], "DE26": [69, 44, 25, 2399, 2397, 2399, [5, 6, 7, 8, 9, 11], "Bayern", "2010–2023"], "DE21": [69, 44, 25, 2399, 2397, 2399, [5, 6, 7, 8, 9, 11], "Bayern", "2010–2023"], "DE22": [69, 44, 25, 2399, 2397, 2399, [5, 6, 7, 8, 9, 11], "Bayern", "2010–2023"], "DE23": [69, 44, 25, 2399, 2397, 2399, [5, 6, 7, 8, 9, 11], "Bayern", "2010–2023"], "DE30": [43, 8, 14, 679, 677, 681, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DE50": [64, 6, 10, 96, 96, 96, [5, 6, 7, 8, 9], "", "2010–2019"], "DE60": [53, 10, 13, 239, 239, 240, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DEC0": [73, 52, 18, 141, 140, 140, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DEF0": [58, 4, 14, 531, 529, 533, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "DE119": [68, 30, 21, 1824, 1820, 1830, [5, 6, 7, 8, 9, 11], "Baden-Württemberg", "2010–2023"], "DEA1": [68, 34, 21, 3131, 3116, 3129, [5, 6, 7, 8, 9, 11], "Nordrhein-Westfalen", "2010–2023"], "DEA2": [68, 34, 21, 3131, 3116, 3129, [5, 6, 7, 8, 9, 11], "Nordrhein-Westfalen", "2010–2023"], "DEA3": [68, 34, 21, 3131, 3116, 3129, [5, 6, 7, 8, 9, 11], "Nordrhein-Westfalen", "2010–2023"], "DEA4": [68, 34, 21, 3131, 3116, 3129, [5, 6, 7, 8, 9, 11], "Nordrhein-Westfalen", "2010–2023"], "DEA5": [68, 34, 21, 3131, 3116, 3129, [5, 6, 7, 8, 9, 11], "Nordrhein-Westfalen", "2010–2023"], "DEB1": [64, 35, 19, 719, 716, 723, [5, 6, 7, 8, 9, 11], "Rheinland-Pfalz", "2010–2023"], "DEB2": [64, 35, 19, 719, 716, 723, [5, 6, 7, 8, 9, 11], "Rheinland-Pfalz", "2010–2023"], "DEB3": [64, 35, 19, 719, 716, 723, [5, 6, 7, 8, 9, 11], "Rheinland-Pfalz", "2010–2023"], "AT11": [87, 80, 28, 312, 311, 311, [7, 8, 9, 11], "", "2014–2023"], "AT12": [78, 71, 26, 1639, 1636, 1642, [7, 8, 9, 11], "", "2014–2023"], "AT13": [58, 36, 23, 1665, 1644, 1668, [7, 8, 9, 11], "", "2014–2023"], "AT21": [74, 59, 27, 532, 531, 532, [7, 8, 9, 11], "", "2014–2023"], "AT22": [76, 68, 20, 1266, 1261, 1262, [7, 8, 9, 11], "", "2014–2023"], "AT31": [67, 58, 21, 1520, 1515, 1518, [7, 8, 9, 11], "", "2014–2023"], "AT32": [73, 61, 15, 578, 578, 579, [7, 8, 9, 11], "", "2014–2023"], "AT33": [76, 63, 30, 701, 700, 700, [7, 8, 9, 11], "", "2014–2023"], "AT34": [79, 59, 37, 403, 403, 401, [7, 8, 9, 11], "", "2014–2023"], "BE10": [61, 24, 30, 861, 857, 863, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE21": [42, 32, 13, 1771, 1765, 1773, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE22": [47, 38, 15, 968, 966, 969, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "BE23": [40, 34, 12, 1352, 1350, 1352, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE24": [38, 31, 13, 1029, 1026, 1029, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "BE25": [39, 35, 11, 1268, 1265, 1271, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE31": [42, 35, 13, 368, 368, 369, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE32": [41, 32, 13, 1131, 1130, 1131, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE33": [42, 33, 12, 979, 978, 979, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE34": [40, 36, 13, 281, 280, 281, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "BE35": [40, 37, 11, 443, 442, 444, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "CH011": [52, 31, 20, 1558, 1551, 1558, [5, 6, 7, 8, 9, 11], "Genferseeregion", "2010–2024"], "CH012": [52, 31, 20, 1558, 1551, 1558, [5, 6, 7, 8, 9, 11], "Genferseeregion", "2010–2024"], "CH013": [52, 31, 20, 1558, 1551, 1558, [5, 6, 7, 8, 9, 11], "Genferseeregion", "2010–2024"], "CH021": [61, 21, 20, 2181, 2174, 2184, [5, 6, 7, 8, 9, 11], "Espace Mittelland", "2010–2024"], "CH022": [61, 21, 20, 2181, 2174, 2184, [5, 6, 7, 8, 9, 11], "Espace Mittelland", "2010–2024"], "CH023": [61, 21, 20, 2181, 2174, 2184, [5, 6, 7, 8, 9, 11], "Espace Mittelland", "2010–2024"], "CH024": [61, 21, 20, 2181, 2174, 2184, [5, 6, 7, 8, 9, 11], "Espace Mittelland", "2010–2024"], "CH025": [61, 21, 20, 2181, 2174, 2184, [5, 6, 7, 8, 9, 11], "Espace Mittelland", "2010–2024"], "CH031": [59, 25, 17, 1195, 1192, 1196, [5, 6, 7, 8, 9, 11], "Nordwestschweiz", "2010–2024"], "CH032": [59, 25, 17, 1195, 1192, 1196, [5, 6, 7, 8, 9, 11], "Nordwestschweiz", "2010–2024"], "CH033": [59, 25, 17, 1195, 1192, 1196, [5, 6, 7, 8, 9, 11], "Nordwestschweiz", "2010–2024"], "CH040": [62, 23, 18, 1396, 1394, 1399, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "CH051": [68, 34, 20, 1404, 1400, 1401, [5, 6, 7, 8, 9, 11], "Ostschweiz", "2010–2024"], "CH052": [68, 34, 20, 1404, 1400, 1401, [5, 6, 7, 8, 9, 11], "Ostschweiz", "2010–2024"], "CH053": [68, 34, 20, 1404, 1400, 1401, [5, 6, 7, 8, 9, 11], "Ostschweiz", "2010–2024"], "CH054": [68, 34, 20, 1404, 1400, 1401, [5, 6, 7, 8, 9, 11], "Ostschweiz", "2010–2024"], "CH055": [68, 34, 20, 1404, 1400, 1401, [5, 6, 7, 8, 9, 11], "Ostschweiz", "2010–2024"], "CH056": [68, 34, 20, 1404, 1400, 1401, [5, 6, 7, 8, 9, 11], "Ostschweiz", "2010–2024"], "CH057": [68, 34, 20, 1404, 1400, 1401, [5, 6, 7, 8, 9, 11], "Ostschweiz", "2010–2024"], "CH061": [67, 48, 22, 915, 914, 916, [5, 6, 7, 8, 9, 11], "Zentralschweiz", "2010–2023"], "CH062": [67, 48, 22, 915, 914, 916, [5, 6, 7, 8, 9, 11], "Zentralschweiz", "2010–2023"], "CH063": [67, 48, 22, 915, 914, 916, [5, 6, 7, 8, 9, 11], "Zentralschweiz", "2010–2023"], "CH064": [67, 48, 22, 915, 914, 916, [5, 6, 7, 8, 9, 11], "Zentralschweiz", "2010–2023"], "CH065": [67, 48, 22, 915, 914, 916, [5, 6, 7, 8, 9, 11], "Zentralschweiz", "2010–2023"], "CH066": [67, 48, 22, 915, 914, 916, [5, 6, 7, 8, 9, 11], "Zentralschweiz", "2010–2023"], "CH070": [59, 49, 20, 297, 296, 301, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "CZ010": [14, 12, 6, 1385, 1383, 1369, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ020": [15, 13, 8, 1241, 1241, 1237, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ031": [25, 23, 8, 677, 674, 673, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ032": [12, 11, 6, 615, 614, 614, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ041": [12, 10, 7, 329, 326, 324, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ042": [7, 5, 5, 909, 908, 908, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ051": [18, 15, 6, 475, 474, 475, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ052": [17, 12, 10, 596, 595, 598, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ053": [24, 21, 11, 555, 554, 558, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ063": [28, 24, 12, 533, 530, 525, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ064": [30, 25, 16, 1177, 1177, 1183, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ071": [22, 18, 12, 660, 659, 658, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ072": [35, 31, 16, 614, 614, 617, [5, 6, 7, 8, 9], "", "2011–2019"], "CZ080": [22, 19, 11, 1348, 1346, 1342, [5, 6, 7, 8, 9], "", "2011–2019"], "DK01": [45, 2, 10, 1249, 1248, 1248, [5, 6, 7], "", "2010–2015"], "DK02": [55, 1, 9, 644, 642, 646, [5, 6, 7], "", "2010–2015"], "DK03": [60, 1, 10, 1066, 1066, 1072, [5, 6, 7], "", "2010–2015"], "DK04": [60, 2, 13, 1208, 1207, 1210, [5, 6, 7], "", "2010–2015"], "DK05": [71, 0, 12, 543, 541, 543, [5, 6, 7], "", "2010–2015"], "NL11": [24, 2, 14, 333, 333, 333, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL12": [33, 6, 20, 455, 453, 455, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL13": [31, 5, 18, 367, 367, 367, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL21": [42, 15, 22, 790, 787, 791, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL22": [34, 12, 17, 1362, 1359, 1366, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL23": [39, 9, 26, 212, 212, 213, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL32": [27, 12, 11, 1658, 1654, 1659, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL34": [39, 9, 21, 270, 270, 270, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL35": [34, 10, 16, 805, 805, 805, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL36": [36, 8, 22, 2041, 2038, 2040, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL41": [31, 21, 10, 1581, 1580, 1584, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "NL42": [42, 38, 8, 748, 748, 748, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "PL21": [93, 92, 80, 905, 905, 904, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL22": [84, 82, 62, 1160, 1158, 1158, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL41": [88, 87, 69, 816, 815, 812, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL42": [85, 84, 54, 406, 405, 406, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL43": [91, 91, 53, 275, 274, 269, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "PL51": [86, 84, 59, 637, 637, 638, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL52": [92, 91, 70, 241, 241, 239, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL61": [87, 86, 64, 512, 510, 507, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL62": [85, 83, 60, 338, 338, 339, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL63": [87, 86, 67, 561, 559, 558, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL71": [88, 88, 53, 755, 754, 756, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL72": [94, 94, 72, 375, 375, 370, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL81": [94, 93, 76, 568, 567, 568, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL82": [96, 96, 90, 621, 619, 610, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL84": [95, 87, 78, 309, 308, 310, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "PL91": [87, 86, 65, 1313, 1308, 1301, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FR10": [57, 34, 20, 1630, 1623, 1638, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRB0": [41, 34, 9, 490, 490, 492, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRC1": [53, 41, 11, 319, 319, 320, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRC2": [53, 39, 14, 218, 218, 217, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "FRD1": [50, 42, 13, 282, 282, 283, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRD2": [49, 41, 13, 336, 336, 336, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRE1": [43, 36, 10, 697, 695, 699, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRE2": [43, 35, 12, 375, 374, 375, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRF1": [60, 40, 17, 367, 367, 368, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRF2": [44, 39, 7, 227, 227, 228, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRF3": [57, 50, 17, 470, 469, 471, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRG0": [43, 39, 8, 695, 693, 696, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRH0": [45, 43, 10, 691, 690, 691, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRI1": [49, 44, 11, 642, 639, 643, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRI2": [43, 39, 5, 175, 175, 176, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "FRI3": [36, 33, 5, 369, 369, 371, [5, 6, 7, 8, 9, 11], "", "2010–2023"], "FRJ1": [47, 39, 11, 450, 449, 448, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRJ2": [53, 44, 11, 619, 617, 620, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRK1": [46, 40, 15, 276, 275, 275, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRK2": [52, 39, 12, 1237, 1235, 1239, [5, 6, 7, 8, 9, 11], "", "2010–2024"], "FRL0": [52, 38, 11, 843, 841, 843, [5, 6, 7, 8, 9, 11], "", "2010–2024"]}
+ const hasSurvey=r=>!!ess[r.code]
+ const surveyNote=['European Social Survey','Religiöse Zugehörigkeit','Römisch-katholisch','Mindestens monatlich im Gottesdienst','Befragte ab 15 Jahren mit gültiger Antwort. Der Gottesdienstbesuch umfasst alle Religionen, ohne besondere Anlässe wie Hochzeiten und Beerdigungen.','https://www.europeansocialsurvey.org/data-portal']
+ for(const cc of ['PL','FR','BE'])notes[cc]=surveyNote
+ const context={
+ BE:['Belgien · Eurobarometer 2021','49 % bezeichneten sich als christlich, darunter 44 % der Bevölkerung als katholisch.','https://en.wikipedia.org/wiki/Religion_in_Belgium'],
+ LU:['Luxemburg · Eurobarometer 2021','53 % bezeichneten sich als christlich, darunter 46 % der Bevölkerung als katholisch.','https://en.wikipedia.org/wiki/Religion_in_Luxembourg'],
+ PL:['Polen · Volkszählung 2021','71,3 % der Gesamtbevölkerung gaben die lateinisch-katholische Kirche an. Die Frage war freiwillig.','https://en.wikipedia.org/wiki/Religion_in_Poland'],
+ FR:['Europäisches Frankreich · INSEE 2019/20','Unter den 18- bis 59-Jährigen bezeichneten sich 29 % als katholisch und 51 % als religionslos.','https://www.insee.fr/fr/statistiques/6793308?sommaire=6793391']
+ }
+ const highlights={
+ FRF1:'In Straßburg stehen das katholische Münster und die evangelische Thomaskirche nur wenige Gehminuten voneinander entfernt.',
+ FRF3:'In der Moselle gilt wie im Elsass ein eigenes Religionsrecht. Es umfasst auch die beiden protestantischen Kirchen und die jüdische Religionsgemeinschaft.',
+ FRJ1:'Die Cévennen sind ein Zentrum der französischen Hugenottengeschichte. Das Musée du Désert erinnert an die Zeit der Verfolgung.',
+ FRI3:'La Rochelle war eine der wichtigsten Festungen der französischen Protestanten.',
+ FRH0:'Bei den bretonischen Pardons ziehen katholische Gemeinden in Prozessionen zu ihren Kapellen.',
+ FRY5:'Mayotte ist mehrheitlich muslimisch. Ein Vergleich allein über Kirchengebäude erfasst hier nur einen kleinen Teil des religiösen Lebens.',
+ FRY4:'Auf La Réunion gehören katholische Kirchen, hinduistische Tempel und Moscheen zum Ortsbild.',
+ PL84:'Im Osten Podlachiens prägen auch orthodoxe Kirchen das Ortsbild. Ein Beispiel ist der Wallfahrtsberg Grabarka.',
+ PL51:'Die evangelischen Friedenskirchen in Jawor und Świdnica erinnern an die Zeit nach dem Dreißigjährigen Krieg.',
+ PL22:'Im Teschener Schlesien hat die lutherische Kirche bis heute eine besondere Stellung.',
+ BE10:'In Brüssel liegen die katholische Kathedrale St. Michael und St. Gudula und die protestantische Königliche Kapelle im selben Stadtzentrum.',
+ LU10:'Die Echternacher Springprozession erinnert jährlich an den Missionar Willibrord.'
+ }
+ const percent=v=>fmt(v)+' %'
+ function panel(r){
+  const box=get('.ktFaith')
+  box.replaceChildren()
+  const survey=hasSurvey(r)&&(metric>=6||notes[r.country]===surveyNote)
+  const v=survey?ess[r.code]:faith[r.code],meta=survey?surveyNote:notes[r.country]
+  const link=(title,url)=>{const a=make(box,'a','',title+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+  make(box,'strong','',r.name)
+  if(!v){
+   const [label,body,src]=context[r.country]
+   if(highlights[r.code])make(box,'p','',highlights[r.code])
+   make(box,'p','','Für diese Region liegt im Atlas keine eigene Quote vor.')
+   if(!r.code.startsWith('FRY')){
+    make(box,'small','','Überregionaler Vergleich · '+label)
+    make(box,'p','',body)
+    link('Quelle',src)
+   }
+   return
+  }
+  if(survey&&highlights[r.code])make(box,'p','',highlights[r.code])
+  if(survey&&v[7])make(box,'p','','Alle drei Angaben gelten für '+v[7]+' insgesamt. Für '+r.name+' weist der ESS keinen eigenen Wert aus.')
+  const combined=!survey&&['CH053','CH054'].includes(r.code)
+  make(box,'small','',meta[0]+(survey?' · '+v[8]:'')+(combined?' · beide Appenzell zusammen':''))
+  const row=(text,n,style)=>{
+   const bar=make(box,'div','ktRate')
+   make(bar,'span','',text)
+   make(bar,'b','',survey?n+' %':percent(n))
+   const track=make(bar,'i','')
+   const fill=make(track,'i','')
+   fill.style.width=n+'%';fill.style.background=style
+  }
+  row(meta[1],v[0],'#095d4c')
+  if(meta[2])row(meta[2],v[1],'#956038')
+  if(meta[3])row(meta[3],v[2],survey?'#785486':'#42679e')
+  if(!survey&&r.country==='AT')row('Orthodox',v[3],'#785486')
+  if(!survey&&r.country==='NL')row('Mindestens monatlich im Gottesdienst',v[3],'#785486')
+  if(!survey&&r.country==='DE')make(box,'p','','2011 waren es '+percent(v[3])+' in beiden Kirchen zusammen. Bis 2022 sank der Anteil um '+fmt(v[3]-v[0])+' Prozentpunkte.')
+  make(box,'p','',meta[4])
+  if(survey)make(box,'small','','Mittel aus '+v[6].length+' ESS-Runden ('+v[6].join(', ')+'). Gültige Antworten in der Reihenfolge oben · '+v.slice(3,6).join(' / ')+'. Kleine Unterschiede können zufällig sein.')
+  if(survey&&Math.min(...v.slice(3,6))<150)make(box,'p','','Sehr kleine Stichprobe. Diese Schätzung ist besonders unsicher.')
+  if(!survey&&hasSurvey(r))btn(box,'ktJump','Gottesdienstbesuch im ESS · '+ess[r.code][2]+' %'+(ess[r.code][7]?' ('+ess[r.code][7]+')':''),()=>{metric=7;draw();get('.ktGrid').scrollIntoView({block:'start'})})
+  link('Quelle und Daten',meta[5])
+ }
  const country=get('.ktCountry')
  const countries={DE:'Deutschland',BE:'Belgien',DK:'Dänemark',FR:'Frankreich',LU:'Luxemburg',NL:'Niederlande',AT:'Österreich',PL:'Polen',CH:'Schweiz',CZ:'Tschechien'}
  const fmt=(n,d=1)=>n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})
- const val=(v,m)=>v==null?'–':fmt(v,m===3?2:1)+(m===2?' %':m===3?' km':'')
+ const val=(v,m)=>v==null?'–':fmt(v,m>=6?0:m===3?2:1)+(m===2||m>=5?' %':m===3?' km':'')
  const scope=r=>r.code.startsWith('FRY')?r.code:r.country
  const palette=['#d9efdd','#a9dbc2','#63b798','#247e69','#06473e']
- const stops=[[4,7,10,15],[3,5,8,12],[25,40,55,70],[.5,1,1.5,2.5],[10,25,50,100]]
+ const stops=[[4,7,10,15],[3,5,8,12],[25,40,55,70],[.5,1,1.5,2.5],[10,25,50,100],[20,40,60,80],[10,30,45,75],[10,15,25,60],[30,45,60,80]]
  const groupsByCountry=Object.entries(countries).map(([code,name])=>[code,name,regions.map((r,i)=>i).filter(i=>regions[i].country===code).sort((a,b)=>regions[a].name.localeCompare(regions[b].name,'de'))])
  let selected=3,metric=0
  country.add(new Option('Alle Länder','all'))
@@ -395,7 +504,7 @@ function kirchtuerme(){
   const group=document.createElement('optgroup')
   group.label=name
   for(const i of ids){
-   if(i)group.append(new Option(regions[i].name,i))
+   group.append(new Option(regions[i].name,i))
   }
   menu.append(group)
  }
@@ -404,12 +513,25 @@ function kirchtuerme(){
   choice.add(new Option(['Kirchen je 100 km²','Kirchen je 10.000 Einwohner','Dörfer mit Kirche bis 500 m','Mittlere Entfernung in km','Kapellen je 100 Kirchen'][i],i))
   return btn(get('.ktRows'),'ktMetric','',()=>{metric=i;draw()})
  })
+ choice.add(new Option('Kirchenbindung (%)',5))
+ choice.add(new Option('Römisch-katholisch · ESS (%)',6))
+ choice.add(new Option('Gottesdienst ≥ monatlich · ESS (%)',7))
+ choice.add(new Option('Religiöse Zugehörigkeit · ESS (%)',8))
+ page.querySelectorAll('[data-ess]').forEach(button=>button.onclick=()=>{
+  selected=regions.findIndex(r=>r.code===button.dataset.ess)
+  country.value=scope(regions[selected]);metric=7;draw()
+  get('.ktGrid').scrollIntoView({block:'start'})
+  country.focus({preventScroll:true})
+ })
+ get('.ktCompare').onclick=()=>{
+  metric=5;selected=regions.findIndex(r=>r.code==='DE26');country.value='all';draw()
+  get('.ktGrid').scrollIntoView({block:'start'})
+ }
  const marks=regions.map(({name,path,center:[x,y]},i)=>{
   svg.insertAdjacentHTML('beforeend','<g tabindex="0" role="button"><title></title><path fill-rule="evenodd" d="'+path+'"/><text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle"></text></g>')
   const mark=svg.lastElementChild
   mark.onclick=()=>{
-   if(!i){country.value='DE';if(regions[selected].country!=='DE')selected=3}
-   else selected=i
+   selected=i
    draw()
   }
   mark.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mark.onclick()}}
@@ -419,8 +541,16 @@ function kirchtuerme(){
   const broad=Number(get('.ktBroad').checked)
   const data=regions.map(r=>r.stats[broad])
   menu.value=selected;choice.value=metric
-  const values=data.map(r=>r.values[metric])
+  const values=metric>=6?regions.map(r=>ess[r.code]?.[metric===8?0:metric-5]??null):metric===5?regions.map(r=>faith[r.code]?.[0]??null):data.map(r=>r.values[metric])
   const active=regions[selected]
+  panel(active)
+  const local=get('.ktLocal')
+  local.hidden=metric>=6||active.country!=='DE'||selected===0
+  if(active.country==='DE')local.innerHTML='Thüringen · Zensus 2022<br><b>26,1 %</b> zusammen · 18,9 % evangelisch · 7,2 % katholisch<br>2011 waren es 31,0 %.'
+  get('.ktFaith').hidden=false
+  get('.ktRows').hidden=selected===0
+  get('.ktSummary').hidden=false
+  get('.ktHead strong').textContent=selected===0?'Region':'Thüringen';
   const thresholds=stops[metric]
   const legend=get('.ktScale')
   legend.replaceChildren()
@@ -451,18 +581,30 @@ function kirchtuerme(){
    const [cx,cy]=r.center
    const show=(i===selected||!i||r.km>unit*unit*1100)&&!written.some(([a,b])=>Math.abs(a-cx)<42*unit&&Math.abs(b-cy)<17*unit)
    if(show)written.push(r.center)
-   label.textContent=show?(values[i]==null?'–':fmt(values[i],metric===3?2:1)):''
+   label.textContent=show?(values[i]==null?'–':fmt(values[i],metric>=6?0:metric===3?2:1)):''
    label.style.fontSize=(unit*12)+'px'
    label.style.strokeWidth=(unit*3)+'px'
    label.setAttribute('fill',bin>=3?'white':'#102e25')
    label.setAttribute('stroke',color)
-   const info=r.name+' · '+countries[r.country]+' · '+val(values[i],metric)
+   const info=r.name+' · '+(metric>=6&&ess[r.code]?.[7]?'Wert für '+ess[r.code][7]:countries[r.country])+' · '+val(values[i],metric)
    g.setAttribute('aria-label',info);g.querySelector('title').textContent=info
    g.setAttribute('aria-pressed',i===selected)
   }
   if(!svg.contains(document.activeElement)){svg.append(marks[0],marks[selected])}
-  get('.ktRead').textContent=active.name+' · '+countries[active.country]+' · '+val(values[selected],metric)
+  get('.ktRead').textContent=active.name+' · '+(metric>=6&&ess[active.code]?.[7]?'Wert für '+ess[active.code][7]:countries[active.country])+' · '+val(values[selected],metric)
   get('.ktHint').textContent='Orange zeigt die Auswahl, die dunkle Linie Thüringen. Grau bedeutet fehlende Dorfwerte.'+(country.value==='all'?' Für kleinere Regionen ein Land wählen.':'')
+  if(metric===5){
+   const info=faith[active.code]&&notes[active.country]
+   const overview=country.value==='all'
+   const detail=info?info[1]+' · '+info[0]+'.':'Keine Regionalquote für diese Auswahl.'
+   get('.ktHint').textContent=detail+(overview?' Grau markiert Regionen ohne Quote. Definitionen und Jahre unterscheiden sich je Land.':'')+' Orange zeigt die Auswahl.'
+   if(!info&&!overview&&!regions.some(r=>inView(r)&&faith[r.code]))legend.replaceChildren()
+  }else if(metric>=6){
+   const sample=ess[active.code]
+   const scopeNote=sample?.[7]?'Wert für '+sample[7]+' insgesamt. ':''
+   get('.ktHint').textContent=scopeNote+(sample?'ESS · '+sample[8]+' · '+sample[6].length+' Runden. ':'Keine ESS-Daten für diese Auswahl. ')+'Deutschland nach Bundesländern, Schweiz nach Großregionen. Zeiträume variieren. '+(metric===7?'Alle Religionen, ohne besondere Anlässe. ':'')+'Grau bedeutet fehlende Daten. Orange zeigt die Auswahl.'
+   if(!group.some(hasSurvey))legend.replaceChildren()
+  }
   rows.forEach((row,m)=>{
    const top=Math.max(data[0].values[m],data[selected].values[m])||1
    row.setAttribute('aria-pressed',m===metric)
@@ -471,7 +613,7 @@ function kirchtuerme(){
   })
   get('.ktSummary').textContent=active.name+' · '+fmt(data[selected].n,0)+' '+(broad?'Gebäude':'Kirchen')+' und '+fmt(active.caps,0)+' Kapellen. '+(active.v?'In '+fmt(data[selected].h,0)+' von '+fmt(active.v,0)+' Dörfern liegt ein Treffer im Umkreis von 500 Metern.'+(active.v<20?' Nur wenige Dorfpunkte sind erfasst.':''):'Hier sind keine Dorfpunkte erfasst.')
   get('.ktCounts').replaceChildren()
-  for(const i of [0,selected]){
+  for(const i of new Set([0,selected])){
    const r=regions[i]
    make(get('.ktCounts'),'p','',r.name+' · '+fmt(r.km,0)+' km² · '+fmt(r.pop,0)+' Einwohner · '+fmt(data[i].n,0)+' Gebäude · '+fmt(r.caps,0)+' Kapellen · '+(r.v?fmt(data[i].h,0)+' von '+fmt(r.v,0)+' Dörfern mit Treffer':'keine Dorfpunkte'))
   }
@@ -495,7 +637,10 @@ function kirchtuerme(){
  jump('CH056','Graubünden',2)
  jump('AT33','Tirol',2)
  choice.onchange=()=>{metric=Number(choice.value);draw()}
- menu.onchange=()=>{selected=Number(menu.value);country.value=scope(regions[selected]);draw()}
+ menu.onchange=()=>{selected=Number(menu.value)
+  const target=scope(regions[selected])
+  if(metric<5||country.value!=='all'||target.startsWith('FRY'))country.value=target
+  draw()}
  country.onchange=()=>{
   if(country.value==='all'&&regions[selected].code.startsWith('FRY'))selected=3
   if(country.value!=='all'&&scope(regions[selected])!==country.value){
@@ -507,15 +652,62 @@ function kirchtuerme(){
  get('.ktBroad').onchange=draw
  if(params.get('thema')==='kirchtuerme'){
   const pos=regions.findIndex(r=>r.code===params.get('region'))
-  if(pos>0){
+  if(pos>=0){
    selected=pos
    const c=scope(regions[pos])
    country.value=params.get('land')==='all'&&!c.startsWith('FRY')?'all':c
   }
-  if(/^[0-4]$/.test(params.get('wert')))metric=Number(params.get('wert'))
+  if(/^[0-8]$/.test(params.get('wert')))metric=Number(params.get('wert'))
   get('.ktBroad').checked=params.get('optionen')==='1'
  }
- featureButton(()=>shareFeature('kirchtuerme',get('h2').textContent+' · '+regions[selected].name,{region:regions[selected].code,land:country.value,wert:metric,optionen:+get('.ktBroad').checked}))
+ function mapGraphic(){
+  const canvas=document.createElement('canvas')
+  canvas.width=1200;canvas.height=630
+  const c=canvas.getContext('2d'),r=regions[selected],sample=ess[r.code]
+  const dark='#103d35',light='#edf5ee',orange='#f46622'
+  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+  function write(txt,x,y,size,color=dark,width=510,weight=700){
+   c.fillStyle=color
+   c.font=weight+' '+size+'px system-ui, sans-serif'
+   if(c.measureText(txt).width>width)c.font=weight+' '+Math.floor(size*width/c.measureText(txt).width)+'px system-ui, sans-serif'
+   c.fillText(txt,x,y,width)
+  }
+  rect(0,0,1200,630,light)
+  rect(0,0,580,630,dark)
+  write('THÜRINGER DORFKIRCHEN',44,62,23,'#a4edcf')
+  write('Im Land der tausend Kirchtürme',44,109,29,'white')
+  rect(44,144,480,2,'#468074')
+  write(choice.selectedOptions[0].text.replace(' · ESS',''),44,211,33,'#c0f1d8')
+  write(r.name,44,292,52,'white',490)
+  const value=get('.ktRead').textContent.split(' · ').pop()
+  write(value==='–'?'Keine Daten':value,40,405,96,'white',490)
+  const detail=metric>=6?(sample?.[7]?'Wert für '+sample[7]:countries[r.country]):metric===5?(notes[r.country]?.[1]||countries[r.country]):get('.ktBroad').checked?'Weitere Gottesdienststätten mitgezählt':countries[r.country]
+  write(detail,44,458,26,'#c0f1d8',490,500)
+  const source=metric>=6?(sample?'ESS · '+sample[8]+' · '+sample[6].length+' Runden':'Keine regionale ESS-Schätzung'):metric===5?(notes[r.country]?.[0]||'Regionalvergleich'):'© OpenStreetMap-Mitwirkende · ODbL'
+  write(source,44,538,21,'white',495,550)
+  write('thueringer-dorfkirchen.github.io',44,585,22,'#a4edcf',500,500)
+  const box=svg.viewBox.baseVal,scale=Math.min(570/box.width,452/box.height)
+  c.save()
+  c.translate(890,245);c.scale(scale,scale);c.translate(-box.x-box.width/2,-box.y-box.height/2)
+  c.lineJoin='round'
+  for(const g of svg.querySelectorAll('g')){
+   if(g.style.display==='none')continue
+   const el=g.querySelector('path'),path=new Path2D(el.getAttribute('d'))
+   c.fillStyle=el.getAttribute('fill');c.fill(path,'evenodd')
+   c.strokeStyle=g===marks[selected]?orange:el.getAttribute('stroke')
+   c.lineWidth=(g===marks[selected]?4:1.2)/scale;c.stroke(path)
+  }
+  c.restore()
+  const ticks=Array.from(get('.ktScale').children)
+  ticks.forEach((t,i)=>{
+   rect(613+i*113,490,105,14,palette[i])
+   write(t.textContent,615+i*113,534,20,dark,102)
+  })
+  write('Orange · Auswahl     Grau · keine Daten',614,571,19,dark,545,550)
+  write('Grenzen © Eurostat GISCO'+(metric>=6?'   ·   Erhebungsjahre variieren':metric===5?'   ·   Definitionen variieren':''),614,602,17,dark,550,450)
+  return canvas
+ }
+ featureButton(()=>shareFeature('kirchtuerme',get('h2').textContent+' · '+regions[selected].name,{region:regions[selected].code,land:country.value,wert:metric,optionen:+get('.ktBroad').checked},mapGraphic()))
  draw()
  const resize=new ResizeObserver(()=>{
   if(!page.isConnected)return resize.disconnect()
@@ -595,7 +787,12 @@ function home(){
   for(const s of rest)card(grid,s)
  }
  results()
- requestAnimationFrame(()=>chips.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'}))
+ requestAnimationFrame(()=>{
+  const active=chips.querySelector('[aria-pressed=true]')
+  if(!active)return
+  const dx=active.getBoundingClientRect().left-chips.getBoundingClientRect().left
+  chips.scrollLeft+=Math.min(dx,0)+Math.max(dx+active.offsetWidth-chips.clientWidth,0)
+ })
 }
 function restore(){
  home()
@@ -604,10 +801,10 @@ function restore(){
 const sharing=make(document.body,'dialog','')
 sharing.id='storySharing'
 sharing.setAttribute('aria-labelledby','storyShareHeading')
-function shareFeature(slug,headline,state){
+function shareFeature(slug,headline,state,graphic){
  const query=new URLSearchParams()
  for(const [k,v] of Object.entries(state))if(v!==''&&v!=null)query.set(k,v)
- shareStory({path:'spur/'+slug+'/'+(query.size?'?'+query:''),headline,place:'Thüringer Dorfkirchen'})
+ shareStory({graphic,path:'spur/'+slug+'/'+(query.size?'?'+query:''),headline,place:'Thüringer Dorfkirchen'})
 }
 function shareSelection(mapView=false,entry=null){
  const slug=mode==='DDR'?'ddr':mode==='Archiv'?'archiv':'auswahl'
@@ -624,18 +821,36 @@ function shareStory(s){
  const url=new URL(s.path,location.origin).href
  const title=s.headline+' · '+s.place
  const row=make(sharing,'div','shareBar')
- make(row,'h2','','Geschichte teilen').id='storyShareHeading'
+ make(row,'h2','',s.graphic?'Karte teilen':'Geschichte teilen').id='storyShareHeading'
  btn(row,'','×',()=>sharing.close()).setAttribute('aria-label','Schließen')
  const image=make(sharing,'img','')
  image.alt=title
  image.onerror=()=>{image.hidden=true}
- image.src=new URL('card.jpg',url).href
+ if(!s.graphic)image.src=new URL('card.jpg',url).href
  const options=make(sharing,'div','shareOptions')
  const status=make(sharing,'div','shareResult')
  status.setAttribute('role','status')
  const link=make(sharing,'input','')
+ if(s.graphic){
+  const filename='dorfkirchen-karte.png'
+  const png=s.graphic.toDataURL('image/png')
+  image.src=png
+  const save=make(options,'a','','Karte speichern')
+  save.href=png;save.download=filename
+  if(navigator.share&&navigator.canShare){
+   const bytes=Uint8Array.from(atob(png.split(',')[1]),ch=>ch.charCodeAt(0))
+   const file=new File([bytes],filename,{type:'image/png'})
+   const payload={files:[file],text:title+'\n'+url}
+   if(!navigator.canShare(payload))delete payload.text
+   if(navigator.canShare(payload))btn(options,'','Karte teilen',async()=>{
+    try{await navigator.share(payload)}
+    catch(e){if(e.name!=='AbortError')status.textContent='Bitte speichere die Karte und füge sie als Bild ein.'}
+   })
+  }
+  make(sharing,'p','','Für X die Karte speichern und als Bild anhängen. Der X-Link allein teilt die Übersicht.').style.fontSize='14px'
+ }
  link.type='url';link.readOnly=true;link.value=url;link.setAttribute('aria-label','Link zur Geschichte');link.onclick=()=>link.select()
- const x=make(options,'a','','Auf X teilen')
+ const x=make(options,'a','',s.graphic?'Link auf X teilen':'Auf X teilen')
  x.target='_blank';x.rel='noopener noreferrer'
  x.href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:title,url})
  btn(options,'','Link kopieren',async()=>{
