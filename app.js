@@ -172,7 +172,10 @@ function render(){
    const card=document.createElement('button')
    card.dataset.index=i
    card.innerHTML='<img loading="lazy" alt=""><span><b></b><small></small></span><em></em>'
-   card.firstChild.src='img/'+d.id+'-small.webp'
+   const preview=card.firstChild
+   preview.decoding='async'
+   preview.onerror=()=>{preview.onerror=null;preview.src='img/'+d.id+'-small.webp'}
+   preview.src='img/'+d.id+'-gallery.webp'
    card.querySelector('b').textContent=d.name
    card.querySelector('small').textContent=[info.title,info.code].filter(Boolean).join(' · ')
    card.lastChild.textContent=a.length+(a.length===1?' Foto':' Fotos')
