@@ -359,27 +359,32 @@ const openSearch=(()=>{
 const search=$('search')
 let visible=[],nearby=[]
 function normal(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')}
-function fit(){
+function fit(keepView=false){
+ const centerBefore=keepView===true&&map.getCenter()
  map.invalidateSize({pan:false})
  const term=normal(search.value.trim())
  visible=Array.from(groups.values()).filter(a=>filterSite(photos[a[0]],term))
- nearby=[]
- if(term && visible.length===1){
+ // Search narrows the book and frames the results. Keep the rest of the map navigable.
+ const hits=new Set(visible)
+ nearby=term?Array.from(groups.values()).filter(a=>!hits.has(a)&&filterSite(photos[a[0]],'')):[]
+ const context=[]
+ if(term&&visible.length===1){
   const center=photos[visible[0][0]].p
-  nearby=Array.from(groups.values())
-   .filter(a=>a!==visible[0] && filterSite(photos[a[0]],''))
-   .map(a=>({a,meters:map.distance(center,photos[a[0]].p)}))
+  context.push(...nearby.map(a=>({a,meters:map.distance(center,photos[a[0]].p)}))
    .filter(entry=>entry.meters<=15000)
-   .sort((a,b)=>a.meters-b.meters).map(entry=>entry.a)
+   .sort((a,b)=>a.meters-b.meters).slice(0,4).map(entry=>entry.a))
  }
  window.updatePlate?.(visible)
  filterRows(visible)
  grid.scrollTop=0
- const storyBounds=visible.concat(nearby.slice(0,4)).map(a=>photos[a[0]].p)
+ const storyBounds=visible.concat(context).map(a=>photos[a[0]].p)
  storyBounds.push(...openSearch.update(term,window.trailMatch||(typeFilter.value&&typeFilter.value!=='Dorfkirche')))
  if(window.storyPoint)storyBounds.push(window.storyPoint)
  $('empty').hidden=!!storyBounds.length
- if(storyBounds.length){
+ if(centerBefore){
+  if(!map.getCenter().equals(centerBefore))map.setView(centerBefore,map.getZoom(),{animate:false,reset:true})
+ }
+ else if(storyBounds.length){
   const narrow=map.getSize().x<600
   map.fitBounds(storyBounds,{paddingTopLeft:[narrow?35:60,Math.min(map.getSize().y*.44,narrow?105:128)],paddingBottomRight:[narrow?38:65,openSearch.padding()],maxZoom:storyBounds.length===1?16:18,animate:false})
  }
@@ -388,11 +393,11 @@ function fit(){
 function draw(){
  markers.splice(0).forEach(m=>m.remove())
  const w=map.getSize().x<600?48:64
- const piles=[]
+ const piles=[],hits=new Set(visible)
  for(const a of visible.concat(nearby)){
   const at=map.latLngToLayerPoint(photos[a[0]].p)
   const near=piles.find(p=>p.at.distanceTo(at)<w+12)
-  if(near && nearby.length && near.items[0]===visible[0])continue
+  if(near && !hits.has(a) && hits.has(near.items[0]))continue
   if(near)near.items.push(a)
   else piles.push({at,items:[a]})
  }
@@ -408,7 +413,7 @@ function draw(){
   btn.title=items.map(g=>names[g[0]]+' · '+siteInfo(photos[g[0]]).title).join(', ')
   btn.setAttribute('aria-label',many?items.length+' Orte vergrößern':names[first]);btn.dataset.site=photos[first].group;btn.sites=items
   if(nearby.length){
-   const hit=a===visible[0]
+   const hit=hits.has(a)
    btn.classList.add(hit?'matchPin':'nearPin')
    if(!hit)btn.setAttribute('aria-label','In der Nähe · '+btn.getAttribute('aria-label'))
   }
@@ -431,8 +436,12 @@ function draw(){
  window.highlightPlate?.()
 }
 map.on('zoomend',draw)
-search.oninput=fit
-window.addEventListener('resize',fit)
+function searchInput(event){
+ // Backspacing through shorter prefixes must not zoom out before the last character.
+ fit(!search.value.trim()||!!event?.inputType?.startsWith('delete'))
+}
+search.oninput=searchInput
+window.addEventListener('resize',()=>{map.invalidateSize({pan:false});draw()})
 
 function thumbnail(img,id){
  img.dataset.photo=id
