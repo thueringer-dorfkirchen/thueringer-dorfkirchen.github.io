@@ -471,7 +471,7 @@ function enlarge(on){
 }
 jacket.onclick=()=>enlarge(!book.classList.contains('enlarged'))
 book.onclose=()=>enlarge(false)
-})()</script><script src="./mobil.js?v=atlas7"></script><style>#spuren .spPage button.trailTile{box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr) 24px;align-items:center;width:100%;margin:0 0 12px;padding:14px 18px;min-height:84px;gap:14px;border:0;border-radius:16px;background:#dcefe4;color:#103e36;text-align:left;cursor:pointer;white-space:normal}
+})()</script><script src="./mobil.js?v=buch79-1"></script><style>#spuren .spPage button.trailTile{box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr) 24px;align-items:center;width:100%;margin:0 0 12px;padding:14px 18px;min-height:84px;gap:14px;border:0;border-radius:16px;background:#dcefe4;color:#103e36;text-align:left;cursor:pointer;white-space:normal}
 #spuren .spPage button.trailTile svg{width:26px;height:26px;color:#116854}
 #spuren .spPage button.trailTile span{font:700 clamp(17px,2.1vw,21px)/1.22 system-ui;letter-spacing:-.03em}
 #spuren .spPage button.trailTile small{display:block;color:#126856;letter-spacing:.11em;text-transform:uppercase;font:700 11px/1.35 system-ui;margin:0 0 4px}
@@ -497,13 +497,219 @@ main.listing #grid #euBanner:not([hidden]){display:flex;align-items:center;justi
  }
  configure(page.querySelector('.ktEntry'),'Deutschland und seine Nachbarn','Im Land der tausend Kirchtürme','M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17')
  configure(page.querySelector('.fvEntry:not(.ktEntry)'),'Thüringen und seine Nachbarn','Ein Dorf. Eine Kirche. Warum eigentlich?','M3 4h18v3H3z M3 11h10v3H3z M3 18h15v3H3z')
+ window.book79Entry(page)
  const book=page.querySelector('.ein79')
+ travel.after(book)
  if(book)configure(book,book.querySelector('small').textContent,'Auf den Spuren von 1979','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15')
  configure(travel,'Europa · Bildband und Karte','Über den Tellerrand','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20')
  configure(features[0],'MDR und Kirchenzeitung','50 Geschichten aus den Medien','M5 4h17v15q0 2-2 2H4q-2 0-2-2V9h3v10 M9 8h9 M9 12h9 M9 16h6')
  configure(features[1],'Thüringen in der DDR','Kirchen hinter dem Eisernen Vorhang','M3 21h18 M5 21V10l4-7 4 7v11 M13 12l6 3v6 M9 3V1 M7 2h4 M9 12v2')
 }
-</script><link rel="stylesheet" href="europa/album.css?v=1"><script src="europa/album.js?v=1"></script><script src="spuren.js?v=c86d3d0e86f8"></script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=6714a4f9dd3d"></script><script>;(()=>{
+</script><link rel="stylesheet" href="europa/album.css?v=1"><script src="europa/album.js?v=1"></script><style>
+#jahr79,.ein79,.link79{--fir:#123f36;--red:#b6402e;--line:#dce6e1;color:var(--fir);font:15px/1.45 system-ui,sans-serif}
+#jahr79{width:min(1200px,96vw);height:min(910px,94dvh);max-width:100vw;max-height:100dvh;background:#fff;overflow:hidden;padding:0;border:none;border-radius:20px;margin:auto}
+#jahr79[open]{display:grid;grid-template-rows:auto auto 1fr}
+#jahr79::backdrop{background:#0b211f99}
+#jahr79 [hidden]{display:none!important}
+#jahr79 button,#jahr79 input{color:inherit;font:inherit;border:none;border-radius:9px;padding:10px 12px;background:#eff4f1;min-height:42px}
+#jahr79 button,.ein79,.link79{cursor:pointer}
+#jahr79 button:hover{background:#deede7}
+#jahr79 .jhead,.ein79{display:flex;align-items:center;gap:16px;padding:18px 22px}
+#jahr79 .jhead{background:#113d34;color:white}
+#jahr79 .jhead img,.ein79 img{width:53px;height:73px;object-fit:cover;box-shadow:0 3px 9px #0003;border-radius:3px;flex-shrink:0}
+#jahr79 .jhead h2{color:white;font:680 clamp(19px,2.4vw,30px)/1.1 system-ui;letter-spacing:-.04em;margin:0 0 6px}
+#jahr79 .jhead small{color:#d5eae2;display:block;font-size:13px}
+#jahr79 progress{display:block;width:100%;height:6px;border:0;border-radius:6px;overflow:hidden;margin-top:8px;appearance:none;background:#ffffff30;accent-color:#7be2b8}
+#jahr79 progress::-webkit-progress-bar{background:transparent}
+#jahr79 progress::-webkit-progress-value{background:#7be2b8}
+#jahr79 .jhead button{margin-left:auto;background:#ffffff1a;border-radius:50%;font-size:23px;padding:0;width:42px;flex:none}
+#jahr79 .jbar{display:flex;gap:8px;padding:12px 18px;align-items:center;border-bottom:1px solid var(--line)}
+#jahr79 .jbar input{flex:1;min-width:0;font-size:16px}
+#jahr79 .jbar button{font-weight:600;font-size:14px;white-space:nowrap}
+#jahr79 .jbar button[aria-pressed=true]{background:var(--fir);color:white}
+#jahr79 .jdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#107d61;box-shadow:0 0 0 1px white;margin-right:8px}
+#jahr79 .jdot.open{background:var(--red)}
+#jahr79 .jbody{min-height:0;display:grid;grid-template-columns:310px 1fr;position:relative}
+#jlist{overflow:auto;overscroll-behavior:contain}
+#jahr79 #jlist button{display:flex;align-items:center;width:100%;text-align:left;background:white;border-radius:0;border-bottom:1px solid var(--line);padding:13px 15px}
+#jahr79 #jlist button:is(:hover,[aria-current=true]){background:#e5f4ed}
+#jlist small{margin-left:auto;color:#59716b}
+#jlist .jdot{flex:none}
+#jmap{height:100%;width:100%;background:#e8efe7;z-index:0}
+#jahr79 .jcanvas{position:relative;min-width:0;min-height:0}
+#jahr79 .jpin{border:2px solid white;box-shadow:0 1px 5px #18352dc0;background:#087354;border-radius:50%}
+#jahr79 .jpin.open{background:var(--red)}
+#jahr79 .jpin.active{outline:3px solid #142c27;outline-offset:1px}
+#jmap.dense79 .jpin:not(.active){border-width:1.5px;width:11px!important;height:11px!important;margin:-5.5px!important}
+#jahr79 .jpin:before{content:'';position:absolute;inset:-6px}
+#jinfo{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:min(470px,94%);padding:17px 19px;background:white;border-radius:16px;box-shadow:0 6px 26px #123c3644;max-height:58%;overflow:auto;overscroll-behavior:contain}
+#jinfo h3{margin:4px 0 0;font:700 23px/1.2 system-ui;letter-spacing:-.04em}
+#jinfo small{font-weight:640}
+#jinfo p,.link79 p{margin:9px 0;font-size:15px;line-height:1.45}
+#jinfo .jlinks{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:14px;font-weight:600}
+#jahr79 #jalbum{background:var(--fir);color:white}
+#jinfo a{color:#106456}
+#jahr79 #jhide{float:right;padding:0;width:38px;font-size:22px}
+#jahr79 #jfit{position:absolute;top:10px;right:10px;background:white;box-shadow:0 2px 6px #0002;font-size:14px}
+#jahr79 #jswitch{display:none}
+#jahr79 #jempty{position:absolute;inset:30% auto auto 50%;transform:translateX(-50%);padding:16px;border-radius:14px;background:white;box-shadow:0 4px 16px #0002;text-align:center;min-width:220px}
+#jahr79 .jcount{padding:10px 15px;font-size:12px;color:#51665f;background:#f7f9f8}
+#origin .ein79,#spuren .ein79,.link79{border:none;text-align:left;width:100%;background:#f9f3ea;border-radius:13px;margin:0 0 15px;padding:12px 15px}
+#origin .ein79 img,#spuren .ein79 img{width:38px;height:52px}
+.ein79 span{flex:1}.ein79 strong,.ein79 small{display:block}.ein79 strong{font-size:17px;letter-spacing:-.025em}.ein79 small{font-size:13px}
+#churchLabel .link79{margin:14px 0;display:block}.link79 svg{width:19px;height:19px;vertical-align:middle;margin-right:7px}.link79 strong{color:#8f3323;font-size:14px}
+@media(max-width:760px){
+ #jahr79{height:100dvh;width:100vw;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ #jahr79 .jhead{padding:12px;gap:11px}#jahr79 .jhead img{width:42px;height:58px}#jahr79 .jhead h2{font-size:18px}#jahr79 .jhead small{font-size:12px}
+ #jahr79 .jbar{display:grid;grid-template-columns:auto 1fr 1.5fr;gap:6px;padding:8px}
+ #jahr79 .jbar input{grid-column:1/3;width:100%}#jahr79 #jswitch{display:block;grid-column:3;grid-row:1}
+ #jahr79 .jbar button{font-size:13px;padding:8px 5px}
+ #jahr79 .jbody{grid-template-columns:100%;grid-template-rows:100%}
+ #jahr79:not(.listing79) #jlist,#jahr79.listing79 .jcanvas{display:none}
+ #jinfo{padding:14px;max-height:65%}
+}
+@media(max-height:500px){
+ #jahr79 .jhead img,#jahr79 progress{display:none}#jahr79 .jhead{padding:4px 12px}
+ #jahr79 .jhead h2{margin:0;font-size:17px}#jahr79 .jbar{padding:4px 8px}
+ #jinfo{max-height:90%;bottom:5%}
+}
+#albumHeading{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+body #albumHeading #name{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+body #albumHeading #saveAlbum{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;margin:0;background:#edf4ef;color:#164c40}
+body #saveAlbum svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
+body #saveAlbum[aria-pressed=true] svg{fill:currentColor}
+body #saveAlbum:disabled{opacity:.55}
+body #saveNote[data-busy]{color:#37685c}
+#churchLabel button.link79{white-space:normal;height:auto}
+</style>
+<dialog id="jahr79" aria-labelledby="jtitel">
+<div class="jhead"><img src="original-cover.jpg" alt="Dorfkirchen in Thüringen"><div><h2 id="jtitel">Auf den Spuren von 1979</h2><small id="jstat"></small><progress id="jprogress" aria-label="Fotografierte Buchorte"></progress></div><button aria-label="Buchkarte schließen" id="jexit">×</button></div>
+<div class="jbar"><input id="jfind" type="search" placeholder="Buchort oder Kirche …" aria-label="Buchorte durchsuchen"><button id="jswitch">Liste</button>
+<button data-j="all"></button><button data-j="open"></button><button data-j="done"></button></div>
+<div class="jbody">
+<div id="jlist"></div>
+<div class="jcanvas"><div id="jmap" aria-label="Buchorte auf der Karte"></div><button id="jfit">Übersicht</button>
+<div id="jinfo" hidden><button id="jhide" aria-label="Details schließen">×</button><small id="jpage"></small><h3 id="jplace"></h3><div id="jchurch"></div><p id="jnote"></p><div class="jlinks"><button id="jalbum">Fotos</button><a id="japple" target="_blank" rel="noopener">Apple Karten</a><a id="jgoogle" target="_blank" rel="noopener">Google Maps</a></div></div></div>
+<div id="jempty" hidden>Kein Buchort gefunden<br><button id="jreset">Zurücksetzen</button></div>
+</div></dialog>
+<script>
+;(()=>{
+const rows=[{"n":"Allendorf","t":"Heilig-Kreuz-Kirche","p":[50.655776,11.157042],"page":137,"note":"Der Schnitzaltar aus der Zeit um 1430 überstand den Abbruch der alten Kirche. Hintzenstern beschreibt ihn im Eisenacher Museum.","key":458},{"n":"Altenbergen","t":"Immanuelkirche","p":[50.836881,10.628044],"page":137,"note":"Auf dem Johannesberg erinnert seit 1811 ein steinerner Kandelaber an die verschwundene Johanneskirche. Seine drei Flammen stehen für drei Konfessionen.","key":null},{"n":"Altengönna","t":"Dorfkirche Altengönna","p":[50.979592,11.563489],"page":137,"note":"Hinter den Flügeln des kleinen Annenaltars begegnen sich drei Generationen. Maria hält Jesus ihrer Mutter Anna entgegen.","key":521},{"n":"Aschara","t":"Sankt Petri","p":[51.056466,10.682088],"page":138,"note":"Eine Glocke in Form eines Bienenkorbs sollte im Ersten Weltkrieg eingeschmolzen werden. Ein Glockengießer aus Apolda rettete sie.","key":null},{"n":"Bedheim","t":"St. Kilian","p":[50.390872,10.651808],"page":138,"note":"Für die Orgel über dem Triumphbogen führt ein Steg über den Dachboden. Er verbindet das Schwalbennest mit der Hauptorgel.","key":null},{"n":"Bettenhausen","t":"Zum Heiligen Kreuz","p":[50.556834,10.284105],"page":138,"note":"Vier kleine Türmchen umgeben die Spitze des Kirchturms. Sein hölzerner Aufbau sitzt auf einem mittelalterlichen Unterbau.","key":null},{"n":"Bibra","t":"St. Leo · Grabfeld","p":[50.469769,10.437984],"page":139,"note":"In Bibra im Grabfeld stiftete der Würzburger Bischof Lorenz von Bibra Kunst für seine Heimatkirche. Die Altäre führen in die Werkstatt Tilman Riemenschneiders.","key":null},{"n":"Braunsdorf","t":"St. Nikolaus · bei Oberpöllnitz","p":[50.734126,11.913328],"page":139,"note":"Auf dem Dachboden der Kirche bei Oberpöllnitz fand sich eine geschnitzte Johannesfigur. Sie gehörte wohl zu einer Kreuzigungsgruppe.","key":null},{"n":"Breitungen","t":"St. Michael · Herrenbreitungen","p":[50.758596,10.339431],"page":139,"note":"In Breitungen verlief eine Grenze mitten durch den Ort. Die Werra trennte Frauen- und Herrenbreitungen, deren Kirchen unterschiedlichen Landeskirchen angehörten.","key":null},{"n":"Brüheim","t":"Sankt Vitus","p":[51.000455,10.584613],"page":140,"note":"Der romanische Taufstein diente zeitweise als Brunnentrog. Als er zurückkam, bekam er einen neuen Fuß.","key":null},{"n":"Burgk","t":"Schlosskapelle Burgk","p":[50.5535425,11.7156042],"page":140,"note":"1743 stellte Gottfried Silbermann eine Orgel in der Schlosskapelle auf. Hier feierten auch Forstleute und Beschäftigte der Domäne Gottesdienst.","key":1115},{"n":"Burkhardtroda","t":"St. Anna","p":[50.894817,10.233739],"page":140,"note":"An die ältere Annenkapelle erinnert ein Stein mit einer Bitte an die heilige Anna. Er trägt die Jahreszahl 1505.","key":null},{"n":"Creuzburg","t":"Liboriuskapelle","p":[51.04918,10.252538],"page":141,"note":"An der alten Werrabrücke steht eine Kapelle für Reisende. Ihre Wandbilder erzählen unter anderem vom Leben der heiligen Elisabeth.","key":null},{"n":"Crock","t":"Pfarrkirche St. Veit","p":[50.457383,10.884122],"page":141,"note":"Wer zur Kirche wollte, musste auf den Irmelsberg steigen. Aus siebzehn Orten kamen hier einst die Menschen zum Gottesdienst zusammen.","key":null},{"n":"Darnstedt","t":"Dorfkirche Darnstedt","p":[51.079817,11.611328],"page":141,"note":"Bei der Erneuerung zum zweihundertjährigen Bestehen halfen laut Bildband ungefähr achtzig Gemeindemitglieder mit.","key":1052},{"n":"Dienstädt","t":"St. Sebastian","p":[50.789091,11.504972],"page":141,"note":"Vier Jahre lang sammelte das Dorf für seinen Flügelaltar. Auch als in der Umgebung Bilder aus Kirchen entfernt wurden, blieb er in Dienstädt.","key":816},{"n":"Dorndorf","t":"St. Peter · Dorndorf an der Saale","p":[51.004603,11.673261],"page":141,"note":"Bei der Restaurierung der Peterskirche an der Saale kamen die Farben von 1727 zum Vorschein. Eine Signatur verriet sogar den Maler.","key":null},{"n":"Dornheim","t":"St. Bartholomäi","p":[50.835108,10.991294],"page":142,"note":"Am 17. Oktober 1707 heirateten Johann Sebastian Bach und Maria Barbara Bach in der Bartholomäuskirche.","key":null},{"n":"Dosdorf","t":"Sankt Otmar","p":[50.797894,10.914644],"page":142,"note":"Unter der Kanzel taucht Jona aus dem Maul eines Wals auf. Die geschnitzte Figur trägt die Kanzel auf dem Kopf.","key":null},{"n":"Ebersdorf","t":"St. Christophorus","p":[50.485212,11.667018],"page":142,"note":"Der Bildband stellt der Dorfkirche den hellen Saal der Brüdergemeine gegenüber. Dort leitete der Liturg die Versammlung von einem Tisch am Fenster.","key":null},{"n":"Eckstedt","t":"Sankt Stephanus","p":[51.070324,11.147598],"page":142,"note":"Ein schmaler Zwischenbau verbindet den älteren Turm mit einem achteckigen Kirchenraum. Im Grundriss ist der Wechsel der Formen gut zu erkennen.","key":null},{"n":"Elxleben","t":"St. Peter und Paul","p":[50.866029,11.056858],"page":143,"note":"Beim Säubern des Orgelprospekts entdeckte man 1972 eine Bleistiftsignatur. Sie führt zum Erfurter Orgelbauer Volckland.","key":null},{"n":"Espenfeld","t":"Sankt Crucis","p":[50.810704,10.893238],"page":143,"note":"Die hohe Mauer schützte einst den Kirchhof. Ein Balken ließ sich aus der Mauer quer vor die Tür schieben.","key":null},{"n":"Finsterbergen","t":"Dreifaltigkeitskirche","p":[50.834029,10.588264],"page":143,"note":"Drei in Apolda gegossene Glocken kamen 1959 in den Turm. Jede erhielt ihre eigene Aufgabe für Sonntag, Gebet oder Taufe.","key":null},{"n":"Friesau","t":"St. Leonhard","p":[50.49754,11.639759],"page":144,"note":"An einem Kelch von 1509 ist die Kette des heiligen Leonhard so fein gearbeitet, dass sich ihre winzigen Glieder bewegen lassen.","key":null},{"n":"Gelmeroda","t":"Kirche Gelmeroda (Feiningerkirche)","p":[50.950201,11.300233],"page":144,"note":"Lyonel Feininger griff den schiefen Turm immer wieder auf. Der Bildband verweist auf ein Gemälde von 1921 und zeigt auch einen Holzschnitt.","key":9},{"n":"Georgenthal","t":"St. Elisabeth","p":[50.829605,10.659635],"page":144,"note":"Georg Spalatin wurde 1505 Novizenlehrer im Kloster Georgenthal. Später vermittelte er zwischen Martin Luther und dem kursächsischen Hof.","key":null},{"n":"Goldbach","t":"St. Peter","p":[50.994517,10.657915],"page":145,"note":"Die Jahreszahl 1578 am Südportal erzählt nur einen Teil der Geschichte. Schon im Mittelalter stand hier eine Peterskirche.","key":null},{"n":"Graba","t":"Gertrudiskirche","p":[50.655437,11.35852],"page":145,"note":"1773 verschwand der Schnitzaltar aus dem Chor. Seine Figuren lagen teils auf dem Dachboden, bis der Altar 1940 wieder an seinen Platz kam.","key":527},{"n":"Gräfentonna","t":"St. Peter und Paul","p":[51.092546,10.729233],"page":145,"note":"Der Kreuzaltar reiste von Grimmenthal über die Gothaer Schlosskirche nach Gräfentonna. So blieben zwölf Reliefs erhalten.","key":null},{"n":"Gräfenwarth","t":"St. Martin","p":[50.529435,11.751569],"page":145,"note":"Die Orgel von 1776 stammt aus der Werkstatt Christian Ernst Friedericis. Bei der Renovierung 1968 sicherte man ihre ursprüngliche Farbgebung.","key":670},{"n":"Gräfinau-Angstedt","t":"St. Maria","p":[50.69941,11.020906],"page":146,"note":"Gräfinau und Angstedt bildeten schon eine politische Gemeinde, als sie noch verschiedenen Landeskirchen angehörten.","key":null},{"n":"Griesheim","t":"Dorfkirche Maria Magdalena","p":[50.752918,11.039861],"page":146,"note":"Am Nordportal lohnt ein Blick unter den Bogen. Der Steinmetz formte dort aus einem Stab und schräg abzweigenden Linien einen Baum.","key":null},{"n":"Gröben","t":"Dorfkirche Gröben","p":[50.88604,11.682269],"page":146,"note":"1649 wurde hier der Pfarrerssohn Samuel Rodigast getauft. Später schrieb er das Lied „Was Gott tut, das ist wohlgetan“.","key":958},{"n":"Großkochberg","t":"St. Michael","p":[50.774677,11.356825],"page":146,"note":"Auf Seite 107 steht Maria neben Michael, der einen Teufel unter sich hält. Die geschnitzten Figuren überragen den Rand ihres Schreins.","key":357},{"n":"Großrudestedt","t":"St. Albanus","p":[51.092755,11.099173],"page":146,"note":"Am Altar steht in lateinischer Sprache, wann er vollendet wurde. Das Datum fällt auf das Fest des Apostels Thomas im Jahr 1487.","key":null},{"n":"Gumpelstadt","t":"Georgskirche","p":[50.838927,10.292056],"page":147,"note":"Die Kanzel wechselte ihre Stütze. Vom alten Rundpfeiler blieb laut Bildband ein Teil als Unterbau der Taufe erhalten.","key":null},{"n":"Gumperda","t":"St. Peter und Paul","p":[50.809746,11.523376],"page":147,"note":"Beim Entfernen einer Kalkschicht kam 1967 über dem Südportal ein Hase zum Vorschein. Er sitzt im Bild des Paradiesbaums.","key":35},{"n":"Haufeld","t":"St. Christophorus","p":[50.803341,11.274719],"page":147,"note":"Als man 1930 die Malereien freilegte, kamen Himmel und Hölle zum Vorschein. Im Gewölbe ziehen Teufel die Verdammten fort.","key":0},{"n":"Heilsberg","t":"St. Bonifatius","p":[50.766492,11.266422],"page":148,"note":"Eine örtliche Sage schreibt Bonifatius die Entdeckung einer heilenden Quelle zu. Der Bildband verbindet sie mit der früheren Wallfahrt.","key":null},{"n":"Herpf","t":"St. Johannis Kirche","p":[50.577309,10.3311],"page":148,"note":"Die Mauer um den Kirchhof schützte früher das ganze Dorf. Der Turm sicherte die Straße von Meiningen nach Frankfurt.","key":null},{"n":"Illsitz","t":"Dorfkirche Illsitz","p":[50.934634,12.371771],"page":148,"note":"Die Decke trägt Bemalungen von 1705. Das Taufgestell entstand gut ein Jahrhundert später aus mehreren kunstvoll verbundenen Teilen.","key":null},{"n":"Kettmannshausen","t":"St. Nicolai","p":[50.768855,10.976897],"page":148,"note":"Auf dem Dach sitzt ein kleiner Turm, dessen Bau die Gemeinde 1768 mit einer Sammlung vorbereitete. Die Glocke stammt noch aus dem Mittelalter.","key":null},{"n":"Kirchhasel","t":"St. Ursula","p":[50.730574,11.394886],"page":149,"note":"Der runde Turm war wohl zunächst ein Wehrbau. Die dicken Mauern unten unterscheiden sich deutlich vom später aufgesetzten Mauerwerk.","key":684},{"n":"Kirschkau","t":"Jesuskirche","p":[50.604592,11.886733],"page":149,"note":"Ein ovaler Saal bildet den Mittelpunkt der Kirche. Vier rechteckige Anbauten nehmen unter anderem Altar, Orgel und Vorhalle auf.","key":null},{"n":"Kleinfahner","t":"Sankt Veit","p":[51.037812,10.848245],"page":149,"note":"Die frühere Wallfahrtskapelle war baufällig geworden. Ihr Nachfolger fiel so groß aus, dass fast das ganze Dorf darin Platz fand.","key":null},{"n":"Kleingestewitz","t":"Dorfkirche Kleingestewitz","p":[51.076732,11.75478],"page":149,"note":"Im Mauerwerk der Apsis erkennt man noch die verschlossenen Rundbogenfenster. Der Buchort liegt heute in Sachsen-Anhalt.","key":null},{"n":"Klosterlausnitz","t":"Klosterkirche Bad Klosterlausnitz","p":[50.914853,11.869443],"page":150,"note":"Beim Wiederaufbau ab 1863 blieben die alten Ostteile stehen. Der Entwurf für den Westen stammte vom preußischen Konservator Ferdinand von Quast.","key":null},{"n":"Kloster Veßra","t":"Klosterkirche St. Marien","p":[50.49144,10.644009],"page":150,"note":"Ein Brand machte die Kirche 1939 zur Ruine. In der erhaltenen Kapelle der Henneberger Grafen legte man 1963 romanische Malereien frei.","key":null},{"n":"Kulm","t":"Sankt Georg","p":[50.507244,11.751742],"page":150,"note":"Zur Weihe von 1223 überliefert eine Urkunde sogar die Reliquien im Altar. Der Bildband gibt den lateinischen Text wieder.","key":null},{"n":"Langenberg","t":"Pfarrkirche Gera-Langenberg","p":[50.920151,12.052861],"page":150,"note":"Unter einer Übermalung fand ein Restaurator 1927 den versilberten Hintergrund des Altars der vierzehn Nothelfer.","key":null},{"n":"Langenleuba-Niederhain","t":"Evangelische Dorfkirche St. Nikolai","p":[50.96005,12.608343],"page":151,"note":"Über dem Altar schwebt ein Engel mit einem Spruchband. Die Kanzel selbst erhebt sich unmittelbar hinter dem Altartisch.","key":null},{"n":"Langenschade","t":"Dorfkirche Langenschade","p":[50.701951,11.400853],"page":151,"note":"Von der älteren Kirche blieb der geschnitzte Körper eines Gekreuzigten erhalten. Die Arme und die Füße fehlen.","key":349},{"n":"Lauscha","t":"Stadtkirche St. Marien","p":[50.477572,11.160056],"page":151,"note":"Als die alte Kirche zu klein wurde, entstand am Hang ein Neubau. Die Orgel reiste 1911 auf der Bahn aus Ludwigsburg an.","key":227},{"n":"Leutra","t":"St. Nikolaus","p":[50.86983,11.565381],"page":152,"note":"Diese Kirche ziert die Vorderseite des Schutzumschlags. Kleine Schlitze im Turm und die frühere Umfassungsmauer erinnern an ihren Wehrcharakter.","key":1137},{"n":"Linderbach","t":"Unserer lieben Frauen","p":[50.979472,11.099869],"page":152,"note":"Ein Relief am Altar zeigt Ursula und ihre Gefährtinnen in einem Schiff. Der Schnitzer gab jeder der kleinen Figuren einen eigenen Gesichtsausdruck.","key":null},{"n":"Lippersdorf","t":"St. Nikolaus","p":[50.82901,11.796281],"page":152,"note":"Die geschnitzten Figuren fanden bei der Restaurierung neue Gehäuse. Ein Zettel im Turmknopf verriet, wer 1718 die Emporenbilder gemalt hatte.","key":635},{"n":"Marksuhl","t":"Sankt Hubertus","p":[50.913675,10.202619],"page":152,"note":"Nach dem Beschuss im April 1945 erhielt die Kirche 1948 ein neues Dach. Die Arbeit am Innenraum folgte erst Jahre später.","key":null},{"n":"Meckfeld","t":"Martinskirche Meckfeld","p":[50.851736,11.436783],"page":153,"note":"Eine lateinische Inschrift datiert den Altar auf den Magdalenentag 1503. Der Bildband beschreibt ihn damals im Weimarer Schlossmuseum.","key":674},{"n":"Mellenbach","t":"Katharinenkirche · Mellenbach-Glasbach","p":[50.59853,11.104704],"page":153,"note":"Die alte Kirche wurde 1888 abgerissen. Auf der Brust des Engels am Taufgestell erkennt man ein Gesicht, das an Johannes den Täufer erinnert.","key":86},{"n":"Mellingen","t":"St. Georg","p":[50.942622,11.395271],"page":153,"note":"Über den beiden Zifferblättern der Turmuhr sitzt ein kleines Dach. Im Inneren tragen zwei Engel den Deckel des Taufbeckens.","key":null},{"n":"Merkendorf","t":"Dorfkirche Merkendorf","p":[50.689758,11.971108],"page":153,"note":"Der Unterbau des Taufgestells erinnert an den Fuß eines Kelchs. Er stammt noch aus der Bauzeit der Kirche von 1772.","key":null},{"n":"Mihla","t":"St. Martin","p":[51.077272,10.333708],"page":153,"note":"Auf den Flügeln des alten Schnitzaltars sind Szenen aus der Passion zu sehen. Als Vorlagen dienten Kupferstiche Martin Schongauers.","key":500},{"n":"Möhra","t":"Lutherkirche","p":[50.862203,10.255843],"page":154,"note":"In der Heimat der Familie Luther öffnet eine gemalte Architektur die Holzdecke scheinbar zum blauen Himmel.","key":null},{"n":"Molsdorf","t":"St. Trinitatis","p":[50.901059,10.95954],"page":154,"note":"Beim Schloss ließ der Landdrost eine Kirche bauen, deren Kanzel, Orgel und Emporen aufeinander abgestimmt sind. Die Taufe steht mitten im Raum.","key":null},{"n":"Neckeroda","t":"Dorfkirche Neckeroda","p":[50.811875,11.335193],"page":154,"note":"Zwischen Apsis und Langhaus erhebt sich der Turm direkt über dem Chor. Die halbrunde Apsis ist noch romanisch.","key":3},{"n":"Nennsdorf","t":"St. Bonifatius","p":[50.889626,11.541519],"page":154,"note":"Die halbrunde Apsis hat denselben Radius wie die ausgegrabene Apsis einer Vorgängerkirche von St. Michael in Jena.","key":null},{"n":"Neudietendorf","t":"Kirchensaal der Brüdergemeine","p":[50.912479,10.911646],"page":154,"note":"Nach langen Verhandlungen durften die Herrnhuter eine Gemeinde gründen. Ihren Kirchensaal bauten sie 1779 und 1780 zusammen mit dem Pfarrhaus.","key":null},{"n":"Neunhofen","t":"Kirche Neunhofen","p":[50.727268,11.715907],"page":155,"note":"Ein Schnitzaltar stand lange hinten auf der Empore. Bei der Renovierung um 1970 bekam er einen neuen Platz am Triumphbogen.","key":345},{"n":"Niebra","t":"Erlöserkirche","p":[50.820304,12.113119],"page":155,"note":"Auf den Rückseiten der Altarflügel erscheinen die Verkündigung und die Geburt Jesu. Über dem Schrein spielen Engel Musik.","key":null},{"n":"Oberndorf","t":"St. Nicolai · Arnstadt","p":[50.819004,10.976499],"page":155,"note":"Der Bildband beschreibt eine frühe Glasmalerei mit dem heiligen Nikolaus. Das Original befand sich damals in Eisenach, in der Kirche eine Kopie.","key":null},{"n":"Oberhasel","t":"Dorfkirche Oberhasel","p":[50.735499,11.377992],"page":156,"note":"Der Ort gehörte einst zu einem anderen Herzogtum als das benachbarte Kirchhasel. Der Schnitzaltar stammt aus einer Saalfelder Werkstatt.","key":null},{"n":"Oberweißbach","t":"Hoffnungskirche","p":[50.583493,11.142848],"page":156,"note":"Der Turm neigte sich zum Kirchenschiff. Um ihn zu sichern, hoben Bauleute ihn 1843 mit vier Winden um 36 Zentimeter an.","key":42},{"n":"Oberwellenborn","t":"Dorfkirche Oberwellenborn","p":[50.661473,11.457074],"page":156,"note":"Oben auf dem Altar musizieren zwei Engel. In den Flügeln des Schreins stehen die Heiligen in zwei Reihen übereinander.","key":466},{"n":"Oßmannstedt","t":"St. Peter","p":[51.01885,11.430953],"page":157,"note":"Der Renaissance-Taufstein trägt sechzehn Engelsköpfe. Auf einem Schild am Becken hinterließ der Künstler sein Monogramm.","key":337},{"n":"Osthausen","t":"St. Jakobus","p":[50.852755,11.101524],"page":157,"note":"In der halbrunden Apsis blieb ältere Bausubstanz erhalten. Der Kanzelaltar von 1849 trennt diesen Bereich vom Kirchenschiff.","key":null},{"n":"Paulinzella","t":"Klosterruine Paulinzella","p":[50.702950900000005,11.105300100000001],"page":157,"note":"Eine Witwe namens Paulina gründete das Kloster. Die Ruine wurde ab 1806 freigelegt und in den 1960er Jahren gesichert.","key":171},{"n":"Posterstein","t":"Burgkirche Posterstein","p":[50.863219,12.253173],"page":157,"note":"Ein Kreuzigungsbild aus der Werkstatt Lucas Cranachs hing lange verborgen hinter dem Altar. Eine Kopie nahm später seinen Platz ein.","key":777},{"n":"Rabis","t":"Dorfkirche Rabis","p":[50.896197,11.671025],"page":158,"note":"Auf dem Dachboden fand sich ein Teil eines Schnitzaltars. Eine der Figuren blickt aus der dargestellten Familie heraus und stützt den Kopf auf die Hand.","key":1143},{"n":"Reichenbach","t":"Dorfkirche bei Marktgölitz","p":[50.566667,11.375774],"page":158,"note":"Unter dem Mantel der Madonna suchen Menschen aus verschiedenen Ständen Schutz. Auf einer Seite knien Bürger und Bauern.","key":null},{"n":"Rohr","t":"Michaeliskirche","p":[50.578233,10.499295],"page":158,"note":"Unter der Kirche liegt eine frühe Krypta. Ihr Umgang führt zu mehreren kleinen, gewölbten Nischen.","key":null},{"n":"Rottenbach","t":"St. Jacobus","p":[50.689031,11.163979],"page":159,"note":"Auf den Flügeln des Altars aus der Zeit um 1498 stehen die drei Könige. Darüber spielen zwei Engel auf ihren Instrumenten.","key":514},{"n":"Saalborn","t":"Dorfkirche Saalborn","p":[50.891551,11.325504],"page":159,"note":"1885 entdeckte der Berkaer Pfarrer Richard Bürkner ein romanisches Kreuz in einer Ecke des Turms. Auf der Rückseite sieht man das Lamm Gottes.","key":696},{"n":"Schaala","t":"Wehrkirche Schaala","p":[50.715016,11.293617],"page":159,"note":"Der Turm trägt Zinnen und kleine Ecktürme. Zum Jubiläum des Orts half die Gemeinde bei der Erneuerung der Kirche.","key":1122},{"n":"Schmieden","t":"Dorfkirche Schmieden","p":[50.796158,11.379578],"page":160,"note":"Die überdachte Außentreppe führt zur Empore. Seite 106 zeigt den Aufgang, der beim Umbau von 1734 seine heutige Form erhielt.","key":null},{"n":"Schönau vor dem Walde","t":"Sankt Georg","p":[50.857633,10.638024],"page":160,"note":"An der Decke sind Szenen aus dem Leben Jesu zu sehen. An den Emporen erzählen die Bilder von Propheten und Aposteln.","key":null},{"n":"Schöndorf","t":"St. Stephanus · Weimar","p":[51.014416,11.342525],"page":160,"note":"Das Stahlkreuz in der Weimarer Stephanuskirche erinnert an den Pfarrer Paul Schneider und seine Predigten im Konzentrationslager Buchenwald.","key":null},{"n":"Schüptitz","t":"Wehrkirche Schüptitz","p":[50.731407,12.018492],"page":160,"note":"Der Turm dient zugleich als Chor. Sein vorspringendes Holzgeschoss ruht auf Balken, die von außen sichtbar sind.","key":null},{"n":"Schwarzburg","t":"Talkirche","p":[50.642424,11.194343],"page":160,"note":"Der Turm drohte 1969 einzustürzen. Die kleine Gemeinde errichtete daraufhin einen neuen Turm und finanzierte drei Bronzeglocken.","key":71},{"n":"Seebach","t":"Dorfkirche Seebach","p":[50.913115,10.425521],"page":161,"note":"Der Arzt Johannes Dicel stiftete den Kirchenbau. Auf einem Bild im Inneren wiegt ein kleines Kreuz die andere Schale einer Apothekerwaage auf.","key":null},{"n":"Siebleben","t":"St. Helena","p":[50.942855,10.743192],"page":161,"note":"Der Schriftsteller Gustav Freytag erwarb 1851 ein Landhaus in Siebleben. Hier arbeitete er an seinen Bildern aus der deutschen Vergangenheit.","key":null},{"n":"Siegelbach","t":"Sankt Remigius","p":[50.801543,10.934251],"page":161,"note":"An der Südseite des Turms ragen Wasserspeier hervor. Sie verraten, dass der Wehrgang früher unter freiem Himmel lag.","key":null},{"n":"Sirbis","t":"St. Valentin","p":[50.80944,12.049458],"page":161,"note":"Eine Pietà aus der Zeit um 1420 wurde in einem jüngeren Kirchenbau bewahrt. Maria hält ihren Sohn auf dem Schoß.","key":null},{"n":"Stedten","t":"St. Elisabeth · Erfurt","p":[50.928135,10.981566],"page":161,"note":"Im Inneren der kleinen Kirche bei Erfurt verbindet eine Rokokoausstattung Kanzel, Altar und Empore.","key":null},{"n":"Steinbrücken","t":"Kirche Steinbrücken","p":[50.696697,11.759818],"page":162,"note":"Nach dem Brand von 1963 bekam die neue Kirche eine besondere Uhr. Statt Zahlen stehen auf dem Zifferblatt die Worte „Dein Reich komme“.","key":null},{"n":"Tambach-Dietharz","t":"Lutherkirche","p":[50.791504,10.608334],"page":162,"note":"Die Lutherkirche wurde 1945 schwer beschädigt. 1976 konnte die Gemeinde im erneuerten Gebäude ihr Gemeindezentrum eröffnen.","key":null},{"n":"Thalbürgel","t":"Sankt Maria und Sankt Georg","p":[50.935109,11.75006],"page":162,"note":"Die Steine der ehemaligen Klosterkirche dienten zeitweise als Baumaterial. Ein Teil des Bauwerks wurde sogar als Scheune genutzt.","key":1392},{"n":"Thörey","t":"St. Wenzel","p":[50.888042,10.946108],"page":163,"note":"Bei Grabungen 1964 entdeckte man das Fundament einer runden Apsis. Die Steine waren stellenweise wie Fischgräten angeordnet.","key":null},{"n":"Tonndorf","t":"St. Peter und Paul","p":[50.887449,11.204651],"page":163,"note":"Bei Straßenarbeiten kamen 1938 zwei frühe Grabsteine aus der Kirchhofsmauer zum Vorschein. Abgüsse erinnern in der Kirche an den Fund.","key":549},{"n":"Ufhoven","t":"St. Wipperti","p":[51.099695,10.627364],"page":163,"note":"Auf dem romanischen Kreuz aus Kupfer wirkt Christus wie ein Sieger. Die Enden des Kreuzes tragen Muster, die an einen Baum erinnern.","key":381},{"n":"Unkeroda","t":"Erlöserkirche","p":[50.936408,10.266494],"page":163,"note":"Der kleine Bauplatz zwang den Architekten zu einer schmalen Kirche. Für große Feste ließ sich der Gemeinderaum mit dem Schiff verbinden.","key":null},{"n":"Untersuhl","t":"Rundkirche Untersuhl","p":[50.954234,10.057057],"page":163,"note":"Hier steht die Kanzel am Rand eines kreisrunden Raums. Eine zweite Empore kam erst später hinzu.","key":null},{"n":"Unterwellenborn","t":"St. Nikolai","p":[50.658884,11.443973],"page":164,"note":"Um den Schnitzaltar besser zeigen zu können, holte die Gemeinde ihn 1938 aus dem Chor ins Kirchenschiff. Die Mitte zeigt die Taufe Jesu.","key":477},{"n":"Vachdorf","t":"St. Trinitatis","p":[50.525971,10.537187],"page":164,"note":"Der Turm gehörte schon zum Vorgängerbau. Seine schlanke, achteckige Spitze ist als Juliusturm bekannt.","key":null},{"n":"Veilsdorf","t":"Trinitatis","p":[50.408058,10.811691],"page":164,"note":"Ein Blitz setzte im Mai 1903 den Turm in Brand. Schon im Oktober desselben Jahres hatte er wieder ein Dach.","key":null},{"n":"Walldorf","t":"Evangelische Kirche Walldorf","p":[50.613059,10.388035],"page":165,"note":"Die schmale Nordseite der Kirchenburg war besonders geschützt. Unter einem vorspringenden Dach lagen die kleinen Vorratsräume der Anlage.","key":null},{"n":"Weingarten","t":"Dorfkirche Weingarten","p":[50.973551,10.538219],"page":165,"note":"Kirche und Dorf brannten im Dreißigjährigen Krieg ab. Die Emporen kamen erst beim späteren Wiederaufbau hinzu.","key":1163},{"n":"Windischleuba","t":"St. Nikolaus","p":[51.016197,12.467997],"page":165,"note":"Am Unterbau des Turms findet sich noch romanisches Mauerwerk. Das Langhaus ist leicht aus der Achse des Turms gerückt.","key":null},{"n":"Wipfra","t":"Wehrkirche Wipfra","p":[50.755703,10.968465],"page":165,"note":"Den Kirchhof betrat man durch eine kleine Fachwerkhalle. Die Kirche selbst steht auf einer Anhöhe am östlichen Dorfrand.","key":null},{"n":"Wöhlsdorf","t":"Kirche bei Forstwolfersdorf","p":[50.709644,11.957014],"page":166,"note":"Im Mauerwerk erkennt man einen Ährenverband. Die Steine liegen dabei schräg und bilden ein Muster wie die Körner einer Ähre.","key":null},{"n":"Zwätzen","t":"St. Marien","p":[50.95944,11.612958],"page":166,"note":"Am Südportal von Zwätzen haben sich alte Eisenbeschläge erhalten. Der Bildband beschreibt außerdem den romanischen Leuchter aus Löbstedt.","key":60}]
+const ui=$('jahr79'),list=$('jlist'),info=$('jinfo'),find=$('jfind'),tabs=[...ui.querySelectorAll('[data-j]')]
+let m,layer,chosen,filter='all',visibleRows=[]
+const esc=s=>s.toLocaleLowerCase('de').replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>'
+function sync(){
+ const byPos=[]
+ for(const [key,album] of groups){
+  const photo=photos[album[0]]
+  byPos.push([key,photo.p])
+ }
+ for(const r of rows){
+  r.group=groups.has(r.key)?r.key:byPos.find(([,p])=>p&&Math.hypot((p[0]-r.p[0])*111200,(p[1]-r.p[1])*70200)<24)?.[0]
+ }
+ const done=rows.filter(r=>r.group!=null).length
+ const count=done+' von '+rows.length+' Buchorten'
+ $('jstat').textContent=count+' · '+(100*done/rows.length).toLocaleString('de',{maximumFractionDigits:1})+' %'
+ $('jprogress').max=rows.length;$('jprogress').value=done
+ document.querySelectorAll('.ein79 small').forEach(x=>x.textContent=count+' · Karte öffnen')
+ tabs.forEach((b,i)=>{
+  b.innerHTML=(i?'<i class="jdot '+b.dataset.j+'"></i>':'')+['Alle '+rows.length,'Offen '+(rows.length-done),'Fotografiert '+done][i]
+ })
+}
+function clear(){
+ if(chosen){chosen.pin?.setZIndexOffset(0);chosen.pin?.getElement()?.classList.remove('active');chosen.row?.removeAttribute('aria-current')}
+ chosen=null;info.hidden=true
+}
+function fitAll(){
+ if(visibleRows.length)m.fitBounds(visibleRows.map(r=>r.p),{padding:[21,42],maxZoom:15,animate:false})
+}
+function toggle(on){
+ ui.classList.toggle('listing79',on);$('jswitch').textContent=on?'Karte':'Liste'
+ if(!on)m.invalidateSize({pan:false})
+}
+function select(r){
+ clear();toggle(false);chosen=r
+ r.row.setAttribute('aria-current','true')
+ list.scrollTop=r.row.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop-list.clientHeight/2
+ r.pin.setZIndexOffset(999);r.pin.getElement()?.classList.add('active')
+ $('jpage').textContent=(r.group!=null?'Fotografiert':'Offen')+' · Buchseite '+r.page
+ $('jplace').textContent=r.n;$('jchurch').textContent=r.t;$('jnote').textContent=r.note
+ $('jalbum').hidden=r.group==null
+ $('jalbum').onclick=()=>openAlbum(groups.get(r.group))
+ $('japple').href='https://maps.apple.com/?ll='+r.p+'&q='+encodeURIComponent(r.t)
+ $('jgoogle').href='https://www.google.com/maps/search/?api=1&query='+r.p
+ info.hidden=false;info.scrollTop=0
+ const z= Math.max(13,m.getZoom())
+ m.setView(m.unproject(m.project(r.p,z).add([0,(info.offsetHeight+24)/2]),z),z,{animate:false})
+}
+function draw(){
+ clear();sync();layer.clearLayers();list.replaceChildren()
+ const query=esc(find.value.trim())
+ visibleRows=rows.filter(r=>(filter==='all'||(r.group!=null)===(filter==='done'))&&esc([r.n,r.t,r.page].join(' ')).includes(query))
+ tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.j===filter)))
+ $('jempty').hidden=!!visibleRows.length
+ const count=document.createElement('div');count.className='jcount';count.textContent=visibleRows.length+' Treffer · Herbert von Hintzenstern, Dorfkirchen in Thüringen · S. 137–166 · Eigene Zusammenfassungen'
+ list.append(count)
+ for(const r of visibleRows){
+  const state=r.group!=null?'done':'open'
+  const b=document.createElement('button');r.row=b
+  b.innerHTML='<i class="jdot '+state+'"></i><b></b><small>S. '+r.page+'</small>'
+  b.querySelector('b').textContent=r.n
+  const label=r.n+' · '+(r.group!=null?'Fotografiert':'Offen')
+  b.setAttribute('aria-label',label);b.onclick=()=>select(r);list.append(b)
+  r.pin=L.marker(r.p,{title:label,icon:L.divIcon({className:'jpin '+state,iconSize:[16,16]})}).addTo(layer).on('click',()=>select(r))
+  r.pin.getElement().setAttribute('aria-label',label)
+ }
+ list.scrollTop=0
+ if(!ui.classList.contains('listing79'))fitAll()
+}
+function reset(){filter='all';find.value='';draw()}
+function start(r){
+ if(!ui.open)ui.showModal()
+ if(!m){
+  m=L.map('jmap',{zoomSnap:.25,minZoom:5,maxZoom:18,attributionControl:false}).setView([50.9,11.1],7)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(m)
+  L.control.attribution({prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>').addTo(m)
+  layer=L.layerGroup().addTo(m)
+  const density=()=>$('jmap').classList.toggle('dense79',m.getZoom()<8.5)
+  m.on('zoomend',density);density()
+  new ResizeObserver(()=>{if(ui.open&&$('jmap').clientWidth)m.invalidateSize()}).observe($('jmap'))
+ }
+ toggle(false);reset()
+ if(r)select(r)
+}
+tabs.forEach(b=>b.onclick=()=>{filter=b.dataset.j;draw()})
+find.oninput=draw;find.onkeydown=e=>{if(e.key==='Enter'&&visibleRows.length){find.blur();select(visibleRows[0])}}
+$('jreset').onclick=reset;$('jfit').onclick=()=>{find.value='';draw()}
+$('jhide').onclick=clear;$('jexit').onclick=()=>ui.close()
+$('jswitch').onclick=()=>{const on=!ui.classList.contains('listing79');toggle(on);if(!on){if(chosen&&visibleRows.includes(chosen))select(chosen);else fitAll()}}
+dlg.addEventListener('close',()=>{if(ui.open){const r=chosen,zoom=m.getZoom();draw();if(r&&visibleRows.includes(r)){m.setZoom(zoom,{animate:false});select(r)}}})
+window.book79Entry=parent=>{
+ const b=document.createElement('button');b.className='ein79'
+ b.innerHTML='<img src="original-cover.jpg" alt=""><span><strong>Auf den Spuren von 1979</strong><small></small></span>→'
+ b.onclick=()=>start();parent.prepend(b);sync()
+}
+window.book79Profile=(field,d)=>{
+ sync()
+ const r=rows.find(x=>x.group===d.group)
+ if(!r)return
+ const b=document.createElement('button');b.className='link79'
+ b.innerHTML='<strong>'+icon+'Im Bildband · S. '+r.page+'</strong><p></p>Zur Buchkarte →'
+ b.querySelector('p').textContent=r.note
+ b.onclick=()=>{if(ui.open){dlg.close();select(r);return}start(r)}
+ field.append(b)
+}
+const slot=document.createElement('div');$('browseBook').before(slot);window.book79Entry(slot)
+
+if(new URLSearchParams(location.search).get('buch')==='1979'){
+ const ready=()=>{if(groups.size)start();else if(performance.now()<30000)setTimeout(ready,120)}
+ ready()
+}
+})()
+</script><script src="spuren.js?v=c86d3d0e86f8"></script><script>;(()=>{const trail=window.renderTrail
+window.renderTrail=(field,d)=>{window.book79Profile(field,d);trail(field,d)}
+})()</script><link rel="stylesheet" href="modern.css?v=foto12"><script src="share.js?v=6714a4f9dd3d"></script><script>;(()=>{
 const $id=id=>document.getElementById(id)
 const reader=$id('reader'),article=dlg.querySelector('article')
 const label=document.createElement('div')

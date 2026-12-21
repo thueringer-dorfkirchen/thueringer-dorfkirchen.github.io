@@ -10,7 +10,7 @@ help.innerHTML=`<form method="dialog"><button class="close" aria-label="Schließ
 <p><b>Android</b> · Im Browsermenü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</p>
 <button hidden id="installNow">App installieren</button></section>
 <h3>Dein Bildband für unterwegs</h3>
-<p>Öffne eine Kirche und tippe auf „Offline merken“. Warte, bis „Gemerkt“ erscheint. Unter „Alle“ findest du deine Merkliste und die Umkreissuche.</p>
+<p>Öffne eine Kirche und tippe auf das Lesezeichen neben dem Ortsnamen. Sobald es ausgefüllt ist, sind die Fotos offline gespeichert. Unter „Alle“ findest du deine Merkliste und die Umkreissuche.</p>
 <p>Fotos und Steckbriefe bleiben in diesem Browser auf diesem Gerät, solange der Speicher verfügbar ist. Die Straßenkarte und externe Links brauchen Internet.</p>
 <p id="appState" role="status"></p>`
 document.body.append(help)
@@ -42,18 +42,22 @@ const mark=document.createElement('button'),note=document.createElement('small')
 mark.id='saveAlbum'
 note.id='saveNote'
 note.setAttribute('role','status')
-$('name').after(mark,note)
+mark.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.8L5 21V4a1 1 0 0 1 1-1Z"/></svg>'
+const heading=document.createElement('div')
+heading.id='albumHeading'
 const pendingAlbums=new Map()
 function update(){
  favorites.textContent='Merkliste ('+Object.keys(saved).length+')'
  const d=photos[current],k=key(d),busy=pendingAlbums.has(k)
  mark.disabled=busy
  mark.setAttribute('aria-pressed',String(!!saved[k]))
- mark.textContent=busy?pendingAlbums.get(k):saved[k]?'✓ Gemerkt · Entfernen':'＋ Offline merken'
- note.textContent=''
+ mark.title=busy?pendingAlbums.get(k):saved[k]?'Aus der Offline-Merkliste entfernen':'Offline merken'
+ mark.setAttribute('aria-label',mark.title)
+ note.toggleAttribute('data-busy',busy)
+ note.textContent=busy?pendingAlbums.get(k):''
 }
 const details=window.bookPage
-window.bookPage=i=>{details(i);if($('name').nextElementSibling!==mark)$('name').after(mark,note);update()}
+window.bookPage=i=>{details(i);if(!heading.isConnected){$('name').before(heading);heading.append($('name'),mark);heading.after(note)}update()}
 mark.onclick=async()=>{
  const d=photos[current],k=key(d),files=paths(d)
  if(pendingAlbums.has(k))return
