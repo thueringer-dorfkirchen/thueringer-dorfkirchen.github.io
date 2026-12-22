@@ -39,3 +39,104 @@ dialog.euForm{width:min(540px,97vw)}
 .euStrip img{display:block;width:56px;height:56px;border-radius:8px;object-fit:cover}
 .euStrip button[aria-pressed=true] img{outline:2px solid white;outline-offset:-4px}
 .euDialog button.euCard img{margin:0;padding:0;flex:none;align-self:start}.euDialog button.euCard{justify-content:flex-start;gap:0}
+dialog.euDialog.euView[open]{display:grid;grid-template-columns:58% 42%;padding:0;width:min(96vw,1120px);height:min(94dvh,950px);overflow:hidden;background:white}
+.euView .euReader{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;min-width:0;background:#0d1915;color:white;isolation:isolate}
+.euView .euReader .euHero,.euReader:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 36%;z-index:-2;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.euReader:after{content:'';background:linear-gradient(#07173169,transparent 24%,transparent 40%,#091911c9 80%,#091511fa);pointer-events:none;z-index:-1}
+.euReader .euTop{position:absolute;inset:12px 12px auto;display:flex;gap:8px}
+.euReader .euTop button,.euReader button:is(.euPrev,.euNext),.euReader .euPager{background:#10241dbd;color:white;border:1px solid #fff5;border-radius:28px;min-width:44px;backdrop-filter:blur(8px)}
+.euReader .euTop button:first-child{margin-right:auto}
+.euReader .euTop button:not(:first-child){font-size:23px;padding:0}
+.euReader .euPager{position:absolute;top:68px;right:16px;padding:4px 11px;font-size:12px}
+.euReader button:is(.euPrev,.euNext){position:absolute;top:39%;padding:0;font:32px/1 system-ui}
+.euPrev{left:10px}.euNext{right:10px}
+.euLabel{display:grid;gap:4px;padding:0 6%;pointer-events:none;text-shadow:0 1px 5px #0006}
+.euLabel small{letter-spacing:.15em;text-transform:uppercase;font:650 11px system-ui}
+.euLabel strong{font:700 clamp(38px,6.6dvh,68px)/1.04 system-ui;letter-spacing:-.06em;overflow-wrap:anywhere}
+.euLabel strong.euLong{font-size:clamp(27px,4.2dvh,44px)}
+.euLabel span{font-size:19px}
+.euReader .euStrip{padding:16px 6%;margin:0;min-height:0;flex:none}
+.euReader .euStrip button{border:2px solid transparent;background:transparent;opacity:.8}
+.euReader .euStrip button[aria-pressed=true]{border-color:white;background:none;opacity:1}
+.euReader .euStrip img,.euReader .euStrip button[aria-pressed=true] img{width:52px;height:52px;outline:none}
+.euReader .euFoot,.euReader .euCare{display:flex;align-items:center;justify-content:space-between;margin:0 5%;padding:12px 0 max(16px,env(safe-area-inset-bottom));border-top:1px solid #fff5}
+.euReader .euCare[hidden]{display:none}
+.euReader .euFoot button{padding:0 5px;font-size:14px;background:none;color:white;border-radius:24px}
+.euReader .euFoot button[aria-expanded=true]{background:#ffffff35}
+.euReader .euFoot .euBio,.euProfile button.euReturn{background:#d7ff88;color:#14251e;padding:0 13px;border-radius:24px}
+.euReader .euCare .euDelete{background:#f6e5dc;color:#87391f}
+.euReader .euCare button:disabled{opacity:.9}
+.euProfile{padding:12% 8%;overflow:auto;overflow-wrap:anywhere}
+.euProfile .euKicker{display:block;margin:20px 0 12px}
+.euProfile dl{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:26px 0;padding:20px 0;border-block:1px solid #dce6e1}
+.euProfile dt{color:#536b62}.euProfile dd{margin:0;text-align:right;font-weight:600}
+.euProfile a{display:block;padding:10px 0;color:#056451;font-weight:600}
+.euProfile p{margin-top:24px;color:#536b62}
+.euProfile .euReturn,.euReader .euBio{display:none}
+.euTrash section{display:flex;gap:16px;padding:14px 0;border-top:1px solid #dce6e1}
+.euTrash img{width:32%;max-width:170px;height:120px;object-fit:cover;border-radius:10px}
+.euTrash section div{min-width:0;overflow-wrap:anywhere}.euTrash button{margin-top:8px}
+.euPin{position:relative;border:3px solid white;box-shadow:0 2px 6px #0006;border-radius:50%;background:#154237}
+.euPin img{width:38px!important;height:38px!important;border-radius:50%!important;object-fit:cover;display:block}
+.euPin b{position:absolute;right:-9px;top:-8px;background:#154237;color:white;padding:2px 6px;border-radius:16px;border:2px solid white;font:700 12px system-ui}
+@media(max-width:850px){
+ dialog.euDialog.euView[open]{grid-template-columns:100%;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ .euReader .euTop{top:max(12px,env(safe-area-inset-top))}
+ .euReader .euPager{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}
+ .euView:not(.euReading) .euProfile,.euView.euReading .euReader{display:none}
+ .euReader .euBio,.euProfile .euReturn{display:block}
+ .euProfile{padding:24px 6%}
+}
+@media(max-height:590px) and (orientation:landscape){
+ .euView .euReader .euLabel{padding-left:12%}
+ .euLabel strong,.euLabel strong.euLong{font-size:24px}
+ .euLabel span{font-size:14px}
+ .euReader .euStrip{padding:5px 6%}
+ .euReader .euFoot,.euReader .euCare{padding:4px 0}
+ .euReader:has(.euCare:not([hidden])) .euStrip{display:none}
+}
+@media(max-width:360px){.euReader .euFoot{margin:0 2%}.euReader .euFoot button{font-size:12px}}
+dialog.euView.euFull[open]{grid-template-columns:100%;height:100dvh;max-height:100dvh;width:100vw;max-width:100vw;border-radius:0}
+.euView.euFull .euProfile,.euFull .euReader :is(.euLabel,.euFoot,.euStrip,.euCare),.euFull .euReader:after{display:none}
+.euView.euFull .euReader .euHero{object-fit:contain;object-position:center;cursor:zoom-out}
+.euDialog .euLabel small{color:white;text-shadow:0 1px 5px #000}
+.euReader .euCare{gap:6px;flex-wrap:wrap}
+.euReader .euCare button{flex:1;padding:8px 4px;font-size:13px}
+.euReader .euCare .euOn,.euProfile button.euOn{background:#d7ff88;color:#14251e}
+.euProfile button.euOn{margin-top:12px}
+.euForm input[hidden]{display:none}
+.euForm :is(ul,[role=status]){overflow-wrap:anywhere}
+#report:has(.euBatchGroup){max-height:49dvh}
+.euBatchGroup{background:#edf4ef;border-radius:12px;margin:6px 0}
+.euBatchGroup summary{padding:12px;font-weight:700;cursor:pointer;font-size:14px}
+.euBatchRow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:1px solid #d5e0db}
+.euBatchRow>div{flex:1;min-width:0}
+.euBatchRow img{width:64px;height:76px;object-fit:contain;background:#fff;border-radius:8px}
+#upload .euBatchRow label{display:flex;gap:7px;align-items:center;font-weight:600}
+#upload .euBatchRow input{width:20px;height:20px;margin:4px 0;accent-color:#154238;flex-shrink:0}
+#upload .euBatchRow select{margin:5px 0 0;padding:7px}
+#upload .euBatchActions button.primary{background:#154238;color:white}
+
+.euDialog .euCards{grid-template-columns:repeat(auto-fill,minmax(min(182px,45%),1fr));gap:20px 14px}
+.euDialog button.euCard{background:transparent;text-align:center;padding:0 0 8px;overflow:visible}
+.euDialog button.euCard>img{width:100%;aspect-ratio:4/4.5;box-sizing:border-box;object-fit:cover;border:6px solid white;box-shadow:0 1px 7px #352a1d30;border-radius:0;margin:0 0 12px}
+.euDialog .euCard .euBadge{top:12px;right:12px;border-radius:3px;padding:4px 8px;font-size:11px;margin:0}
+.euDialog .euCard b{font:680 clamp(19px,2vw,24px)/1.12 system-ui;letter-spacing:-.04em;padding:0 3px}
+.euDialog .euCard small{font:450 13px/1.35 system-ui;margin:5px 0 0;padding:0 4px}
+.euDialog .euCard .euCaption{font-size:12px;color:#527365;margin-top:6px;padding:0}
+.euDialog .euCard .euStoryTag{font-weight:650;font-size:13px;color:#0d6452;margin-top:8px;padding:0}
+.euDialog .euStory{margin:18px 0;border-block:1px solid #d5e0dc;padding:18px 0}
+.euDialog .euStory h3{margin:8px 0;font:700 22px/1.15 system-ui;letter-spacing:-.035em}
+.euDialog .euStory p{font-size:16px;line-height:1.55;color:#183d35;margin:10px 0}
+.euDialog .euStory a{display:block;color:#126957;text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:6px 0}
+.euStory .euKicker{margin:0}
+.euDialog .euTabs{flex-wrap:nowrap}
+.euDialog .euTabs button{padding-inline:10px}
+.euDialog .euProfile{padding-top:32px}
+.euDialog .euProfile dl{margin:16px 0}
+@media(max-width:540px){
+ .euDialog .euTabs{width:100%;gap:4px}
+ .euDialog .euTabs button{padding:9px 5px;font-size:14px;flex:auto}
+ .euDialog .euCards{gap:14px 10px}
+ .euDialog .euLabel span{font-size:17px}
+}
