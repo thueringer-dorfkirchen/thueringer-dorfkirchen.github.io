@@ -441,7 +441,7 @@ function searchInput(event){
  fit(!search.value.trim()||!!event?.inputType?.startsWith('delete'))
 }
 search.oninput=searchInput
-window.addEventListener('resize',()=>{map.invalidateSize({pan:false});draw()})
+window.addEventListener('resize',()=>{map.invalidateSize({pan:true,debounceMoveend:true});draw()})
 
 function thumbnail(img,id){
  img.dataset.photo=id

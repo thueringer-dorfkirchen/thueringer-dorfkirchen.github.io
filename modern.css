@@ -280,3 +280,44 @@ body #trails .trHead{text-align:left;padding:19px 5% 0}
 #churchShare #sendPhotoUrl{width:100%;margin-top:8px}
 #cardStatus:not(:empty){margin-top:10px}
 #churchCard input{width:100%;box-sizing:border-box;font:400 16px system-ui;color:#526960;padding:10px 0 0;background:none;border:0}
+
+/* Short landscape screens use a side preview even after dragging the portrait sheet. */
+@media (orientation:landscape) and (min-width:568px) and (max-height:565px) {
+ html body{height:100dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
+ body header.heartLeft{padding:3px 10px;gap:6px;min-height:0}
+ body header.heartLeft .fanHeart{width:28px}
+ body header.heartLeft h1{font-size:clamp(15px,2.1vw,19px)}
+ body header.heartLeft #stats{display:none}
+ body header.heartLeft nav{position:static;width:auto;height:auto;gap:3px;padding:0;border:0;margin-left:auto}
+ body header.heartLeft nav button{flex:none;flex-direction:row;gap:3px;font-size:12px;padding:4px;min-height:40px}
+ body header.heartLeft nav button svg{width:17px;height:17px}
+ main{--side:clamp(195px,31%,320px);min-height:0}
+ main:not(.listing):not(.noPhotoFocus) #map{inset:0 var(--side) 0 0}
+ main.noPhotoFocus #map{inset:0}
+ #map .leaflet-bottom{bottom:0}
+ main:not(.listing):not(.noPhotoFocus) #findChurchBox{left:60px;top:8px;transform:none;width:calc(100% - var(--side) - 74px);max-width:410px;padding:3px 5px 3px 16px}
+ main #findChurchBox #search{min-width:0;padding:7px 9px}
+ main #findChurchBox #churchType{max-width:37%;min-width:0}
+ #ribbon{left:5px}
+ #ribbon button{width:46px;font-size:10px}
+ main:not(.listing):not(.noPhotoFocus) #plate{display:flex;inset:0 0 0 auto;width:var(--side);height:auto;padding:9px;gap:6px;flex-direction:column;border:0;border-radius:0;box-shadow:-2px 0 12px #163c3117}
+ #plate #sheetGrip,#plate .rubric{display:none}
+ main #plate #pick{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;align-items:stretch}
+ main #plate #pick .frame{position:static;flex:1;min-height:0;height:auto;width:100%;max-width:none;border-radius:10px}
+ main #plate #pick .caption{position:static;display:block;width:100%;height:auto;flex:none;padding:0}
+ main #plate #pick .caption :is(#county,#town,#chapel){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+ #plate #pick #county{font-size:9px}
+ #plate #pick #town{font-size:20px;margin:2px 0}
+ #plate #pick #chapel{font-size:13px}
+ main #plate #pick #explore{display:flex;position:static;width:100%;height:35px;padding:0 5px;font-size:13px;margin:6px 0 0;border-radius:9px}
+ main #plate .flip{position:static;display:flex;flex-direction:row;width:100%;padding:0;border:0}
+ #plate .flip button{height:35px;width:42px}
+ #plate #position{display:block;font-size:12px}
+}
+@media (orientation:landscape) and (min-width:568px) and (max-height:565px) and (max-width:800px){
+ body header.heartLeft nav button svg{display:none}
+ body header.heartLeft nav button{font-size:11px;padding-inline:3px}
+}
+@media (orientation:landscape) and (min-width:568px) and (max-height:350px){
+ main #plate #pick .caption #county,main #plate #pick #explore{display:none}
+}
