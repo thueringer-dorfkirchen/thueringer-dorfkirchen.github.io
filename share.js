@@ -14,6 +14,7 @@ dialog.innerHTML='<div class="shareHead"><h2 id="shareHeading">Kirche teilen</h2
 document.body.append(dialog)
 const text=$('shareText'),send=$('nativeShare'),info=$('shareState'),gallery=$('sharePhotos')
 dialog.querySelector('button').onclick=()=>dialog.close()
+let forX=false,lead=null
 let selection,cache,files=[],version=0,urls=[]
 function release(){
  files=[]
@@ -43,7 +44,8 @@ async function prepare(d,i){
  return new File([blob],name+'-'+(i+1)+(blob.type==='image/webp'?'.webp':'.jpg'),{type:blob.type})
 }
 function captionWithLink(via){
- const path=cardPaths[photos[current].id]
+ const first=gallery.children[[...selection][0]]?.dataset.index
+ const path=cardPaths[photos[first??current].id]
  return text.value+(path?'\n'+new URL(path,photoRoot).href+'?via='+via:'')
 }
 function caption(){
@@ -51,6 +53,7 @@ function caption(){
 }
 text.oninput=caption
 async function update(){
+ caption()
  const ticket=++version,chosen=[...selection]
  release()
  $('shareCount').textContent=chosen.length+' von 4'
@@ -71,9 +74,9 @@ async function update(){
   }))
   if(ticket!==version)return
   files=result
-  send.hidden=!navigator.share||!navigator.canShare?.({files})
+  send.hidden=!navigator.share||!navigator.canShare?.({files,text:captionWithLink(forX?'x':'apps')})
   send.disabled=false
-  info.textContent=send.hidden?'Hier kannst du die Fotos einzeln speichern und in X anhängen.':'Du wählst im nächsten Schritt die App aus.'
+  info.textContent=send.hidden?'Hier kannst du die Fotos einzeln speichern und in X anhängen.':forX?'Im Teilen-Menü X auswählen. Prüfe dort Fotos und Text vor dem Posten.':'Du wählst im nächsten Schritt die App aus.'
   files.forEach((f,i)=>{
    const a=document.createElement('a')
    a.href=URL.createObjectURL(f);urls.push(a.href)
@@ -85,7 +88,7 @@ async function update(){
  }
 }
 open.onclick=()=>{
- selection=new Set();cache=new Map()
+ forX=false;lead=current;selection=new Set();cache=new Map();gallery.replaceChildren()
  const d=photos[current]
  text.value=[d.name,siteInfo(d).title].filter(Boolean).join(' · ')+'\nThüringer Dorfkirchen · Fotos © Michael Jahn'
  caption()
@@ -97,14 +100,15 @@ open.onclick=()=>{
   b.dataset.index=idx
   b.append(im,document.createElement('span'));gallery.append(b)
   if(idx===current)selection.add(i)
-  b.onclick=()=>{if(!selection.delete(i))selection.add(i);update()}
+  b.onclick=()=>{if(!selection.delete(i)&&selection.size<4)selection.add(i);update()}
  })
+ send.textContent='Fotos und Text teilen'
  startSharing(d)
 }
 send.onclick=async()=>{
  if(!files.length)return
  send.disabled=true
- try{await navigator.share({text:captionWithLink('apps'),files})}
+ try{await navigator.share({text:captionWithLink(forX?'x':'apps'),files})}
  catch(e){if(e.name!=='AbortError')info.textContent='Teilen nicht möglich. Bitte Text kopieren und Fotos einzeln sichern.'}
  finally{send.disabled=!files.length}
 }
@@ -122,7 +126,7 @@ filePane.id='churchFiles'
 while(dialog.children.length>1)filePane.append(dialog.children[1])
 const cardPane=document.createElement('section')
 cardPane.id='churchCard'
-cardPane.innerHTML='<img id="photoCardImage" alt=""><div class="shareHead"><b>Vorschaubild wählen</b><span id="photoPosition"></span></div><div id="cardStrip"></div><div class="shareAlt"><a id="photoX" target="_blank" rel="noopener noreferrer">Auf X teilen</a><button id="copyPhotoUrl">Link kopieren</button></div><button id="sendPhotoUrl">Weitere Apps …</button><div id="cardStatus" role="status"></div><input id="photoUrl" aria-label="Link zum Foto" readonly>'
+cardPane.innerHTML='<img id="photoCardImage" alt=""><div class="shareHead"><b>Vorschaubild wählen</b><span id="photoPosition"></span></div><div id="cardStrip"></div><div class="shareAlt"><button id="photoX" type="button">Auf X teilen · 1–4 Fotos</button><button id="copyPhotoUrl">Link kopieren</button></div><button id="sendPhotoUrl">Weitere Apps …</button><div id="cardStatus" role="status"></div><input id="photoUrl" aria-label="Link zum Foto" readonly>'
 dialog.append(toolbar,cardPane,filePane)
 const preview=$('photoCardImage'),address=$('photoUrl'),choices=$('cardStrip'),notice=$('cardStatus')
 function selectPhoto(idx){
@@ -133,7 +137,7 @@ function selectPhoto(idx){
  preview.hidden=false
  preview.alt=title
  preview.src=url+'card.jpg'
- $('photoX').href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:title,url:url+'?via=x'})
+ lead=idx
  for(const b of choices.children)b.setAttribute('aria-pressed',String(Number(b.dataset.index)===idx))
  $('photoPosition').textContent=(Array.from(choices.children).findIndex(b=>Number(b.dataset.index)===idx)+1)+' / '+choices.children.length
 }
@@ -159,11 +163,19 @@ function switchMode(card){
   if(b)choices.scrollLeft=b.offsetLeft-choices.offsetLeft-(choices.clientWidth-b.clientWidth)/2
  }else{
   update()
-  gallery.children[[...selection][0]]?.scrollIntoView({block:'nearest'})
+  const first=gallery.children[[...selection][0]]
+  if(first)gallery.scrollTop=first.getBoundingClientRect().top-gallery.getBoundingClientRect().top+gallery.scrollTop
  }
 }
 $('cardMode').onclick=()=>switchMode(true)
-$('filesMode').onclick=()=>switchMode(false)
+function chooseFiles(x){
+ forX=x
+ send.textContent=x?'Mit Fotos teilen · X auswählen':'Fotos und Text teilen'
+ if(x&&lead!==null&&selection.size<=1)selection=new Set([groups.get(photos[lead].group).indexOf(lead)])
+ switchMode(false)
+}
+$('photoX').onclick=e=>{e.preventDefault();chooseFiles(true)}
+$('filesMode').onclick=()=>chooseFiles(false)
 function startSharing(d){
  choices.replaceChildren()
  const enabled=!!cardPaths[d.id]
