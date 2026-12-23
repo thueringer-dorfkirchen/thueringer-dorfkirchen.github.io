@@ -10,8 +10,9 @@ $('strip').after(open)
 const dialog=document.createElement('dialog')
 dialog.id='churchShare'
 dialog.setAttribute('aria-labelledby','shareHeading')
-dialog.innerHTML='<div class="shareHead"><h2 id="shareHeading">Kirche teilen</h2><button aria-label="Schließen">×</button></div><label for="shareText">Beitrag</label><textarea rows="3" maxlength="280" id="shareText"></textarea><div class="shareHead"><b>Fotos auswählen</b><span id="shareCount"></span></div><div id="sharePhotos"></div><small id="shareState" role="status"></small><button id="nativeShare">'+icon+'Fotos und Text teilen</button><div class="shareAlt"><button id="copyCaption">Text kopieren</button><a id="openX" target="_blank" rel="noopener noreferrer">Text in X öffnen</a></div><p>X und dein Gerät können eigene Grenzen für Anhänge haben. Wenn die App den Text weglässt, kannst du ihn separat kopieren. Der X-Link übernimmt nur den Text.</p><div id="downloads"></div>'
+dialog.innerHTML='<div class="shareHead"><h2 id="shareHeading">Kirche teilen</h2><button aria-label="Schließen">×</button></div><label for="shareText">Beitrag</label><textarea rows="3" maxlength="280" id="shareText"></textarea><div class="shareHead"><b>Fotos auswählen</b><span id="shareCount"></span></div><div id="sharePhotos"></div><small id="shareState" role="status"></small><button id="nativeShare">'+icon+'Fotos und Text teilen</button><details id="manualShare" hidden><summary>Andere Möglichkeiten</summary><div class="shareAlt"><button id="copyCaption">Text kopieren</button><a id="openX" target="_blank" rel="noopener noreferrer">Text in X öffnen</a></div><p>X und dein Gerät können eigene Grenzen für Anhänge haben. Wenn die App den Text weglässt, kannst du ihn separat kopieren. Der X-Link übernimmt nur den Text.</p><div id="downloads"></div></details>'
 document.body.append(dialog)
+const fallback=$('manualShare')
 const text=$('shareText'),send=$('nativeShare'),info=$('shareState'),gallery=$('sharePhotos')
 dialog.querySelector('button').onclick=()=>dialog.close()
 let forX=false,lead=null
@@ -53,10 +54,12 @@ function caption(){
 }
 text.oninput=caption
 async function update(){
+ fallback.hidden=true;fallback.open=false
  caption()
  const ticket=++version,chosen=[...selection]
  release()
  $('shareCount').textContent=chosen.length+' von '+gallery.childElementCount
+ send.textContent='Fotos mit Text teilen'
  send.disabled=true
  send.hidden=typeof navigator.share!=='function'
  Array.from(gallery.children).forEach((b,i)=>{
@@ -73,9 +76,11 @@ async function update(){
   }))
   if(ticket!==version)return
   files=result
-  send.hidden=!navigator.share||!navigator.canShare?.({files,text:captionWithLink(forX?'x':'apps')})
+  send.hidden=!navigator.share||!!navigator.canShare&&!navigator.canShare({files,text:captionWithLink(forX?'x':'apps')})
   send.disabled=false
-  info.textContent=send.hidden?'Falls die Auswahl zu groß ist, wähle weniger Fotos oder sichere sie einzeln für X.':forX?'Im Teilen-Menü X auswählen. Prüfe dort Fotos und Text vor dem Posten.':'Du wählst im nächsten Schritt die App aus.'
+  fallback.hidden=!send.hidden
+  send.textContent=files.length+(files.length===1?' Foto':' Fotos')+' mit Text teilen'
+  info.textContent=send.hidden?'Dieses Gerät kann die Auswahl hier nicht direkt teilen. Versuche weniger Fotos oder öffne die Seite in Safari.':'Im nächsten Schritt X oder eine andere App auswählen.'
   files.forEach((f,i)=>{
    const a=document.createElement('a')
    a.href=URL.createObjectURL(f);urls.push(a.href)
@@ -101,14 +106,14 @@ open.onclick=()=>{
   if(idx===current)selection.add(i)
   b.onclick=()=>{if(!selection.delete(i))selection.add(i);update()}
  })
- send.textContent='Fotos und Text teilen'
+ send.textContent='Fotos mit Text teilen'
  startSharing(d)
 }
 send.onclick=async()=>{
  if(!files.length)return
  send.disabled=true
  try{await navigator.share({text:captionWithLink(forX?'x':'apps'),files})}
- catch(e){if(e.name!=='AbortError')info.textContent='Teilen nicht möglich. Bitte Text kopieren und Fotos einzeln sichern.'}
+ catch(e){if(e.name!=='AbortError'){fallback.hidden=false;info.textContent='Übergabe fehlgeschlagen. Versuche weniger Fotos oder öffne die Seite in Safari.'}}
  finally{send.disabled=!files.length}
 }
 $('copyCaption').onclick=async()=>{
@@ -119,7 +124,7 @@ const cardPaths={"0":"kirche/haufeld-60505206c5/","1":"kirche/teichel-1310200931
 const photoRoot=location.origin
 const toolbar=document.createElement('div')
 toolbar.id='churchModes'
-toolbar.innerHTML='<button type="button" id="cardMode">Link mit Vorschau</button><button type="button" id="filesMode">Fotos senden</button>'
+toolbar.innerHTML='<button type="button" id="filesMode">Fotos für X</button><button type="button" id="cardMode">Link mit Vorschau</button>'
 const filePane=document.createElement('section')
 filePane.id='churchFiles'
 while(dialog.children.length>1)filePane.append(dialog.children[1])
@@ -170,11 +175,11 @@ $('cardMode').onclick=()=>switchMode(true)
 function chooseFiles(x){
  forX=x
  send.textContent=x?'Mit Fotos teilen · X auswählen':'Fotos und Text teilen'
- if(x&&lead!==null&&selection.size<=1)selection=new Set([groups.get(photos[lead].group).indexOf(lead)])
+ if(x&&lead!==null&&selection.size<=1&&filePane.hidden)selection=new Set([groups.get(photos[lead].group).indexOf(lead)])
  switchMode(false)
 }
 $('photoX').onclick=e=>{e.preventDefault();chooseFiles(true)}
-$('filesMode').onclick=()=>chooseFiles(false)
+$('filesMode').onclick=()=>chooseFiles(true)
 function startSharing(d){
  choices.replaceChildren()
  const enabled=!!cardPaths[d.id]
@@ -190,7 +195,7 @@ function startSharing(d){
   }
   selectPhoto(current)
  }
- dialog.showModal();switchMode(enabled)
+ dialog.showModal();chooseFiles(true)
 }
 
 const sharedPhoto=new URLSearchParams(location.search).get('foto')
