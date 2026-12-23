@@ -10,7 +10,7 @@ $('strip').after(open)
 const dialog=document.createElement('dialog')
 dialog.id='churchShare'
 dialog.setAttribute('aria-labelledby','shareHeading')
-dialog.innerHTML='<div class="shareHead"><h2 id="shareHeading">Kirche teilen</h2><button aria-label="Schließen">×</button></div><label for="shareText">Beitrag</label><textarea rows="3" maxlength="280" id="shareText"></textarea><div class="shareHead"><b>Fotos auswählen</b><span id="shareCount"></span></div><div id="sharePhotos"></div><small id="shareState" role="status"></small><button id="nativeShare">'+icon+'Fotos und Text teilen</button><div class="shareAlt"><button id="copyCaption">Text kopieren</button><a id="openX" target="_blank" rel="noopener noreferrer">Text in X öffnen</a></div><p>Für X bis zu vier Fotos auswählen. Wenn die App den Text weglässt, kannst du ihn separat kopieren. Der X-Link übernimmt nur den Text.</p><div id="downloads"></div>'
+dialog.innerHTML='<div class="shareHead"><h2 id="shareHeading">Kirche teilen</h2><button aria-label="Schließen">×</button></div><label for="shareText">Beitrag</label><textarea rows="3" maxlength="280" id="shareText"></textarea><div class="shareHead"><b>Fotos auswählen</b><span id="shareCount"></span></div><div id="sharePhotos"></div><small id="shareState" role="status"></small><button id="nativeShare">'+icon+'Fotos und Text teilen</button><div class="shareAlt"><button id="copyCaption">Text kopieren</button><a id="openX" target="_blank" rel="noopener noreferrer">Text in X öffnen</a></div><p>X und dein Gerät können eigene Grenzen für Anhänge haben. Wenn die App den Text weglässt, kannst du ihn separat kopieren. Der X-Link übernimmt nur den Text.</p><div id="downloads"></div>'
 document.body.append(dialog)
 const text=$('shareText'),send=$('nativeShare'),info=$('shareState'),gallery=$('sharePhotos')
 dialog.querySelector('button').onclick=()=>dialog.close()
@@ -56,13 +56,12 @@ async function update(){
  caption()
  const ticket=++version,chosen=[...selection]
  release()
- $('shareCount').textContent=chosen.length+' von 4'
+ $('shareCount').textContent=chosen.length+' von '+gallery.childElementCount
  send.disabled=true
  send.hidden=typeof navigator.share!=='function'
  Array.from(gallery.children).forEach((b,i)=>{
   const pos=chosen.indexOf(i)
   b.setAttribute('aria-pressed',String(pos!==-1))
-  b.disabled=pos<0&&chosen.length>=4
   b.lastChild.textContent=pos<0?'':String(pos+1)
  })
  info.textContent=chosen.length?'Fotos werden vorbereitet …':'Bitte mindestens ein Foto wählen.'
@@ -76,7 +75,7 @@ async function update(){
   files=result
   send.hidden=!navigator.share||!navigator.canShare?.({files,text:captionWithLink(forX?'x':'apps')})
   send.disabled=false
-  info.textContent=send.hidden?'Hier kannst du die Fotos einzeln speichern und in X anhängen.':forX?'Im Teilen-Menü X auswählen. Prüfe dort Fotos und Text vor dem Posten.':'Du wählst im nächsten Schritt die App aus.'
+  info.textContent=send.hidden?'Falls die Auswahl zu groß ist, wähle weniger Fotos oder sichere sie einzeln für X.':forX?'Im Teilen-Menü X auswählen. Prüfe dort Fotos und Text vor dem Posten.':'Du wählst im nächsten Schritt die App aus.'
   files.forEach((f,i)=>{
    const a=document.createElement('a')
    a.href=URL.createObjectURL(f);urls.push(a.href)
@@ -100,7 +99,7 @@ open.onclick=()=>{
   b.dataset.index=idx
   b.append(im,document.createElement('span'));gallery.append(b)
   if(idx===current)selection.add(i)
-  b.onclick=()=>{if(!selection.delete(i)&&selection.size<4)selection.add(i);update()}
+  b.onclick=()=>{if(!selection.delete(i))selection.add(i);update()}
  })
  send.textContent='Fotos und Text teilen'
  startSharing(d)
@@ -126,7 +125,7 @@ filePane.id='churchFiles'
 while(dialog.children.length>1)filePane.append(dialog.children[1])
 const cardPane=document.createElement('section')
 cardPane.id='churchCard'
-cardPane.innerHTML='<img id="photoCardImage" alt=""><div class="shareHead"><b>Vorschaubild wählen</b><span id="photoPosition"></span></div><div id="cardStrip"></div><div class="shareAlt"><button id="photoX" type="button">Auf X teilen · 1–4 Fotos</button><button id="copyPhotoUrl">Link kopieren</button></div><button id="sendPhotoUrl">Weitere Apps …</button><div id="cardStatus" role="status"></div><input id="photoUrl" aria-label="Link zum Foto" readonly>'
+cardPane.innerHTML='<img id="photoCardImage" alt=""><div class="shareHead"><b>Vorschaubild wählen</b><span id="photoPosition"></span></div><div id="cardStrip"></div><div class="shareAlt"><button id="photoX" type="button">Auf X teilen · Fotos wählen</button><button id="copyPhotoUrl">Link kopieren</button></div><button id="sendPhotoUrl">Weitere Apps …</button><div id="cardStatus" role="status"></div><input id="photoUrl" aria-label="Link zum Foto" readonly>'
 dialog.append(toolbar,cardPane,filePane)
 const preview=$('photoCardImage'),address=$('photoUrl'),choices=$('cardStrip'),notice=$('cardStatus')
 function selectPhoto(idx){
