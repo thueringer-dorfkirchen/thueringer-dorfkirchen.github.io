@@ -1,5 +1,5 @@
-const shell='dorfkirchen-app-2e9ca66a9e39', albums='dorfkirchen-alben-1'
-const files=['europa/album.js?v=42ee4d8ff2f0','europa/album.css?v=5ea3c320a6d6','original-cover.jpg','title-page.jpg','pages-106-107.jpg','modern.css?v=quer114','share.js?v=486d6531d737','./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=e0d436969865','spuren.js?v=b985eacaf2e7','spuren.css?v=teilen11','mobil.js?v=buch79-1','mobil.css','manifest.webmanifest?v=atlas7','thueringen-herz.png?v=atlas6','herz-michael-jahn.png','region.png','icons/kirche-180.png?v=atlas7','icons/kirche-192.png?v=atlas7','icons/kirche-512.png?v=atlas7']
+const shell='dorfkirchen-app-edbd6b7a6e18', albums='dorfkirchen-alben-1'
+const files=['europa/album.js?v=edbd6b7a6e18','europa/album.css?v=5ea3c320a6d6','original-cover.jpg','title-page.jpg','pages-106-107.jpg','modern.css?v=quer114','share.js?v=486d6531d737','./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=e0d436969865','spuren.js?v=b985eacaf2e7','spuren.css?v=teilen11','mobil.js?v=buch79-1','mobil.css','manifest.webmanifest?v=atlas7','thueringen-herz.png?v=atlas6','herz-michael-jahn.png','region.png','icons/kirche-180.png?v=atlas7','icons/kirche-192.png?v=atlas7','icons/kirche-512.png?v=atlas7']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(shell)
  await cache.addAll(files.map(f=>new Request(f,{cache:'reload'})))
