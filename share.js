@@ -25,7 +25,7 @@ function release(){
 }
 dialog.onclose=()=>{version++;release();cache.clear();gallery.replaceChildren()}
 async function prepare(d,i){
- const r=await fetch(full(d.id))
+ const r=await fetch(d.shareFull||full(d.id))
  if(!r.ok)throw Error()
  let blob=await r.blob()
  if(blob.type==='image/webp'){
@@ -46,8 +46,8 @@ async function prepare(d,i){
 }
 function captionWithLink(via){
  const first=gallery.children[[...selection][0]]?.dataset.index
- const path=cardPaths[photos[first??current].id]
- return text.value+(path?'\n'+new URL(path,photoRoot).href+'?via='+via:'')
+ const path=pathFor(items[first??active])
+ return text.value+(path?'\n'+linkFor(path,via):'')
 }
 function caption(){
  $('openX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(captionWithLink('x'))
@@ -71,7 +71,7 @@ async function update(){
  if(!chosen.length)return
  try{
   const result=await Promise.all(chosen.map(i=>{
-   if(!cache.has(i))cache.set(i,prepare(photos[gallery.children[i].dataset.index],i))
+   if(!cache.has(i))cache.set(i,prepare(items[gallery.children[i].dataset.index],i))
    return cache.get(i)
   }))
   if(ticket!==version)return
@@ -91,19 +91,36 @@ async function update(){
   if(ticket===version){cache.clear();info.textContent='Foto konnte nicht geladen werden. Bitte erneut auswählen.'}
  }
 }
+let items,indices,active
+const pathFor=d=>d.travel?d.sharePath:cardPaths[d.id]
+const linkFor=(path,via)=>{
+ const url=new URL(path,photoRoot)
+ url.searchParams.set('via',via)
+ return url.href
+}
 open.onclick=()=>{
- forX=false;lead=current;selection=new Set();cache=new Map();gallery.replaceChildren()
  const d=photos[current]
- text.value=[d.name,siteInfo(d).title].filter(Boolean).join(' · ')+'\nThüringer Dorfkirchen · Fotos © Michael Jahn'
+ showShare(photos,groups.get(d.group),current,[d.name,siteInfo(d).title].filter(Boolean).join(' · ')+'\nThüringer Dorfkirchen · Fotos © Michael Jahn')
+}
+window.shareTravelChurch=(list,index)=>{
+ const d=list[index]
+ const label=[d.title,d.place,d.region,d.country].filter(Boolean).join(' · ')
+ showShare(list,list.map((_,i)=>i),index,label+'\nÜber den Tellerrand · Thüringer Dorfkirchen · Fotos © Michael Jahn')
+}
+function showShare(list,group,index,captionText){
+ items=list;indices=group;active=index
+ forX=false;lead=active;selection=new Set();cache=new Map();gallery.replaceChildren()
+ const d=items[active]
+ text.value=captionText
  caption()
  $('copyCaption').textContent='Text kopieren'
- groups.get(d.group).forEach((idx,i)=>{
+ indices.forEach((idx,i)=>{
   const b=document.createElement('button'),im=new Image()
   im.alt='Foto '+(i+1)+' aus '+d.name
-  im.src=thumb(photos[idx].id)
+  im.src=items[idx].shareThumb||thumb(items[idx].id)
   b.dataset.index=idx
   b.append(im,document.createElement('span'));gallery.append(b)
-  if(idx===current)selection.add(i)
+  if(idx===active)selection.add(i)
   b.onclick=()=>{if(!selection.delete(i))selection.add(i);update()}
  })
  send.textContent='Fotos mit Text teilen'
@@ -134,13 +151,13 @@ cardPane.innerHTML='<img id="photoCardImage" alt=""><div class="shareHead"><b>Vo
 dialog.append(toolbar,cardPane,filePane)
 const preview=$('photoCardImage'),address=$('photoUrl'),choices=$('cardStrip'),notice=$('cardStatus')
 function selectPhoto(idx){
- const d=photos[idx],title=siteInfo(d).title+' · '+d.name
- const url=new URL(cardPaths[d.id],photoRoot).href
- address.value=url+'?via=link'
+ const d=items[idx],title=(d.travel?d.title:siteInfo(d).title)+' · '+d.name
+ const url=new URL(pathFor(d),photoRoot).href
+ address.value=linkFor(url,'link')
  notice.textContent=''
  preview.hidden=false
  preview.alt=title
- preview.src=url+'card.jpg'
+ preview.src=d.shareFull||url+'card.jpg'
  lead=idx
  for(const b of choices.children)b.setAttribute('aria-pressed',String(Number(b.dataset.index)===idx))
  $('photoPosition').textContent=(Array.from(choices.children).findIndex(b=>Number(b.dataset.index)===idx)+1)+' / '+choices.children.length
@@ -154,7 +171,7 @@ $('copyPhotoUrl').onclick=async()=>{
 }
 $('sendPhotoUrl').hidden=!navigator.share
 $('sendPhotoUrl').onclick=async()=>{
- try{await navigator.share({title:preview.alt,url:address.value.replace(/\?via=link$/,'?via=apps')})}
+ try{await navigator.share({title:preview.alt,url:linkFor(address.value,'apps')})}
  catch(e){if(e.name!=='AbortError')notice.textContent='Bitte den Link kopieren.'}
 }
 function switchMode(card){
@@ -175,25 +192,25 @@ $('cardMode').onclick=()=>switchMode(true)
 function chooseFiles(x){
  forX=x
  send.textContent=x?'Mit Fotos teilen · X auswählen':'Fotos und Text teilen'
- if(x&&lead!==null&&selection.size<=1&&filePane.hidden)selection=new Set([groups.get(photos[lead].group).indexOf(lead)])
+ if(x&&lead!==null&&selection.size<=1&&filePane.hidden)selection=new Set([indices.indexOf(lead)])
  switchMode(false)
 }
 $('photoX').onclick=e=>{e.preventDefault();chooseFiles(true)}
 $('filesMode').onclick=()=>chooseFiles(true)
 function startSharing(d){
  choices.replaceChildren()
- const enabled=!!cardPaths[d.id]
+ const enabled=indices.some(idx=>pathFor(items[idx]))
  toolbar.hidden=!enabled
  if(enabled){
-  for(const idx of groups.get(d.group)){
-   const item=photos[idx]
-   if(!cardPaths[item.id])continue
+  for(const idx of indices){
+   const item=items[idx]
+   if(!pathFor(item))continue
    const b=document.createElement('button'),im=new Image()
    b.dataset.index=idx
-   im.src=thumb(item.id);im.alt='Foto '+(choices.children.length+1)+' aus '+d.name
+   im.src=item.shareThumb||thumb(item.id);im.alt='Foto '+(choices.children.length+1)+' aus '+d.name
    b.append(im);b.onclick=()=>selectPhoto(idx);choices.append(b)
   }
-  selectPhoto(current)
+  selectPhoto(pathFor(d)?active:indices.find(idx=>pathFor(items[idx])))
  }
  dialog.showModal();chooseFiles(true)
 }

@@ -164,7 +164,7 @@ function toggleGrid(on){
 }
 function filterRows(items){
  const allowed=new Set(items.map(a=>a[0]))
- for(const row of grid.children)if(row.id==='euBanner')row.hidden=items.length!==groups.size;else if(row.dataset.index!==undefined&&!row.classList.contains('openRow'))row.hidden=!allowed.has(+row.dataset.index)
+ for(const row of grid.children)if(row.id==='euBanner')row.hidden=navigator.onLine&&items.length!==groups.size;else if(row.dataset.index!==undefined&&!row.classList.contains('openRow'))row.hidden=!allowed.has(+row.dataset.index)
 }
 function show(i){
 current=i=(i+photos.length)%photos.length
@@ -198,6 +198,7 @@ function render(){
  europeLink.textContent='Über den Tellerrand · Europa  →'
  europeLink.onclick=()=>window.travel.open()
  grid.append(europeLink)
+ window.travel?.banner(europeLink)
  groups.clear()
  openSearch.reset()
  photos.forEach((d,i)=>{

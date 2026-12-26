@@ -1,5 +1,5 @@
-const shell='dorfkirchen-app-edbd6b7a6e18', albums='dorfkirchen-alben-1'
-const files=['europa/album.js?v=edbd6b7a6e18','europa/album.css?v=5ea3c320a6d6','original-cover.jpg','title-page.jpg','pages-106-107.jpg','modern.css?v=quer114','share.js?v=486d6531d737','./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=e0d436969865','spuren.js?v=b985eacaf2e7','spuren.css?v=teilen11','mobil.js?v=buch79-1','mobil.css','manifest.webmanifest?v=atlas7','thueringen-herz.png?v=atlas6','herz-michael-jahn.png','region.png','icons/kirche-180.png?v=atlas7','icons/kirche-192.png?v=atlas7','icons/kirche-512.png?v=atlas7']
+const shell='dorfkirchen-app-13ff111b2324', albums='dorfkirchen-alben-1'
+const files=['europa/album.js?v=3c023a2e782b','europa/album.css?v=689af2537511','original-cover.jpg','title-page.jpg','pages-106-107.jpg','modern.css?v=quer114','share.js?v=5a4605598d41','./','leaflet.css','leaflet.js','upload.css','kreise.js?v=1','app.js?v=785efc28e89b','spuren.js?v=b985eacaf2e7','spuren.css?v=teilen11','mobil.js?v=buch79-1','mobil.css','manifest.webmanifest?v=atlas7','thueringen-herz.png?v=atlas6','herz-michael-jahn.png','region.png','icons/kirche-180.png?v=atlas7','icons/kirche-192.png?v=atlas7','icons/kirche-512.png?v=atlas7']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(shell)
  await cache.addAll(files.map(f=>new Request(f,{cache:'reload'})))
@@ -14,6 +14,10 @@ self.addEventListener('fetch',e=>{
  if(req.method!=='GET'||url.origin!==location.origin)return
  if(/^\/img\/\d+(-small)?\.webp$/.test(url.pathname)){
   e.respondWith((async()=> (await (await caches.open(albums)).match(req)) || fetch(req))())
+  return
+ }
+ if(/^\/europa\/[a-f0-9]{16}(-small)?\.webp$/.test(url.pathname)){
+  e.respondWith((async()=> (await (await caches.open('tellerrand-alben-v1')).match(req)) || fetch(req))())
   return
  }
  const home=['/','/index.html'].includes(url.pathname)
