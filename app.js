@@ -427,12 +427,14 @@ function fit(keepView=false){
  storyBounds.push(...openSearch.update(term,window.trailMatch||(typeFilter.value&&typeFilter.value!=='Dorfkirche')))
  if(window.storyPoint)storyBounds.push(window.storyPoint)
  $('empty').hidden=!!storyBounds.length
+ const here=window.radiusPosition?.()
+ if(here)storyBounds.push(here)
  if(centerBefore){
   if(!map.getCenter().equals(centerBefore))map.setView(centerBefore,map.getZoom(),{animate:false,reset:true})
  }
  else if(storyBounds.length){
   const narrow=map.getSize().x<600
-  map.fitBounds(storyBounds,{paddingTopLeft:[narrow?35:60,Math.min(map.getSize().y*.44,narrow?105:128)],paddingBottomRight:[narrow?38:65,openSearch.padding()],maxZoom:storyBounds.length===1?16:18,animate:false})
+  map.fitBounds(storyBounds,{paddingTopLeft:[narrow?35:60,Math.min(map.getSize().y*.44,narrow?105:128)],paddingBottomRight:[narrow?38:65,openSearch.padding()],maxZoom:here&&storyBounds.length===1?11:storyBounds.length===1?16:18,animate:false})
  }
  draw()
 }

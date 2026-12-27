@@ -95,6 +95,16 @@ window.kirchenFilter=d=>{
  if(mode.startsWith('km'))return !!position&&map.distance(position,d.p)<=Number(mode.slice(2))*1000
  return null
 }
+let gpsDot
+window.radiusPosition=()=>{
+ if(!typeFilter.value.startsWith('km')||!position){
+  gpsDot?.remove();gpsDot=null
+  return null
+ }
+ if(gpsDot)gpsDot.setLatLng(position)
+ else gpsDot=window.travel.locationDot(map,position)
+ return position
+}
 let previous=''
 function apply(){
  previous=typeFilter.value
