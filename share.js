@@ -224,6 +224,339 @@ if(sharedPhoto){
   $('count').textContent='FOTO '+(a.indexOf(ix)+1)+' / '+a.length+' · '+photos[ix].file
  }
 }
+function publicKey(pic){
+ return pic.publicId||pic.path?.match(/-([a-f0-9]{10})\/$/)?.[1]
+}
+async function copyUrl(button,url){
+ try{
+  await navigator.clipboard.writeText(url)
+  button.textContent='Kopiert'
+  setTimeout(()=>{if(button.textContent==='Kopiert')button.textContent='Link kopieren'},1800)
+ }catch{window.prompt('Sammlungslink kopieren',url)}
+}
+// Bildbände: mehrere Motive pro Kirche, in der gewählten Reihenfolge.
+const sets=document.createElement('dialog')
+sets.id='collectionShare'
+sets.setAttribute('aria-labelledby','setTitle')
+sets.innerHTML=`
+ <div class="setHeader"><div><small></small><h2 id="setTitle">Als Sammlung teilen</h2></div><button aria-label="Schließen">×</button></div>
+ <div class="setFind">
+  <input type="search" placeholder="Ort oder Kirche suchen …" aria-label="Kirchen suchen">
+  <button class="setExample">Allersberg · 5 Kirchen übernehmen</button>
+ </div>
+ <div class="setBody"></div>
+ <div class="setFoot"><div role="status"></div><div class="setActions"><button class="setBack"></button><button class="setNext"></button></div></div>`
+document.body.append(sets)
+const q=s=>sets.querySelector(s),area=q('.setBody'),query=q('input'),example=q('.setExample')
+const back=q('.setBack'),next=q('.setNext'),status=q('[role=status]')
+q('.setHeader button').onclick=()=>sets.close()
+const drafts=new Map()
+const reinstadt=["aa4da3b99b", "67ede56605", "d015b870ac", "06f4cb2d91", "705162bdbd"]
+const allersberg=['e88f4a6631440a65','e745252e0c2a9d0c','c97a1689da7ce2b8','27887a9ca4ccc98b','541348041f64d0e7']
+const sampleText='Fünf Kirchen in Allersberg und Sankt Wolfgang. Vom mittelalterlichen Turm von Allerheiligen bis zur Christuskirche von 1933.\n\n#Allersberg #Mittelfranken #Dorfkirchen'
+let library,picks,scope,custom,withLinks,run=0
+const preparedPhotos=new Map()
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss')
+function add(parent,tag,value,cls){
+ const el=document.createElement(tag)
+ if(cls)el.className=cls
+ if(value)el.textContent=value
+ parent.append(el)
+ return el
+}
+function control(parent,label,hint,fn){
+ const b=add(parent,'button',label)
+ b.title=hint;b.setAttribute('aria-label',hint);b.onclick=fn
+ return b
+}
+function tile(parent,pic,label){
+ const im=add(parent,'img')
+ im.loading='lazy';im.alt=label;im.src=pic.small
+}
+function startSet(key,entries,preset=false){
+ scope=key
+ library=entries.sort((a,b)=>a.place.localeCompare(b.place,'de')||a.title.localeCompare(b.title,'de'))
+ const saved=drafts.get(scope)
+ picks=[]
+ for(const {anchor,ids} of saved?.groups||[]){
+  const church=library.find(c=>c.pics.some(pic=>pic.id===anchor||ids.includes(pic.id)))
+  if(church)picks.push({church,selected:ids.map(id=>church.pics.find(p=>p.id===id)).filter(Boolean)})
+ }
+ custom=saved?.text
+ withLinks=saved?.links??true
+ sets.classList.toggle('setTravel',key==='eu')
+ q('.setHeader small').textContent=key==='eu'?'Über den Tellerrand':'Thüringer Dorfkirchen'
+ query.value=''
+ const sample=key==='eu'?allersberg.map(id=>{
+  const church=library.find(c=>c.pics.some(pic=>pic.publicId===id))
+  return church&&{church,selected:[church.pics.find(pic=>pic.publicId===id)]}
+ }):reinstadt.map(group=>{
+  const church=library.find(c=>c.pics.some(pic=>publicKey(pic)===group))
+  return church&&{church,selected:[church.pics[0]]}
+ })
+ example.textContent=(key==='eu'?'Allersberg':'Reinstädter Grund')+' · 5 Kirchen übernehmen'
+ const available=sample.length===5&&sample.every(Boolean)
+ example.hidden=!available
+ example.onclick=()=>{
+  picks=sample.map(x=>({...x,selected:[...x.selected]}));custom=undefined;withLinks=true;review()
+ }
+ if(!sets.open)sets.showModal()
+ if(preset&&available&&!picks.length)example.click()
+ else if(picks.length)review()
+ else choose()
+}
+sets.onclose=()=>{
+ run++
+ preparedPhotos.clear()
+ drafts.set(scope,{groups:picks.map(x=>({anchor:x.church.pics[0].id,ids:x.selected.map(pic=>pic.id)})),text:custom,links:withLinks})
+ area.replaceChildren();next.onclick=null;example.onclick=null
+}
+window.startTravelSet=startSet
+window.startThuringiaSet=(preset=false)=>startSet('th',Array.from(groups.values(),indices=>{
+ const d=photos[indices[0]]
+ return {group:d.group,place:d.name,title:siteInfo(d).title||'Kirche',pics:indices.map(i=>{
+  const id=photos[i].id
+  return {id,small:thumb(id),src:full(id),path:cardPaths[id]}
+ })}
+}),preset)
+function choose(){
+ run++;q('.setFind').hidden=false
+ back.textContent='Leeren';back.disabled=!picks.length
+ back.onclick=()=>{picks=[];custom=undefined;withLinks=true;choose()}
+ next.onclick=review
+ area.scrollTop=0
+ renderList()
+}
+function renderList(){
+ const term=normalize(query.value.trim())
+ const found=library.filter(c=>normalize(c.place+' '+c.title+' '+(c.region||'')).includes(term))
+ area.replaceChildren()
+ function update(){
+  next.disabled=!picks.length
+  next.textContent='Auswahl prüfen ('+picks.length+')'
+  status.textContent=picks.length?'Pro Kirche kannst du mehrere Fotos auswählen.':'Kirchen antippen, dann die Motive auswählen.'
+  back.disabled=!picks.length
+  Array.from(area.querySelectorAll('button')).forEach((b,i)=>{
+   const n=picks.findIndex(x=>x.church===found[i])
+   b.setAttribute('aria-pressed',String(n>=0))
+   b.lastChild.textContent=n>=0?n+1:'+'
+  })
+ }
+ for(const church of found){
+  const b=add(area,'button','','setRow')
+  tile(b,church.pics[0],'')
+  const description=add(b,'span')
+  add(description,'strong',church.place);add(description,'small',church.title)
+  add(b,'span','','setNumber')
+  b.onclick=()=>{
+   const at=picks.findIndex(x=>x.church===church)
+   if(at>=0)picks.splice(at,1)
+   else picks.push({church,selected:[church.pics[0]]})
+   update()
+  }
+ }
+ if(!found.length)add(area,'p','Keine Kirche gefunden.')
+ update()
+}
+query.oninput=()=>{area.scrollTop=0;renderList()}
+function suggested(){
+ if(scope==='th'&&picks.length===reinstadt.length&&reinstadt.every(group=>picks.some(x=>x.church.pics.some(pic=>publicKey(pic)===group))))
+  return 'Die Kirchen des Reinstädter Grundes\n\nVon Bibra über Gumperda und Reinstädt bis nach Geunitz und Wittersroda. Fünf Dorfkirchen in einem Seitental der Saale.\n\n#Thüringen #Dorfkirchen'
+
+ if(picks.length===5&&allersberg.every(id=>picks.some(x=>x.church.pics.some(p=>p.publicId===id))))return sampleText
+ const places=[...new Set(picks.map(x=>x.church.place))]
+ return (picks.length===1?picks[0].church.title+' in '+places[0]:picks.length+' Kirchen in '+new Intl.ListFormat('de').format(places))+'\n'+q('.setHeader small').textContent+' · Fotos © Michael Jahn'
+}
+function review(keep=false){
+ q('.setFind').hidden=true
+ const top=keep?area.scrollTop:0
+ area.replaceChildren()
+ back.disabled=false;back.textContent='Kirchen wählen';back.onclick=choose
+ for(const [i,x] of picks.entries()){
+  const row=add(area,'section','','setChurch')
+  const head=add(row,'div','','setLine')
+  const label=add(head,'div')
+  add(label,'strong',(i+1)+'. '+x.church.place)
+  add(label,'small',x.church.title)
+  function move(delta){picks.splice(i,1);picks.splice(i+delta,0,x);review(true)}
+  control(head,'↑','Nach oben',()=>move(-1)).disabled=!i
+  control(head,'↓','Nach unten',()=>move(1)).disabled=i===picks.length-1
+  control(head,'×','Kirche entfernen',()=>{picks.splice(i,1);picks.length?review(true):choose()})
+  const count=add(label,'small','','setAmount')
+  const strip=add(row,'div','','setStrip')
+  function mark(){
+   count.textContent=x.selected.length+' von '+x.church.pics.length+' ausgewählt'
+   Array.from(strip.children).forEach((b,j)=>{
+    const pos=x.selected.indexOf(x.church.pics[j])
+    b.setAttribute('aria-pressed',String(pos>=0))
+    b.dataset.order=pos<0?'':String(pos+1)
+   })
+  }
+  for(const [j,pic] of x.church.pics.entries()){
+   const b=control(strip,'','Foto '+(j+1)+' · '+x.church.title,()=>{
+    const pos=x.selected.indexOf(pic)
+    if(pos<0)x.selected.push(pic)
+    else x.selected.splice(pos,1)
+    mark()
+    refresh()
+   })
+   tile(b,pic,'')
+  }
+  mark()
+  strip.scrollLeft=Math.max(0,x.church.pics.indexOf(x.selected[0])*82-40)
+ }
+ const tip=add(area,'small','Fotos antippen zum Auswählen oder Abwählen. Die Zahlen zeigen die Reihenfolge je Kirche.','setTip')
+ area.prepend(tip)
+ const label=add(area,'label','Beitrag für X','setPost')
+ area.prepend(label)
+ const input=add(label,'textarea');input.rows=5;input.value=custom??suggested()
+ const links=add(area,'label','','setLinks')
+ const check=add(links,'input');check.type='checkbox';check.checked=withLinks
+ add(links,'span','Sammlungslink im Beitrag')
+ const tools=add(area,'div','','setLinkBar')
+ const copy=control(tools,'Link kopieren','Sammlungslink kopieren',()=>copyUrl(copy,url))
+ const previewLink=add(tools,'a','Vorschau ↗')
+ previewLink.target='_blank';previewLink.rel='noopener noreferrer'
+ const shareLink=control(tools,'Link teilen','Nur den Link mit Beitrag teilen',async()=>{
+  try{await navigator.share({text:input.value.trim(),url})}
+  catch(e){if(e.name!=='AbortError')status.textContent='Bitte den Link kopieren.'}
+ })
+ shareLink.hidden=!navigator.share
+ label.after(links,tools)
+ let files=[],url=''
+ const payload=()=>({files,text:input.value.trim()+(check.checked&&url?'\n'+url:'')})
+ function validate(){
+  const supported=navigator.share&&(!navigator.canShare||navigator.canShare(payload()))
+  next.disabled=!supported
+  const length=Array.from(input.value.trim()).length+(check.checked?24:0)
+  status.textContent=!supported?'Direktes Teilen nicht verfügbar. Du kannst den Link kopieren oder weniger Fotos wählen.':length>280?'Für X eventuell zu lang. Bitte den Beitrag prüfen.':'Im nächsten Schritt X oder eine andere App auswählen.'
+ }
+ input.oninput=()=>{custom=input.value;if(files.length)validate()}
+ check.onchange=()=>{withLinks=check.checked;if(files.length)validate()}
+ async function refresh(){
+  const ticket=++run
+  files=[];next.disabled=true
+  const selection=picks.flatMap(x=>x.selected.map(pic=>({church:x.church,pic})))
+  const activeIds=new Set(selection.map(x=>x.pic.id))
+  for(const id of preparedPhotos.keys())if(!activeIds.has(id))preparedPhotos.delete(id)
+  next.textContent=selection.length+(selection.length===1?' Foto teilen':' Fotos teilen')
+  status.textContent='Fotos werden vorbereitet …'
+  const keys=selection.map(x=>publicKey(x.pic))
+  const complete=picks.every(x=>x.selected.length)
+  const target=new URL('/',photoRoot)
+  target.searchParams.set('sammlung',[scope==='eu'?'e':'t',...keys].join('.'))
+  url=complete&&keys.every(Boolean)&&target.href.length<=7900?target.href:''
+  check.disabled=!url;check.checked=!!url&&withLinks
+  tools.hidden=!url
+  previewLink.href=url
+  copy.textContent='Link kopieren'
+  links.querySelector('span').textContent=url?'Sammlungslink im Beitrag':!complete?'Pro Kirche mindestens ein Foto wählen.':keys.every(Boolean)?'Zu viele Fotos für einen einzelnen Link.':'Der Link ist nur für veröffentlichte Fotos verfügbar.'
+  try{
+   const missing=picks.find(x=>!x.selected.length)
+   if(missing){
+    status.textContent='Bitte für '+missing.church.place+' · '+missing.church.title+' ein Foto wählen oder die Kirche entfernen.'
+    return
+   }
+   const prepared=[]
+   for(const [i,x] of selection.entries()){
+    if(ticket!==run)return
+    const id=x.pic.id
+    if(!preparedPhotos.has(id))preparedPhotos.set(id,prepare({name:x.church.place,shareFull:x.pic.src},0))
+    const f=await preparedPhotos.get(id)
+    prepared.push(new File([f],f.name.replace(/-1\./,'-'+(i+1)+'.'),{type:f.type}))
+   }
+   if(ticket!==run)return
+   files=prepared;validate()
+  }catch{if(ticket===run){preparedPhotos.clear();status.textContent='Foto konnte nicht geladen werden. Bitte Motiv erneut wählen.'}}
+ }
+ next.onclick=async()=>{
+  const ticket=run
+  next.disabled=true
+  try{await navigator.share(payload())}
+  catch(e){if(ticket===run&&e.name!=='AbortError')status.textContent='Übergabe fehlgeschlagen. Bitte weniger Bilder versuchen.'}
+  finally{if(ticket===run)next.disabled=false}
+ }
+ area.scrollTop=top
+ refresh()
+}
+
+// Only resolve identifiers against the published album, never as arbitrary URLs.
+function readCollection(raw){
+ const [kind,...keys]=raw.split('.')
+ const eu=kind==='e'
+ const catalog=new Map()
+ if(eu){
+  for(const d of window.travel.collectionPhotos()){
+   catalog.set(d.id,{place:d.place,title:d.name,src:'europa/'+d.id+'.webp',small:'europa/'+d.id+'-small.webp',href:'/?europa='+d.id+'&geschichten=1'})
+  }
+ }else if(kind==='t'){
+  for(const d of photos){
+   const key=publicKey({path:cardPaths[d.id]})
+   if(key)catalog.set(key,{place:d.name,title:siteInfo(d).title||'Kirche',src:full(d.id),small:thumb(d.id),href:'/'+cardPaths[d.id]})
+  }
+ }
+ const list=[...new Set(keys)].map(key=>catalog.get(key)).filter(Boolean)
+ const reader=add(document.body,'dialog','','photoSet')
+ reader.setAttribute('aria-label','Geteilte Sammlung')
+ reader.classList.toggle('sea',eu)
+ const header=add(reader,'div','','galleryHead')
+ add(header,'strong',eu?'Über den Tellerrand':'Thüringer Dorfkirchen')
+ const close=()=>reader.close()
+ control(header,'×','Zurück zur App',close)
+ reader.onclose=()=>{
+  history.replaceState(null,'','/')
+  reader.remove()
+  if(eu)window.travel.open()
+  else toggleGrid(true)
+ }
+ if(!list.length){
+  add(reader,'p','Diese Sammlung ist nicht verfügbar. Öffne den Bildband, um weitere Kirchen zu entdecken.')
+  control(reader,'Zum Bildband','Zum Bildband',close)
+  reader.showModal()
+  return
+ }
+ const hero=add(reader,'div','','galleryImage')
+ const photo=add(hero,'img')
+ const caption=add(reader,'div','','galleryText')
+ const place=add(caption,'h2'),title=add(caption,'a'),count=add(caption,'span')
+ const nav=add(reader,'div','','galleryNav')
+ const prev=control(nav,'←','Vorheriges Foto',()=>show(at-1))
+ const strip=add(nav,'div','','galleryStrip')
+ const forward=control(nav,'→','Nächstes Foto',()=>show(at+1))
+ const foot=add(reader,'div','','galleryFoot')
+ add(foot,'small','Fotos © Michael Jahn')
+ const copy=control(foot,'Link kopieren','Sammlungslink kopieren',()=>copyUrl(copy,location.href))
+ if(list.length!==keys.length)add(reader,'small','Einige Motive sind nicht mehr verfügbar.')
+ let at=0,start
+ const tiles=list.map((d,i)=>{
+  const b=control(strip,'','Foto '+(i+1)+' · '+d.place,()=>show(i))
+  tile(b,d,d.place)
+  return b
+ })
+ function show(i){
+  at=(i+list.length)%list.length
+  const d=list[at]
+  photo.src=d.src;photo.alt=d.title+' · '+d.place
+  place.textContent=d.place;title.textContent=d.title+' →';title.href=d.href
+  count.textContent=(at+1)+' / '+list.length
+  tiles.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===at)))
+  strip.scrollLeft=tiles[at].offsetLeft-(strip.clientWidth-tiles[at].offsetWidth)/2
+ }
+ prev.disabled=forward.disabled=list.length<2
+ reader.onkeydown=e=>{
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(at+(e.key==='ArrowRight'?1:-1))}
+ }
+ hero.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ hero.ontouchend=e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY))show(at+(dx<0?1:-1))
+  start=null
+ }
+ reader.showModal();show(0)
+}
+const incoming=new URLSearchParams(location.search).get('sammlung')
+if(incoming)readCollection(incoming)
 const tabs=document.querySelectorAll('header nav button')
 const paths=['<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/>','<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>','<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>']
 for(const [i,b] of tabs.entries())if(paths[i])b.querySelector('svg')?.replaceWith(document.createRange().createContextualFragment(svg(paths[i])))

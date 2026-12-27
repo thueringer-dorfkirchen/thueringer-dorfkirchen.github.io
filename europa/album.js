@@ -248,6 +248,7 @@ window.travel=(()=>{
   $('euArea').disabled=false
   $('euCountry').disabled=false
   album.dataset.mode=mode
+  $('euCollect').hidden=mode!=='Bildband'
   const ordering=$('travelOrder')
   ordering.parentElement.style.display=mode==='Karte'||places?'none':'flex'
   const sites=new Map()
@@ -324,12 +325,22 @@ window.travel=(()=>{
    <div class="journeySearch"><input type="search" id="euQuery" disabled aria-label="Sammlung durchsuchen" placeholder="Ort, Kirche oder Geschichte …"><button id="euNearby">Im Umkreis</button></div>
    <div class="euFilters"><select id="euCountry" disabled aria-label="Land"></select><select id="euArea" disabled aria-label="Region"></select></div>
    <div class="journeyMeta"><div><p id="euTotal" role="status">Lade Fotos …</p><button id="euReset" hidden>Filter löschen</button></div></div>
+   <button id="euCollect" class="setLaunch">Als Sammlung teilen</button>
    <div id="euGrid"></div>${credits}
   </div>`
   $('euTools').onclick=e=>{if(e.target.closest('button'))$('euTools').open=false}
   $('euReset').onclick=()=>{onlySaved=false;origin=null;requestId++;$('euNearby').disabled=false;$('euQuery').value='';$('euCountry').value='';$('euCountry').onchange()}
   $('euQuery').oninput=renderAlbum
   $('euClose').onclick=()=>album.close()
+  $('euCollect').onclick=()=>{
+   const selection=new Map()
+   for(const r of rows){
+    const key=r.p.join(',')
+    if(!selection.has(key))selection.set(key,{place:r.place,title:r.name,region:[r.region,r.country].join(' '),pics:[]})
+    selection.get(key).pics.push({id:r.id,src:photoSrc(r,false),small:photoSrc(r,true),publicId:r.id})
+   }
+   window.startTravelSet('eu',Array.from(selection.values()))
+  }
   $('euNearby').onclick=nearby
   $('euSaved').onclick=async()=>{await ready;onlySaved=!onlySaved;mode='Bildband';renderAlbum();album.scrollTop=0}
   $('euShare').onclick=()=>share($('euShare'))
@@ -375,5 +386,5 @@ window.travel=(()=>{
    photo(group,group.indexOf(item),mode==='Geschichten'&&!!storyFor(item))
   }
  }
- return {open,banner,locationDot}
+ return {open,banner,locationDot,collectionPhotos:()=>rows}
 })()

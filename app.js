@@ -198,6 +198,11 @@ function render(){
  europeLink.textContent='Über den Tellerrand · Europa  →'
  europeLink.onclick=()=>window.travel.open()
  grid.append(europeLink)
+ const collect=document.createElement('button')
+ collect.className='setLaunch'
+ collect.textContent='Als Sammlung teilen'
+ collect.onclick=()=>window.startThuringiaSet()
+ grid.append(collect)
  window.travel?.banner(europeLink)
  groups.clear()
  openSearch.reset()
