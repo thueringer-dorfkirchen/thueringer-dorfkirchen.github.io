@@ -1,3 +1,64 @@
+// Named chapels get a roof turret. Unclassified buildings retain the church symbol.
+window.churchPins=(()=>{
+ const css=document.createElement('style')
+ css.textContent=`
+ .templePin{background:transparent;border:0;color:var(--tone,#105347)}
+ .templePin svg,.buildingBadge svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1.5px #14292399)}
+ .templePin svg{transform-origin:50% 70%}
+ .templePin.chosen,.templePin.active,.euPinIcon.chosen .buildingBadge,#map .pin.selected .buildingBadge{color:#a44920;--windows:#fff6c1;--edge:#ffdb83}
+ .templePin.chosen svg,.templePin.active svg,.templePin.tourpick svg{transform:scale(1.22)}
+ .templePin:focus-visible{outline:2px solid #134336}
+ #map .buildingBadge,.euPin .buildingBadge{position:absolute;display:block;width:25px;height:27px;bottom:-4px;left:-9px;color:#105347;pointer-events:none}
+ #map .pin.selected .buildingBadge,.euPinIcon.chosen .buildingBadge{color:#a44920}
+ #map .openDot.templePin,#jahr79 #jmap .jpin.templePin{border:0;background:transparent;box-shadow:none;outline:0}
+ #map .openDot.templePin:after,#jahr79 #jmap .jpin.templePin:after{display:none}
+ #jahr79 #jmap.dense79 .jpin.templePin:not(.active):not(.tourpick){width:15px!important;height:17px!important;margin:-8px 0 0 -7px!important}
+ #jahr79 #jmap .jpin.templePin.tourpick{color:#113c35;--windows:#e0ff79;--edge:#ffd35b}
+ .templePin .sequence{position:absolute;top:-6px;right:-9px;border-radius:10px;background:#133c36;color:white;border:1px solid white;min-width:19px;font:700 12px/19px system-ui;text-align:center}
+ `
+ document.head.append(css)
+ const chapel=name=>/(?:kapell(?:e|en)?|kapel|kaplička|kapperl|chapelle|chapel|cappella|capilla|capela|kaple|kaplica|kápolna|ermita|oratorio)\b/iu.test(name||'')
+ function svg(name){
+  const small=chapel(name),x=small?19:11
+  const body=small?'M6 39V26H3l12-10v-5l4-4 4 4v5l12 10h-3v13Z':'M3 39V20H1L11 7l10 13h-2v2l7-5 11 10h-2v12Z'
+  const windows=small?'M18 16v-3h2v3z M15 38v-7a4 4 0 0 1 8 0v7z M17 22a2 2 0 1 0 4 0a2 2 0 1 0-4 0':'M9 24v-4a2 2 0 0 1 4 0v4zM8 38v-6a3 3 0 0 1 6 0v6zM22 33v-4a1.5 1.5 0 0 1 3 0v4zm6 0v-4a1.5 1.5 0 0 1 3 0v4z'
+  return `<svg data-building="${small?'chapel':'church'}" viewBox="0 0 38 42" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M${x} 2v9m-3-6h6" stroke="white" stroke-width="5"/><path d="M${x} 2v9m-3-6h6" stroke="currentColor" stroke-width="2.4"/>
+   <path fill="currentColor" stroke="var(--edge,white)" stroke-width="2.4" d="${body}"/><path fill="var(--windows,white)" d="${windows}"/></svg>`
+ }
+ function icon(name,classes='',width=28,number=0){
+  return L.divIcon({className:'templePin '+classes,iconSize:[width,Math.round(width*42/38)],html:svg(name)+(number?'<b class="sequence">'+Number(number)+'</b>':'')})
+ }
+ function badge(el,name){
+  el.insertAdjacentHTML('beforeend','<i class="buildingBadge">'+svg(name)+'</i>')
+ }
+ const selected=new WeakMap()
+ function select(m){
+  const map=m._map
+  if(!map)return
+  const old=selected.get(map)
+  if(old&&old!==m){old.getElement()?.classList.remove('chosen');old.setZIndexOffset(old.baseOrder)}
+  selected.set(map,m)
+  m.baseOrder??=m.options.zIndexOffset
+  m.setZIndexOffset(2500)
+  m.getElement()?.classList.add('chosen')
+ }
+ function marker(r,color,size=26,classes='',number=0){
+  const name=r.title||r.name
+  const title=[r.place||r.name,name].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ')
+  const m=L.marker(r.p,{title,icon:icon(name,classes,size,number),riseOnHover:true})
+  m.on('add',()=>{
+   const el=m.getElement()
+   el.style.setProperty('--tone',color)
+   el.setAttribute('aria-label',title)
+  })
+  m.on('click popupopen',()=>select(m))
+  m.on('popupclose',()=>{m.getElement()?.classList.remove('chosen');m.setZIndexOffset(m.baseOrder??0)})
+  return m
+ }
+ return {svg,icon,badge,marker,select}
+})()
+;
 const $=id=>document.getElementById(id), photos=[], names=[], markers=[]
 const dlg=document.querySelector('dialog'),grid=document.querySelector('#grid')
 let current=0
@@ -378,7 +439,7 @@ const openSearch=(()=>{
   for(const r of results){
    const label=r.place+' · '+r.district+' · Noch nicht fotografiert'
    if(!r.plain&&!r.outside){
-   const marker=L.marker(r.p,{icon:L.divIcon({className:'openDot',iconSize:[24,24]}),title:label}).addTo(layer)
+   const marker=churchPins.marker(r,'#b52e28',29,'openDot').addTo(layer)
    marker.getElement().setAttribute('aria-label',label)
    marker.bindPopup(()=>popup(r),{autoPanPaddingTopLeft:[16,Math.min(190,map.getSize().y*.35)],autoPanPaddingBottomRight:[16,35]})
    marker.on('popupopen',()=>{dock.hidden=true})
@@ -463,6 +524,7 @@ function draw(){
   btn.style.setProperty('--size',(w-8)+'px')
   thumbnail(btn.firstChild,photos[first].id)
   btn.lastChild.textContent=many?items.length:names[first]
+  if(!many)churchPins.badge(btn,siteInfo(photos[first]).title)
   btn.title=items.map(g=>names[g[0]]+' · '+siteInfo(photos[g[0]]).title).join(', ')
   btn.setAttribute('aria-label',many?items.length+' Orte vergrößern':names[first]);btn.dataset.site=photos[first].group;btn.sites=items
   if(nearby.length){

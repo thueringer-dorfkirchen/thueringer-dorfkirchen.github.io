@@ -281,8 +281,9 @@ window.travel=(()=>{
     const r=group[0],label=node(document.createDocumentFragment(),'b','',r.place+' · '+r.name+' ('+group.length+')')
     const pin=node(document.createDocumentFragment(),'div','euPin')
     image(pin,r,true)
+    churchPins.badge(pin,r.name)
     if(group.length>1)node(pin,'b','',group.length)
-    L.marker(r.p,{icon:L.divIcon({html:pin,className:'euPinIcon',iconSize:[44,44]}),alt:label.textContent,title:label.textContent}).addTo(atlas).bindTooltip(label).on('click',()=>photo(group,0))
+    L.marker(r.p,{icon:L.divIcon({html:pin,className:'euPinIcon',iconSize:[44,44]}),alt:label.textContent,title:label.textContent}).addTo(atlas).bindTooltip(label).on('click',e=>{churchPins.select(e.target);photo(group,0)})
    }
    const bounds=list.map(r=>r.p)
    if(origin){locationDot(atlas,origin);bounds.push(origin)}
