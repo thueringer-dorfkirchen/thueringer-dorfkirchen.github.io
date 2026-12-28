@@ -501,6 +501,12 @@ main.listing #grid #euBanner:not([hidden]){display:flex;align-items:center;justi
  const book=page.querySelector('.ein79')
  travel.after(book)
  if(book)configure(book,book.querySelector('small').textContent,'Auf den Spuren von 1979','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15')
+ const second=document.createElement('button')
+ second.type='button'
+ second.id='secondEntry'
+ second.onclick=()=>window.openSecondLife()
+ travel.before(second)
+ configure(second,'Thüringen · Neue Nutzungen','Kirchen mit einem zweiten Leben','M3 21h18 M5 21V10l7-6 7 6v11 M12 4V1 M10 2h4 M9 21v-6a3 3 0 0 1 6 0v6')
  configure(travel,'Europa · Bildband und Karte','Über den Tellerrand','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20')
  configure(features[0],'MDR und Kirchenzeitung','50 Geschichten aus den Medien','M5 4h17v15q0 2-2 2H4q-2 0-2-2V9h3v10 M9 8h9 M9 12h9 M9 16h6')
  configure(features[1],'Thüringen in der DDR','Kirchen hinter dem Eisernen Vorhang','M3 21h18 M5 21V10l4-7 4 7v11 M13 12l6 3v6 M9 3V1 M7 2h4 M9 12v2')
@@ -831,4 +837,286 @@ document.addEventListener('DOMContentLoaded',()=>{
 },{once:true})
 $id('plate').prepend(handle)
 })()
-</script></html>
+</script><style>
+#secondLife{box-sizing:border-box;width:min(880px,96vw);max-width:96vw;height:90dvh;max-height:92dvh;background:#f7f8f2;color:#163f37;border:0;border-radius:22px;padding:0;overflow:auto;overscroll-behavior:contain;margin:auto;font:16px/1.48 system-ui,sans-serif}
+#secondLife::backdrop{background:#102e29aa}
+#secondLife .lifeTop{position:sticky;top:0;z-index:1;background:#153e35;color:white;padding:16px 20px}
+#secondLife h2{color:inherit;font-size:clamp(22px,4vw,32px);line-height:1.12;letter-spacing:-.04em;margin:5px 0 16px}
+#secondLife small{color:#cafa94;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700}
+#secondLife button,#secondLife a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;width:auto;height:auto;border:0;border-radius:12px;padding:9px 13px;font:600 15px/1.25 system-ui;background:#e6efe9;color:#153e35;cursor:pointer}
+#secondLife .lifeClose{float:right;margin-left:12px;background:#ffffff20;color:white;font-size:24px;width:44px}
+#secondLife .lifeTabs{display:flex;gap:8px}
+#secondLife .lifeTabs button{flex:1;background:#ffffff15;color:white}
+#secondLife .lifeTabs [aria-pressed=true]{background:#d9ff92;color:#143e35}
+#secondLife .lifeBody{padding:18px}
+#secondLife p{font:inherit;margin:0 0 14px;color:inherit}
+#secondLife .lifeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+#secondLife article{display:flex;flex-direction:column;background:white;border:1px solid #dfe6dc;border-radius:16px;overflow:hidden;padding:0 16px 16px}
+#secondLife article img{width:calc(100% + 32px);max-width:none;height:190px;object-fit:cover;margin:0 -16px}
+#secondLife article strong{color:#41695e;font-size:14px;margin:15px 0 3px}
+#secondLife h3{margin:0 0 9px;color:inherit;font:700 22px/1.17 system-ui;letter-spacing:-.035em}
+#secondLife .lifeLinks{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+#secondLife a{background:transparent;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+#secondLife .lifeMap{background:#e6efe9;padding:9px 13px;text-decoration:none}
+#secondLife[open]{display:flex;flex-direction:column;overflow:hidden}
+#secondLife .lifeBody{overflow:auto;flex:1}
+#secondLife .lifeTop{padding:12px 14px;flex:none}
+#secondLife .lifeTabs button{padding:6px 3px;font-size:14px}
+#secondLife .lifeCanvas{flex:1;min-height:145px;isolation:isolate}
+#secondLife .lifeCanvas img{max-width:none}
+#secondLife .lifeCanvas a{display:inline;padding:0;min-height:0;font:inherit}
+#secondLife .lifeCanvas .leaflet-control-zoom a{display:block;font:bold 20px/30px system-ui}
+#secondLife .lifePin{display:grid;place-items:center;border-radius:50%;background:#146653;color:white;border:2px solid white;box-shadow:0 2px 6px #14353177;font:700 14px system-ui}
+#secondLife .lifePin.selected{background:#d8ff80;color:#123e34;border-color:#123e34}
+#secondLife .lifePin.active{outline:3px solid #ee9d40;outline-offset:1px}
+#secondLife .lifeInfo,#secondLife .lifeBar{padding:10px 16px;flex:none;background:white}
+#secondLife .lifeInfo{max-height:28%;overflow:auto}
+#secondLife .lifeInfo p{font-size:15px;margin:6px 0}
+#secondLife .lifeInfo button{margin-right:14px}
+#secondLife .lifeBar{border-top:1px solid #dfe6dc;display:flex;gap:8px;align-items:center}
+#secondLife .lifeBar button:last-child{flex:1;background:#146653;color:white}
+#secondLife button:disabled{opacity:.55}
+#secondLife button[aria-pressed=true]{background:#d9ff92}
+#secondLife [hidden]{display:none!important}
+#secondLife .lifeFit{background:white;box-shadow:0 1px 5px #163f3740}
+@media(max-height:540px){
+ #secondLife[open]{height:98dvh;max-height:98dvh;display:grid;grid-template-columns:58% 42%;grid-template-rows:auto minmax(0,1fr) auto}
+ #secondLife .lifeTop{grid-column:1/-1;padding:5px 12px}
+ #secondLife .lifeTop small,#secondLife h2{display:none}
+ #secondLife .lifeTabs{margin-right:50px}
+ #secondLife .lifeCanvas{grid-row:2/4;min-height:0}
+ #secondLife .lifeInfo{max-height:none}
+ #secondLife .lifeBody{grid-column:1/-1}
+ #secondLife .lifeBar{padding:5px}
+}
+</style>
+<dialog id="secondLife" aria-labelledby="lifeTitle">
+<div class="lifeTop"><button class="lifeClose" aria-label="Schließen">×</button><small>Spurensuche · Thüringen</small>
+<h2 id="lifeTitle">Kirchen mit einem zweiten Leben</h2>
+<div class="lifeTabs"><button>Im Fotoarchiv</button><button>Karte · 12</button><button>Liste</button></div></div>
+<div class="lifeBody"><p></p><div class="lifeList"></div></div>
+<div class="lifeCanvas" hidden aria-label="Karte der zwölf Kirchen"></div>
+<div class="lifeInfo" hidden aria-live="polite">Tippe auf eine Zahl, um die Kirche zu entdecken.</div>
+</dialog>
+<script>
+;(()=>{
+ const panel=document.getElementById('secondLife')
+ const tabs=panel.querySelectorAll('.lifeTabs button')
+ const list=panel.querySelector('.lifeList')
+ const archive=[
+ ['Gelmeroda','Kirche Gelmeroda (Feiningerkirche)','Eine Pause an der A4','Die Anregung kam aus der Partnergemeinde in Württemberg. 1994 öffnete die Gemeinde ihre Kirche auch für Reisende und schuf damit die erste Autobahnkirche in den neuen Bundesländern.','https://www.autobahnkirche.de/abk/autobahnkirchen/07_A4_Evangelische-Autobahn-und-Gemeindekirche-Gelmeroda.html'],
+ ['Mühlhausen','Kornmarktkirche','Wo einst das Korn lagerte','Nach der Entwidmung 1802 zog die städtische Waage in die Kirche ein. Hier lagerte Korn, später gab es sogar Wohnungen. Heute erzählt eine Ausstellung von der Reformation und vom Bauernkrieg.','https://de.wikipedia.org/wiki/Kornmarktkirche'],
+ ['Thalbürgel','Sankt Maria und Sankt Georg','Ein Sommer voller Stimmen','Zum Auftakt des 54. Konzertsommers 2026 standen in der Klosterkirche ehemalige Sänger des Dresdner Kreuzchores auf dem Programm. Als Ensemble Sonus Aeternus brachten sie Musik aus mehreren Jahrhunderten zusammen.','https://www.klosterkirche-thalbuergel.de/konzerte.html'],
+ ['Mühlhausen','Marienkirche','Eine Kirche als Gedenkstätte','Seit der Entwidmung 1975 hat St. Marien eine neue Aufgabe als Museum und Gedenkstätte für Thomas Müntzer. Auch die große Sauer-Orgel von 1891 ist erhalten.','https://de.wikipedia.org/wiki/Marienkirche_(M%C3%BChlhausen)']
+ ]
+ // Projektbeschreibungen sind keine Zusage aktueller Öffnungszeiten.
+ const targets=[
+ ['Apolda','Martinskirche','Ein Saal neben der Kapelle','Das Kirchenschiff ist zweigeteilt. Der lange ungenutzte Saal soll als soziokulturelles Zentrum wieder Menschen zusammenbringen.','apolda'],
+ ['Blankenhain','St. Severi','Idee für eine Gesundheitskirche','Die Gemeinde möchte Gesundheit und Glauben unter einem Dach verbinden. Die Projektseite beschreibt den Entwurf dafür.','blankenhain'],
+ ['Ellrich','St. Johannis','Die Netzwerkkirche','In Hörkreisen sammelte das Projekt Stimmen aus der Stadt. Daraus entstand die Idee für ein gemeinsames Festspiel.','ellrich'],
+ ['Hirschberg an der Saale','St. Katharina','Schlafkojen auf der Empore','Bei Bauworkshops entstanden 2022 drei Kojen auf den Emporen. Im Erdgeschoss gibt es eine Tauschbibliothek.','hirschberg-saale'],
+ ['Krobitz','St. Annen-Kapelle','Eine Orgel aus Feuer','Carsten Nicolai hat für die kleine Kapelle eine Feuerorgel geschaffen. Das Kunstwerk weckte vor Ort neues Interesse an der Kapelle.','krobitz'],
+ ['Lohma im Altenburger Land','Dorfkirche','Ein Atelier im Altenburger Land','Nach der Sanierung öffnete die Gemeinde die Kirche für Wanderer und Radfahrer. Als Atelierkirche zeigte sie auch Ausstellungen zur Schöpfung und zur Reformation.','atelierkirche-lohma'],
+ ['Neustadt am Rennsteig','Michaeliskirche','Eine Nacht im Kirchenraum','2017 trafen sich hier die Projektpartner mit dem Plan, die Kirche für eine begrenzte Zeit in eine Herberge zu verwandeln. Daraus wuchs die Reihe der Her(r)bergskirchen.','neustadt-am-rennsteig'],
+ ['Niedergebra','St. Nicolai','Spielen und zur Ruhe kommen','Die Leipziger Künstlerin Kata Adamek hat die Kirche als meditativen Spielraum gestaltet. Besucher können das alte Kirchenschiff spielend erkunden.','niedergebra'],
+ ['Roldisleben','Dorfkirche','Die Biene als Gastgeberin','Im Mittelpunkt der Bienen-Garten-Kirche steht ein Insekt. Sein Zusammenleben im Schwarm gab der Gemeinde ein Bild für ihren neuen Treffpunkt.','roldisleben'],
+ ['Spechtsbrunn','Matthäuskirche','Den Schlafplatz selbst wählen','Im Pfarrhaus bekommen Gäste ein Klappbett. Sie können es vor dem Kanzelaltar aufstellen oder oben auf der Empore, mit Blick über die ganze Kirche.','herrbergskirche-spechtsbrunn'],
+ ['Tambach-Dietharz','Lutherkirche','Rückzug im Thüringer Wald','Die Lutherkirche gehört zum Netz der Her(r)bergskirchen. Mitten im lebhaften Ferienort bietet sie Gästen einen stillen Ort für die Nacht.','tambach-dietharz'],
+ ['Vogelsberg','Dorfkirche','Eine Arche im Kirchenschiff','Der Entwurf sieht einen ovalen, gedämmten Gemeindesaal in der historischen Kirchenhülle vor. Oberlichter bringen Tageslicht in das Haus im Haus.','vogelsberg-einbau-arche']
+ ]
+ function add(parent,tag,text){
+  const node=document.createElement(tag)
+  node.textContent=text
+  parent.append(node)
+  return node
+ }
+ function link(parent,text,url){
+  const a=add(parent,'a',text+' ↗')
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+  return a
+ }
+ const locations={
+ "apolda": [
+  "w283097566",
+  51.024298,
+  11.510982
+ ],
+ "blankenhain": [
+  "w604675980",
+  50.861044,
+  11.340527
+ ],
+ "ellrich": [
+  "w330772201",
+  51.586558,
+  10.664883
+ ],
+ "hirschberg-saale": [
+  "w24593028",
+  50.403537,
+  11.821313
+ ],
+ "krobitz": [
+  "w149897121",
+  50.710673,
+  11.6962
+ ],
+ "atelierkirche-lohma": [
+  "w479988098",
+  50.883062,
+  12.289192
+ ],
+ "neustadt-am-rennsteig": [
+  "w113297541",
+  50.58162,
+  10.933779
+ ],
+ "niedergebra": [
+  "w478053954",
+  51.422423,
+  10.59999
+ ],
+ "roldisleben": [
+  "w188738996",
+  51.175748,
+  11.38129
+ ],
+ "herrbergskirche-spechtsbrunn": [
+  "w203591258",
+  50.492598,
+  11.252149
+ ],
+ "tambach-dietharz": [
+  "w372697086",
+  50.791504,
+  10.608334
+ ],
+ "vogelsberg-einbau-arche": [
+  "w369579640",
+  51.132408,
+  11.243474
+ ]
+}
+ const stops=targets.map(([name,title,story,body,slug])=>{
+  const [id,...p]=locations[slug]
+  return {id,p,name,title,story,body,slug}
+ })
+ const canvas=panel.querySelector('.lifeCanvas'),info=panel.querySelector('.lifeInfo'),body=panel.querySelector('.lifeBody')
+ const markers=[],chosenStops=new Set()
+ let atlas,current=-1
+ function fit(){atlas.fitBounds(stops.map(r=>r.p),{padding:[26,26],animate:false,maxZoom:10})}
+ function refreshPins(){
+  markers.forEach((m,i)=>{
+   const icon=m.getElement()
+   icon.classList.toggle('active',i===current)
+   icon.classList.toggle('selected',chosenStops.has(i))
+   icon.setAttribute('aria-label',stops[i].name+' · '+stops[i].title)
+  })
+ }
+ function showStop(i){
+  current=i
+  refreshPins()
+  const r=stops[i]
+  info.replaceChildren()
+  add(info,'strong',(i+1)+' · '+r.name+' – '+r.title)
+  add(info,'p',r.body)
+
+  link(info,'EKM-Projekt','https://www.kirchen-aufgeschlossen.de/projekte/'+r.slug)
+  info.scrollTop=0
+ }
+ function showMap(){
+  if(!canvas.offsetWidth||canvas.hidden)return
+  if(!atlas){
+   atlas=L.map(canvas,{zoomSnap:.25,attributionControl:true})
+   atlas.attributionControl.setPrefix(false)
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(atlas)
+   fit()
+   stops.forEach((r,i)=>{
+    const icon=L.divIcon({className:'lifePin',iconSize:[32,32],html:String(i+1)})
+    markers.push(L.marker(r.p,{icon,title:r.name}).on('click',()=>showStop(i)).addTo(atlas))
+   })
+   // Separate nearby badges at overview scale. Routes always use the building coordinates.
+   const leaders=L.layerGroup().addTo(atlas)
+   function separate(){
+    leaders.clearLayers()
+    const points=stops.map(r=>atlas.latLngToLayerPoint(r.p))
+    for(let pass=0;pass<12;pass++){
+     points.forEach((a,i)=>{
+      for(let j=0;j<i;j++){
+       const b=points[j],dist=a.distanceTo(b)
+       if(dist>=39)continue
+       const delta=dist?a.subtract(b).multiplyBy((39-dist)/(2*dist)):L.point(20,0)
+       points[i]=a=a.add(delta)
+       points[j]=b.subtract(delta)
+      }
+     })
+    }
+    points.forEach((point,i)=>{
+     const p=stops[i].p,offset=point.distanceTo(atlas.latLngToLayerPoint(p))
+     const display=offset>1?atlas.layerPointToLatLng(point):p
+     markers[i].setLatLng(display)
+     if(offset>1)L.polyline([p,display],{color:'#163f37',weight:2,interactive:false}).addTo(leaders)
+    })
+   }
+   atlas.on('zoomend',separate)
+   separate()
+   const reset=L.control({position:'topright'})
+   reset.onAdd=()=>{
+    const b=document.createElement('button')
+    b.className='lifeFit';b.textContent='Übersicht';b.onclick=fit
+    L.DomEvent.disableClickPropagation(b)
+    return b
+   }
+   reset.addTo(atlas)
+   new ResizeObserver(()=>{if(canvas.offsetWidth){atlas.invalidateSize({pan:false});if(current>=0)atlas.panInside(markers[current].getLatLng(),{padding:[24,24],animate:false})}}).observe(canvas)
+   refreshPins()
+  }else atlas.invalidateSize({pan:false})
+ }
+
+ function display(mode){
+  const albums=archive.map(([place,name])=>Array.from(groups.values()).find(([i])=>photos[i].name===place&&siteInfo(photos[i]).title===name))
+  const rows=mode?targets:archive
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)))
+  tabs[0].textContent='Fotoarchiv · '+albums.filter(Boolean).length
+  body.hidden=mode===1
+  canvas.hidden=info.hidden=mode!==1
+
+  if(mode===1){requestAnimationFrame(showMap);return}
+  panel.querySelector('p').textContent=mode?'Zwölf Thüringer Projekte von „Kirchen aufgeschlossen“. Darunter sind auch Entwürfe. Bitte prüfe vor der Fahrt den Zugang.':'Museum, Konzertsaal oder Rastplatz an der Autobahn? Diese Beispiele aus dem Fotoarchiv ergänzen die EKM-Projektkarte.'
+  list.replaceChildren()
+  rows.forEach(([place,name,title,story,url],i)=>{
+   const album=!mode&&albums[i]
+   if(!mode&&!album)return
+   const card=add(list,'article','')
+   if(album){
+    const img=add(card,'img','')
+    img.alt=name+' in '+place
+    thumbnail(img,photos[album[0]].id)
+   }
+   add(card,'strong',(mode?(i+1)+' · ':'')+place+' · '+name)
+   add(card,'h3',title)
+   add(card,'p',story)
+   const actions=add(card,'div','')
+   actions.className='lifeLinks'
+   if(album)add(actions,'button','Fotos ansehen').onclick=()=>openAlbum(album)
+   else {
+    add(actions,'button','Auf Karte').onclick=()=>{
+     display(1)
+     requestAnimationFrame(()=>{showMap();atlas.setView(stops[i].p,13);showStop(i)})
+    }
+
+   }
+   link(actions,mode?'EKM-Projekt':'Quelle',mode?'https://www.kirchen-aufgeschlossen.de/projekte/'+url:url)
+  })
+  panel.scrollTop=0
+ }
+ panel.querySelector('.lifeClose').onclick=()=>panel.close()
+ tabs.forEach((b,i)=>b.onclick=()=>display(i))
+ window.openSecondLife=()=>{panel.showModal();display(1)}
+ if(new URLSearchParams(location.search).get('thema')==='zweites-leben'){
+  if(groups.size)window.openSecondLife()
+
+ }
+})()
+</script>
+</html>
