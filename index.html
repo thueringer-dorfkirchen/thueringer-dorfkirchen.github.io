@@ -852,7 +852,7 @@ $id('plate').prepend(handle)
 #secondLife p{font:inherit;margin:0 0 14px;color:inherit}
 #secondLife .lifeList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 #secondLife article{display:flex;flex-direction:column;background:white;border:1px solid #dfe6dc;border-radius:16px;overflow:hidden;padding:0 16px 16px}
-#secondLife article img{width:calc(100% + 32px);max-width:none;height:190px;object-fit:cover;margin:0 -16px}
+#secondLife article img{width:calc(100% + 32px);max-width:none;height:auto;aspect-ratio:4/3;object-fit:contain;background:#e8ede7;margin:0 -16px}
 #secondLife article strong{color:#41695e;font-size:14px;margin:15px 0 3px}
 #secondLife h3{margin:0 0 9px;color:inherit;font:700 22px/1.17 system-ui;letter-spacing:-.035em}
 #secondLife .lifeLinks{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
@@ -866,9 +866,22 @@ $id('plate').prepend(handle)
 #secondLife .lifeCanvas img{max-width:none}
 #secondLife .lifeCanvas a{display:inline;padding:0;min-height:0;font:inherit}
 #secondLife .lifeCanvas .leaflet-control-zoom a{display:block;font:bold 20px/30px system-ui}
-#secondLife .lifePin{display:grid;place-items:center;border-radius:50%;background:#146653;color:white;border:2px solid white;box-shadow:0 2px 6px #14353177;font:700 14px system-ui}
-#secondLife .lifePin.selected{background:#d8ff80;color:#123e34;border-color:#123e34}
-#secondLife .lifePin.active{outline:3px solid #ee9d40;outline-offset:1px}
+#secondLife .lifePin{background:transparent;border:0;color:#105347;filter:drop-shadow(0 2px 2px #09291e85)}
+#secondLife .lifePin svg{display:block;width:100%;height:100%;overflow:visible}
+#secondLife .lifePin.selected{color:#17643e;--windows:#d9ff70;--edge:#dbff88}
+#secondLife .lifePin.active{color:#a44920}
+#secondLife .lifePin:focus-visible{outline:2px solid #163f37}
+#secondLife .lifeShare{float:right;padding:8px 13px;gap:7px;background:#ffffff20;color:white;text-decoration:none}
+#secondLife .lifeShare svg{width:20px;height:20px}
+#secondLife .lifeTabs{clear:both}
+#secondLife .lifeTop{position:relative}
+#secondLife .lifeStatus:not(:empty){position:absolute;right:12px;top:56px;padding:8px 12px;border-radius:10px;background:white;color:#153e35;box-shadow:0 2px 8px #0003}
+@media(max-width:620px),(max-height:540px){
+ #secondLife .lifeShare{width:44px;padding:0}
+ #secondLife .lifeShare span{display:none}
+ #secondLife .lifeClose{margin-left:6px}
+}
+@media(max-height:540px){#secondLife .lifeTop .lifeTabs{clear:none;margin-right:102px}}
 #secondLife .lifeInfo,#secondLife .lifeBar{padding:10px 16px;flex:none;background:white}
 #secondLife .lifeInfo{max-height:28%;overflow:auto}
 #secondLife .lifeInfo p{font-size:15px;margin:6px 0}
@@ -891,12 +904,12 @@ $id('plate').prepend(handle)
 }
 </style>
 <dialog id="secondLife" aria-labelledby="lifeTitle">
-<div class="lifeTop"><button class="lifeClose" aria-label="Schließen">×</button><small>Spurensuche · Thüringen</small>
+<div class="lifeTop"><button class="lifeClose" aria-label="Schließen">×</button><a class="lifeShare" aria-label="Link teilen" title="Link teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg><span>Teilen</span></a><span role="status" class="lifeStatus"></span><small>Spurensuche · Thüringen</small>
 <h2 id="lifeTitle">Kirchen mit einem zweiten Leben</h2>
 <div class="lifeTabs"><button>Im Fotoarchiv</button><button>Karte · 12</button><button>Liste</button></div></div>
 <div class="lifeBody"><p></p><div class="lifeList"></div></div>
 <div class="lifeCanvas" hidden aria-label="Karte der zwölf Kirchen"></div>
-<div class="lifeInfo" hidden aria-live="polite">Tippe auf eine Zahl, um die Kirche zu entdecken.</div>
+<div class="lifeInfo" hidden aria-live="polite">Tippe auf eine Kirche, um die Kirche zu entdecken.</div>
 </dialog>
 <script>
 ;(()=>{
@@ -1004,7 +1017,37 @@ $id('plate').prepend(handle)
  const canvas=panel.querySelector('.lifeCanvas'),info=panel.querySelector('.lifeInfo'),body=panel.querySelector('.lifeBody')
  const markers=[],chosenStops=new Set()
  let atlas,current=-1
- function fit(){atlas.fitBounds(stops.map(r=>r.p),{padding:[26,26],animate:false,maxZoom:10})}
+ const publicURL='https://thueringer-dorfkirchen.github.io/?thema=zweites-leben'
+ const archiveIds=['gelmeroda','kornmarktkirche','thalbuergel','marienkirche']
+ const shareLink=panel.querySelector('.lifeShare')
+ const status=panel.querySelector('.lifeStatus')
+ let noticeTimer
+ function bindShare(a,url,title){
+  a.href=url
+  a.onclick=async e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   if(navigator.share){
+    try{await navigator.share({title,url});return}
+    catch(err){if(err.name==='AbortError')return}
+   }
+   try{
+    await navigator.clipboard.writeText(url)
+    status.textContent='Link kopiert'
+    clearTimeout(noticeTimer)
+    noticeTimer=setTimeout(()=>status.textContent='',2200)
+   }catch{window.prompt('Link kopieren',url)}
+  }
+ }
+ const intro=info.textContent
+ const heading=panel.querySelector('h2').textContent
+ function shareView(mode){
+  const stop=mode===1&&stops[current]
+  const suffix=mode===0?'&ansicht=archiv':mode===2?'&ansicht=liste':stop?'&ort='+stop.slug:''
+  bindShare(shareLink,publicURL+suffix,stop?stop.name+' · '+heading:heading)
+ }
+
+ function fit(){atlas.fitBounds(stops.map(r=>r.p),{paddingTopLeft:[28,28],paddingBottomRight:[28,46],animate:false,maxZoom:10})}
  function refreshPins(){
   markers.forEach((m,i)=>{
    const icon=m.getElement()
@@ -1014,7 +1057,7 @@ $id('plate').prepend(handle)
   })
  }
  function showStop(i){
-  current=i
+  current=i;shareView(1)
   refreshPins()
   const r=stops[i]
   info.replaceChildren()
@@ -1032,7 +1075,11 @@ $id('plate').prepend(handle)
    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(atlas)
    fit()
    stops.forEach((r,i)=>{
-    const icon=L.divIcon({className:'lifePin',iconSize:[32,32],html:String(i+1)})
+    const icon=L.divIcon({className:'lifePin',iconSize:[38,42],html:
+     '<svg viewBox="0 0 38 42" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">'+
+     '<path d="M11 2v9M8 5h6" stroke="white" stroke-width="5"/><path d="M11 2v9M8 5h6" stroke="currentColor" stroke-width="2.4"/>'+
+     '<path fill="currentColor" stroke="var(--edge,white)" stroke-width="2.4" d="M3 39V20H1L11 7l10 13h-2v2l7-5 11 10h-2v12Z"/>'+
+     '<path fill="var(--windows,white)" d="M9 24v-4a2 2 0 0 1 4 0v4zM8 38v-6a3 3 0 0 1 6 0v6zM22 33v-4a1.5 1.5 0 0 1 3 0v4zm6 0v-4a1.5 1.5 0 0 1 3 0v4z"/></svg>'})
     markers.push(L.marker(r.p,{icon,title:r.name}).on('click',()=>showStop(i)).addTo(atlas))
    })
    // Separate nearby badges at overview scale. Routes always use the building coordinates.
@@ -1044,8 +1091,8 @@ $id('plate').prepend(handle)
      points.forEach((a,i)=>{
       for(let j=0;j<i;j++){
        const b=points[j],dist=a.distanceTo(b)
-       if(dist>=39)continue
-       const delta=dist?a.subtract(b).multiplyBy((39-dist)/(2*dist)):L.point(20,0)
+       if(dist>=43)continue
+       const delta=dist?a.subtract(b).multiplyBy((43-dist)/(2*dist)):L.point(20,0)
        points[i]=a=a.add(delta)
        points[j]=b.subtract(delta)
       }
@@ -1063,7 +1110,7 @@ $id('plate').prepend(handle)
    const reset=L.control({position:'topright'})
    reset.onAdd=()=>{
     const b=document.createElement('button')
-    b.className='lifeFit';b.textContent='Übersicht';b.onclick=fit
+    b.className='lifeFit';b.textContent='Übersicht';b.onclick=()=>{current=-1;info.textContent=intro;refreshPins();shareView(1);requestAnimationFrame(fit)}
     L.DomEvent.disableClickPropagation(b)
     return b
    }
@@ -1074,6 +1121,7 @@ $id('plate').prepend(handle)
  }
 
  function display(mode){
+  shareView(mode);body.scrollTop=0
   const albums=archive.map(([place,name])=>Array.from(groups.values()).find(([i])=>photos[i].name===place&&siteInfo(photos[i]).title===name))
   const rows=mode?targets:archive
   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)))
@@ -1091,7 +1139,7 @@ $id('plate').prepend(handle)
    if(album){
     const img=add(card,'img','')
     img.alt=name+' in '+place
-    thumbnail(img,photos[album[0]].id)
+    img.decoding='async';img.src='img/'+photos[album[0]].id+'.webp'
    }
    add(card,'strong',(mode?(i+1)+' · ':'')+place+' · '+name)
    add(card,'h3',title)
@@ -1106,13 +1154,24 @@ $id('plate').prepend(handle)
     }
 
    }
+   const suffix=album?'&album='+archiveIds[i]:'&ort='+url
+   bindShare(add(actions,'a','Teilen'),publicURL+suffix,place+' · '+title)
    link(actions,mode?'EKM-Projekt':'Quelle',mode?'https://www.kirchen-aufgeschlossen.de/projekte/'+url:url)
   })
   panel.scrollTop=0
  }
  panel.querySelector('.lifeClose').onclick=()=>panel.close()
  tabs.forEach((b,i)=>b.onclick=()=>display(i))
- window.openSecondLife=()=>{panel.showModal();display(1)}
+ window.openSecondLife=()=>{
+  panel.showModal()
+  const params=new URLSearchParams(location.search)
+  const album=archiveIds.indexOf(params.get('album'))
+  const stop=stops.findIndex(r=>r.slug===params.get('ort'))
+  const view=params.get('ansicht')
+  display(album>=0||view==='archiv'?0:view==='liste'?2:1)
+  if(album>=0)list.children[album]?.scrollIntoView({block:'start'})
+  if(stop>=0&&!canvas.hidden)requestAnimationFrame(()=>{showMap();if(atlas&&panel.open){showStop(stop);atlas.setView(stops[stop].p,12)}})
+ }
  if(new URLSearchParams(location.search).get('thema')==='zweites-leben'){
   if(groups.size)window.openSecondLife()
 
