@@ -194,7 +194,8 @@ window.travel=(()=>{
   if(el)fillBanner(el,rows)
  }
  banner($('euBanner'))
- const fold=v=>v.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ß','ss')
+ const fold=v=>v.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
+  .replace(/[’ʼ]/g,"'").replace(/[ßłœøæđ]/g,c=>({'ß':'ss','ł':'l','œ':'oe','ø':'o','æ':'ae','đ':'d'})[c])
  function regions(grid,sites,country){
   const blocks=new Map()
   for(const group of sites.values()){
@@ -238,12 +239,18 @@ window.travel=(()=>{
   atlas?.remove();atlas=null
   const grid=$('euGrid'),country=$('euCountry').value,region=$('euArea').value
   const query=fold($('euQuery').value.trim())
+  const terms=query.split(/\s+/)
+  const matches=r=>{
+   if(!query)return true
+   const text=fold([r.name,r.place,r.country,r.region,parentTown(r),storyFor(r)?.title].join(' '))
+   return terms.every(term=>text.includes(term))
+  }
   const places=mode==='Länder'
   $('euNearby').textContent=origin?'25 km ×':'Im Umkreis'
   $('euNearby').setAttribute('aria-pressed',String(!!origin))
   $('euSaved').setAttribute('aria-pressed',String(onlySaved))
   const list=rows.filter(r=>(!onlySaved||isSaved(r))&&(!origin||origin.distanceTo(r.p)<=25000)&&(!country||country===r.country)&&(places||!region||region===r.region)&&
-   (!query||fold([r.name,r.place,r.country,r.region,parentTown(r),storyFor(r)?.title].join(' ')).includes(query)))
+   matches(r))
   $('euArea').hidden=places
   $('euReset').hidden=!(country||region||query||origin||onlySaved)
   $('euQuery').disabled=false
